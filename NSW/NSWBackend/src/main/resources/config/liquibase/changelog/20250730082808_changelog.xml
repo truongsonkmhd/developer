@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="ADMIN (generated)" id="1753864126155-1">
+<addColumn tableName="payment_infor">
+<column name="amount_re_payables" type="oid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753864126155-2">
+<addColumn tableName="invoice">
+<column name="invoice_number" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753864126155-3">
+<addColumn tableName="document">
+<column name="sign_date" type="timestamp(6)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753864126155-4">
+<addColumn tableName="document">
+<column name="sign_place" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753864126155-5">
+<addColumn tableName="document">
+<column name="signer" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753864126155-6">
+<addColumn tableName="document">
+<column name="signer_position" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+</databaseChangeLog>

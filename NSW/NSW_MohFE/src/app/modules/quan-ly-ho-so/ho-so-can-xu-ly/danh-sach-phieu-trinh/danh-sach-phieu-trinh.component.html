@@ -1,0 +1,232 @@
+<div class="w-full">
+    <div class="flex gap-2 bg-card">
+        <button mat-flat-button class="rounded" (click)="btnViewThongTinHoSo()">
+            {{ "thongTinHoSo" | transloco | capitalize }}
+        </button>
+        <div class="border-b-2 border-b-primary">
+            <button
+                mat-flat-button
+                class="rounded text-primary"
+                (click)="btnViewPhieuTrinh()"
+            >
+                {{ "phieuTrinh" | transloco | capitalize }} ({{ slPhieuTrinh }})
+            </button>
+        </div>
+    </div>
+    <div class="flex text-lg w-full flex-col relative bg-card mt-4">
+        <div class="w-full mt-4 bg-card rounded-lg">
+            <div class="bg-zinc-200 p-1 py-2 mt-2 rounded-t-lg">
+                <span class="whitespace-nowrap text-lg font-bold ml-2">
+                    {{ "danhSachPhieuTrinh" | transloco | capitalize }}
+                    {{ lengthHoso }}
+                    {{ "banGhi" | transloco }}
+                </span>
+            </div>
+            <div class="p-4 overflow-auto">
+                <table
+                    mat-table
+                    [dataSource]="phieuTrinhs"
+                    class="overflow-auto"
+                >
+                    <ng-container matColumnDef="stt">
+                        <th
+                            mat-header-cell
+                            *matHeaderCellDef
+                            class="md:max-w-[5vw] text-center border border-collapse text-black"
+                        >
+                            {{ "stt" | transloco | capitalize }}
+                        </th>
+                        <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [ngClass]="{
+                                'bg-[#F1F2F4] dark:text-black': i % 2 == 0
+                            }"
+                            class="text-center border border-collapse text-black"
+                        >
+                            {{ element.stt }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="nguoiTrinh">
+                        <th
+                            mat-header-cell
+                            *matHeaderCellDef
+                            class="border border-collapse text-black text-center"
+                        >
+                            {{ "nguoiTrinh" | transloco | capitalize }}
+                        </th>
+                        <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [ngClass]="{
+                                'bg-[#F1F2F4] dark:text-black': i % 2 == 0
+                            }"
+                            class="text-center border border-collapse text-black"
+                        >
+                            {{ element.senderName }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="thoiGianTrinh">
+                        <th
+                            mat-header-cell
+                            *matHeaderCellDef
+                            class="border border-collapse text-black text-center"
+                        >
+                            {{ "thoiGianTrinh" | transloco | capitalize }}
+                        </th>
+                        <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [ngClass]="{
+                                'bg-[#F1F2F4] dark:text-black': i % 2 == 0
+                            }"
+                            class="text-center border border-collapse text-black"
+                        >
+                            {{ element.sendDate | date : "dd/MM/yyyy HH:mm" }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="lyDo">
+                        <th
+                            mat-header-cell
+                            *matHeaderCellDef
+                            class="border border-collapse text-black text-center"
+                        >
+                            {{ "lyDo" | transloco | capitalize }}
+                        </th>
+                        <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [ngClass]="{
+                                'bg-[#F1F2F4] dark:text-black': i % 2 == 0
+                            }"
+                            class="text-center border border-collapse text-black"
+                        >
+                            {{ element.reason }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="fileDinhKem">
+                        <th
+                            mat-header-cell
+                            *matHeaderCellDef
+                            class="border border-collapse text-black text-center"
+                        >
+                            {{ "fileDinhKem" | transloco | capitalize }}
+                        </th>
+                        <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [ngClass]="{
+                                'bg-[#F1F2F4] dark:text-black': i % 2 == 0
+                            }"
+                            class="text-center border border-collapse text-black"
+                        >
+                            {{ element?.originalFileName }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="trangThai">
+                        <th
+                            mat-header-cell
+                            *matHeaderCellDef
+                            class="border border-collapse text-black text-center"
+                        >
+                            {{ "trangThai" | transloco | capitalize }}
+                        </th>
+                        <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [ngClass]="{
+                                'bg-[#F1F2F4] dark:text-black': i % 2 == 0
+                            }"
+                            class="text-center border border-collapse text-black"
+                        >
+                            {{ element?.status | transloco | capitalize }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="thaoTac">
+                        <th
+                            mat-header-cell
+                            *matHeaderCellDef
+                            class="border border-collapse text-black text-center"
+                        >
+                            {{ "thaoTac" | transloco | capitalize }}
+                        </th>
+                        <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            [ngClass]="{
+                                'bg-[#F1F2F4] dark:text-black': i % 2 == 0
+                            }"
+                            class="text-center border border-collapse text-black"
+                        >
+                            <div class="flex justify-center">
+                                <button
+                                    mat-icon-button
+                                    *ngIf="element?.extension === 'pdf'"
+                                    (click)="btnView(element)"
+                                    [matTooltip]="
+                                        'view' | transloco | capitalize
+                                    "
+                                >
+                                    <mat-icon svgIcon="feather:eye"></mat-icon>
+                                </button>
+
+                                <button
+                                    mat-icon-button
+                                    *ngIf="element?.extension"
+                                    (click)="btnDownload(element)"
+                                    [matTooltip]="
+                                        'taiVe' | transloco | capitalize
+                                    "
+                                >
+                                    <mat-icon
+                                        svgIcon="feather:download"
+                                    ></mat-icon>
+                                </button>
+
+                                <button
+                                    *ngIf="element?.status === 'DaGui' && checkXuLy"
+                                    mat-icon-button
+                                    (click)="btnXuLy(element)"
+                                    [matTooltip]="
+                                        'xuLy' | transloco | capitalize
+                                    "
+                                >
+                                    <mat-icon> contact_mail</mat-icon>
+                                </button>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr
+                        mat-row
+                        *matRowDef="let row; columns: displayedColumns"
+                    ></tr>
+
+                    <tr class="mat-row" *matNoDataRow>
+                        <td class="mat-cell" colspan="11">
+                            <div
+                                class="p-8 sm:p-16 text-4xl font-semibold tracking-tight text-center"
+                            >
+                                {{ "no_data" | transloco | capitalize }}
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <mat-paginator
+[showFirstLastButtons]="true"
+                    [length]="lengthHoso"
+                    [pageSize]="10"
+                    [pageSizeOptions]="[10]"
+                    [hidePageSize]="true"
+                    (page)="getPhieuTrinhPaging($event)"
+                >
+                </mat-paginator>
+            </div>
+        </div>
+    </div>
+</div>

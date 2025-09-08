@@ -1,0 +1,160 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041332"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "giấy phép",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "phiên bản giấy phép",
+      "fieldName": "version",
+      "fieldType": "Integer"
+    },
+    {
+      "documentation": "ngày cấp",
+      "fieldName": "issuedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "tên cơ quan cấp",
+      "fieldName": "issuedByName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên cơ quan chủ quản",
+      "fieldName": "governingBodyName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "ngày ký",
+      "fieldName": "signDate",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "tên người ký",
+      "fieldName": "signName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "ngày có hiệu lực",
+      "fieldName": "effectiveDate",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "ngày hết hiệu lực",
+      "fieldName": "expiryDate",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "tên tệp tin giấy phép",
+      "fieldName": "licenseFileName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "nội dung tệp tin giấy phép",
+      "fieldName": "licenseFileContent",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "documentation": "loại hình",
+      "fieldName": "loaiHinh",
+      "fieldType": "LoaiHinhEnum",
+      "fieldValues": "SanXuat,KinhDoanh,SuDung,SanXuatVaKinhDoanh"
+    },
+    {
+      "documentation": "mục đích",
+      "fieldName": "purpose",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "phương tiện và điều kiện vận chuyển",
+      "fieldName": "transportationInfo",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "thời gian xuất/nhập khẩu",
+      "fieldName": "imExportDate",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "số lần thực hiện",
+      "fieldName": "imExportNumberOfTimes",
+      "fieldType": "Integer"
+    },
+    {
+      "documentation": "thời gian và số lần nhập khẩu",
+      "fieldName": "imExportDateAndNumberOfTimes",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "hình thức",
+      "fieldName": "hinhThuc",
+      "fieldType": "HinhThucHoSoEnum",
+      "fieldValues": "XuatKhau,NhapKhau"
+    },
+    {
+      "documentation": "loại hồ sơ",
+      "fieldName": "loaiHoSo",
+      "fieldType": "LoaiHoSoEnum",
+      "fieldValues": "HoSoCapMoi,HoSoGiaHan"
+    },
+    {
+      "documentation": "cờ đánh dấu giấy phép đã gửi đến NSW chưa",
+      "fieldName": "isSendLicense",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ đánh dấu giấy đã điều chỉnh chưa",
+      "fieldName": "isEditLicense",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ đánh dấu giấy phép đã thu hồi chưa",
+      "fieldName": "isRetrieveLicense",
+      "fieldType": "Boolean"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "License",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "licenseBorderGate",
+      "otherEntityRelationshipName": "licenses",
+      "relationshipName": "borderGateList",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "issuedBy",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "licenseDrugPrecursor",
+      "otherEntityRelationshipName": "license",
+      "relationshipName": "drugPrecursorList",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

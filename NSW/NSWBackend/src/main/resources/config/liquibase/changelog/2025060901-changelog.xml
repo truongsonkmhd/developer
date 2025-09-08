@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd"
+    objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1749444275782-1" author="DatEm">
+        <createTable tableName="document_01">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_01"/>
+            </column>
+            <column name="company_code" type="VARCHAR(255)"/>
+            <column name="company_mail" type="VARCHAR(255)"/>
+            <column name="company_phone" type="VARCHAR(255)"/>
+            <column name="cert_attp_number" type="VARCHAR(255)"/>
+            <column name="cert_attp_issued_by" type="VARCHAR(255)"/>
+            <column name="cert_attp_issued_date" type="DATETIME"/>
+            <column name="product_name" type="VARCHAR(255)"/>
+            <column name="ingredients" type="oid"/>
+            <column name="quality_indicators" type="oid"/>
+            <column name="product_expiry_date" type="VARCHAR(255)"/>
+            <column name="package_info" type="VARCHAR(500)"/>
+            <column name="production_address" type="VARCHAR(500)"/>
+            <column name="document_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1749444275782-2" author="DatEm">
+        <createTable tableName="document_04">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_04"/>
+            </column>
+            <column name="company_code" type="VARCHAR(255)"/>
+            <column name="production_address" type="VARCHAR(500)"/>
+            <column name="document_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1749444275782-5" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_01"
+                                 constraintName="FK_DOCUMENT_01_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1749444275782-6" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_04"
+                                 constraintName="FK_DOCUMENT_04_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+
+</databaseChangeLog>

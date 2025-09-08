@@ -1,0 +1,294 @@
+<div class="w-full px-2">
+    <div class="flex">
+        <div class="w-full text-center">
+            <div *ngIf="!editMode">
+                <p class="py-4 text-xl font-bold text-center">
+                    {{ "thongTinTienChat" | transloco | capitalize }}
+                </p>
+            </div>
+            <div *ngIf="editMode">
+                <p class="py-4 text-xl font-bold text-center">
+                    <span *ngIf="tienChat?.id">
+                        {{ "chinhSuaTienChat" | transloco | capitalize }}
+                    </span>
+                    <span *ngIf="!tienChat?.id">
+                        {{ "themMoiTienChat" | transloco | capitalize }}
+                    </span>
+                </p>
+            </div>
+        </div>
+        <button
+            mat-icon-button
+            (click)="closeDrawer()"
+            [matTooltip]="'Close'"
+            [routerLink]="['../']"
+        >
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <ng-container *ngIf="!editMode">
+        <div class="w-full">
+            <form action="" [formGroup]="tienChatForm">
+                <div class="grid grid-cols-2 gap-4">
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "casCode" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="casCode"
+                            readonly
+                            [maxlength]="250"
+                        />
+                    </mat-form-field>
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "hsCode" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="hsCode"
+                            readonly
+                            [maxlength]="250"
+                        />
+                    </mat-form-field>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "englishName" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="englishName"
+                            readonly
+                            [maxlength]="250"
+                        />
+                    </mat-form-field>
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "vietNameseName" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="vietNameseName"
+                            readonly
+                            [maxlength]="250"
+                        />
+                    </mat-form-field>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "iupacName" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="iupacName"
+                            readonly
+                            [maxlength]="250"
+                        />
+                    </mat-form-field>
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "formulaChemical" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="formulaChemical"
+                            readonly
+                            [maxlength]="250"
+                        />
+                    </mat-form-field>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="w-full col-span-1">
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <mat-label class="text-black">{{
+                                "drugPrecursorType" | transloco | capitalize
+                            }}</mat-label>
+                            <input
+                                type="text"
+                                matInput
+                                readonly
+                                formControlName="drugPrecursorType"
+                                [maxlength]="255"
+                            />
+                        </mat-form-field>
+                    </div>
+                    <div class="w-full col-span-1">
+                        <mat-form-field class="w-full  fuse-mat-dense">
+                            <mat-label>
+                                {{ "describe" | transloco | capitalize }}
+                            </mat-label>
+                            <textarea
+                                type="text"
+                                matInput
+                                formControlName="describe"
+                                readonly
+                                [maxlength]="250"
+                            >
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+                   
+                </div>
+            </form>
+            <div class="flex justify-end gap-4">
+                <button
+                    mat-flat-button
+                    color="primary"
+                    class="rounded"
+                    (click)="toggleEditMode()"
+                >
+                    {{ "edit" | transloco | capitalize }}
+                </button>
+                <button
+                    mat-flat-button
+                    (click)="closeDrawer()"
+                    color="warn"
+                    [routerLink]="['../']"
+                    class="rounded"
+                >
+                    {{ "close" | transloco | capitalize }}
+                </button>
+            </div>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="editMode">
+        <div class="w-full">
+            <form action="" [formGroup]="tienChatForm">
+                <div class="grid grid-cols-2 gap-4">
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "casCode" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="casCode"
+                            [readonly]="tienChat.id"
+                            [maxlength]="255"
+                        />
+                    </mat-form-field>
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "hsCode" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="hsCode"
+                            [readonly]="tienChat.id"
+                            [maxlength]="255"
+                        />
+                    </mat-form-field>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "englishName" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="englishName"
+                            [maxlength]="255"
+                        />
+                    </mat-form-field>
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "vietNameseName" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="vietNameseName"
+                            [maxlength]="255"
+                        />
+                    </mat-form-field>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "iupacName" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="iupacName"
+                            [maxlength]="255"
+                        />
+                    </mat-form-field>
+                    <mat-form-field class="w-full col-span-1 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "formulaChemical" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="formulaChemical"
+                            [maxlength]="255"
+                        />
+                    </mat-form-field>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="w-full col-span-1">
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <mat-label class="text-black">{{
+                                "drugPrecursorType" | transloco | capitalize
+                            }}</mat-label>
+                            <input
+                                type="text"
+                                matInput
+                                formControlName="drugPrecursorType"
+                                [maxlength]="255"
+                            />
+                        </mat-form-field>
+                    </div>
+                    <div class="w-full col-span-1">
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <mat-label>
+                                {{ "describe" | transloco | capitalize }}
+                            </mat-label>
+                            <textarea
+                                type="text"
+                                matInput
+                                formControlName="describe"
+                                [maxlength]="2000"
+                            >
+                            </textarea>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="flex w-full items-center mb-1 gap-2 justify-between mt-4">
+            <div class="ml-auto flex gap-2">
+                <button
+                    mat-flat-button
+                    color="primary"
+                    (click)="btnSave()"
+                    class="rounded"
+                >
+                    {{ "save" | transloco | capitalize }}
+                </button>
+                <button
+                    mat-flat-button
+                    color="warn"
+                    class="rounded"
+                    (click)="closeDrawer()"
+                    [routerLink]="['../']"
+                >
+                    {{ "close" | transloco | capitalize }}
+                </button>
+            </div>
+        </div>
+    </ng-container>
+</div>

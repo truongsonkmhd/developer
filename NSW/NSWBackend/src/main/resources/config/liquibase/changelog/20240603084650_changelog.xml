@@ -1,0 +1,781 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="DuowngTora (generated)" id="1717404437904-160">
+        <dropForeignKeyConstraint baseTableName="license" constraintName="fk_license__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-161">
+        <dropForeignKeyConstraint baseTableName="license_history" constraintName="fk_license_history__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-162">
+        <dropForeignKeyConstraint baseTableName="license_history" constraintName="fk_license_history__new_license_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-163">
+        <dropForeignKeyConstraint baseTableName="license_history" constraintName="fk_license_history__old_license_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-164">
+        <dropForeignKeyConstraint baseTableName="rel_document__border_gate_list" constraintName="fk_rel_document__border_gate_list__border_gate_list_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-165">
+        <dropForeignKeyConstraint baseTableName="rel_document__border_gate_list" constraintName="fk_rel_document__border_gate_list__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-166">
+        <dropForeignKeyConstraint baseTableName="rel_document__custom_formality_list" constraintName="fk_rel_document__custom_formali__custom_formality_list_b7_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-167">
+        <dropForeignKeyConstraint baseTableName="rel_document__custom_formality_list" constraintName="fk_rel_document__custom_formality_list__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-168">
+        <dropForeignKeyConstraint baseTableName="rel_document__vehicle_list" constraintName="fk_rel_document__vehicle_list__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-169">
+        <dropForeignKeyConstraint baseTableName="rel_document__vehicle_list" constraintName="fk_rel_document__vehicle_list__vehicle_list_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-170">
+        <dropForeignKeyConstraint baseTableName="rel_license__border_gate_list" constraintName="fk_rel_license__border_gate_list__border_gate_list_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-171">
+        <dropForeignKeyConstraint baseTableName="rel_license__border_gate_list" constraintName="fk_rel_license__border_gate_list__license_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-43">
+        <createTable tableName="document_border_gate">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="document_border_gatePK"/>
+            </column>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="stt" type="INTEGER"/>
+            <column name="document_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-44">
+        <createTable tableName="document_custom_formality">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="document_custom_formalityPK"/>
+            </column>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="stt" type="INTEGER"/>
+            <column name="document_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-45">
+        <createTable tableName="document_vehicle">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="document_vehiclePK"/>
+            </column>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="stt" type="INTEGER"/>
+            <column name="document_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-46">
+        <createTable tableName="license_border_gate">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="license_border_gatePK"/>
+            </column>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="stt" type="INTEGER"/>
+            <column name="licenses_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-47">
+        <createTable tableName="origin_country">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="origin_countryPK"/>
+            </column>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="stt" type="INTEGER"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-48">
+        <createTable tableName="request_edit_doc">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="request_edit_docPK"/>
+            </column>
+            <column name="change_info" type="OID"/>
+            <column name="doc_data" type="OID"/>
+            <column name="doc_data_edit" type="OID"/>
+            <column name="process_reason" type="VARCHAR(500)"/>
+            <column name="process_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+            <column name="processor_code" type="VARCHAR(255)"/>
+            <column name="processor_name" type="VARCHAR(255)"/>
+            <column name="reason" type="VARCHAR(500)"/>
+            <column name="receive_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+            <column name="processor_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-49">
+        <createTable tableName="request_withdraw_doc">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="request_withdraw_docPK"/>
+            </column>
+            <column name="process_reason" type="VARCHAR(500)"/>
+            <column name="process_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+            <column name="processor_code" type="VARCHAR(255)"/>
+            <column name="processor_name" type="VARCHAR(255)"/>
+            <column name="reason" type="VARCHAR(500)"/>
+            <column name="receive_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+            <column name="processor_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-50">
+        <addColumn tableName="document">
+            <column name="contract_company_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-51">
+        <addColumn tableName="document">
+            <column name="contract_number" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-52">
+        <addColumn tableName="document">
+            <column name="contract_signed_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-53">
+        <addColumn tableName="license">
+            <column name="created_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-54">
+        <addColumn tableName="organization">
+            <column name="created_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-55">
+        <addColumn tableName="license">
+            <column name="created_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-56">
+        <addColumn tableName="organization">
+            <column name="created_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-57">
+        <addColumn tableName="role">
+            <column name="created_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-58">
+        <addColumn tableName="license">
+            <column name="created_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-59">
+        <addColumn tableName="organization">
+            <column name="created_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-60">
+        <addColumn tableName="role">
+            <column name="created_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-61">
+        <addColumn tableName="organization">
+            <column name="deleted_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-62">
+        <addColumn tableName="role">
+            <column name="deleted_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-63">
+        <addColumn tableName="organization">
+            <column name="deleted_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-64">
+        <addColumn tableName="role">
+            <column name="deleted_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-65">
+        <addColumn tableName="organization">
+            <column name="deleted_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-66">
+        <addColumn tableName="role">
+            <column name="deleted_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-67">
+        <addColumn tableName="document">
+            <column name="district_code" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-68">
+        <addColumn tableName="document">
+            <column name="district_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-69">
+        <addColumn tableName="document_type">
+            <column name="document_processing_time" type="float(53)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-70">
+        <addColumn tableName="document_history">
+            <column name="exception_detail" type="oid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-71">
+        <addColumn tableName="document_history">
+            <column name="exception_message" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-72">
+        <addColumn tableName="document">
+            <column name="expert_code" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-73">
+        <addColumn tableName="document">
+            <column name="expert_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-74">
+        <addColumn tableName="document">
+            <column name="expert_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-75">
+        <addColumn tableName="document">
+            <column name="expert_process_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-76">
+        <addColumn tableName="license">
+            <column name="im_export_end_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-77">
+        <addColumn tableName="license">
+            <column name="im_export_start_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-78">
+        <addColumn tableName="organization">
+            <column name="is_activated" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-79">
+        <addColumn tableName="role">
+            <column name="is_activated" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-80">
+        <addColumn tableName="organization">
+            <column name="is_deleted" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-81">
+        <addColumn tableName="role">
+            <column name="is_deleted" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-82">
+        <addColumn tableName="document">
+            <column name="is_nsw_withdraw" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-83">
+        <addColumn tableName="step">
+            <column name="is_prepare_license_doc" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-84">
+        <addColumn tableName="step_doc">
+            <column name="is_prepare_license_doc" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-85">
+        <addColumn tableName="step_in_process">
+            <column name="is_prepare_license_doc" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-86">
+        <addColumn tableName="document_history">
+            <column name="is_success" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-87">
+        <addColumn tableName="document">
+            <column name="issued_by_code" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-88">
+        <addColumn tableName="document">
+            <column name="issued_by_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-89">
+        <addColumn tableName="document">
+            <column name="issued_by_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-90">
+        <addColumn tableName="document">
+            <column name="issued_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-91">
+        <addColumn tableName="document">
+            <column name="last_modified_time" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-92">
+        <addColumn tableName="document">
+            <column name="license_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-93">
+        <addColumn tableName="license_history">
+            <column name="license_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-94">
+        <addColumn tableName="document">
+            <column name="loai_giay_to_mua_ban" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-95">
+        <addColumn tableName="document">
+            <column name="modified_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-96">
+        <addColumn tableName="organization">
+            <column name="modified_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-97">
+        <addColumn tableName="role">
+            <column name="modified_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-98">
+        <addColumn tableName="license">
+            <column name="modified_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-99">
+        <addColumn tableName="organization">
+            <column name="modified_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-100">
+        <addColumn tableName="role">
+            <column name="modified_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-101">
+        <addColumn tableName="license">
+            <column name="modified_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-102">
+        <addColumn tableName="organization">
+            <column name="modified_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-103">
+        <addColumn tableName="role">
+            <column name="modified_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-104">
+        <addColumn tableName="license_history">
+            <column name="new_info" type="oid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-105">
+        <addColumn tableName="license_history">
+            <column name="old_info" type="oid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-106">
+        <addColumn tableName="drug_precursor">
+            <column name="origin_country_code" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-107">
+        <addColumn tableName="license_drug_precursor">
+            <column name="origin_country_code" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-108">
+        <addColumn tableName="drug_precursor">
+            <column name="origin_country_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-109">
+        <addColumn tableName="license_drug_precursor">
+            <column name="origin_country_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-110">
+        <addColumn tableName="drug_precursor">
+            <column name="origin_country_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-111">
+        <addColumn tableName="license_drug_precursor">
+            <column name="origin_country_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-112">
+        <addColumn tableName="document">
+            <column name="process_deadline_time" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-113">
+        <addColumn tableName="license_history">
+            <column name="processor_code" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-114">
+        <addColumn tableName="license_history">
+            <column name="processor_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-115">
+        <addColumn tableName="license_history">
+            <column name="processor_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-116">
+        <addColumn tableName="document">
+            <column name="production_district_code" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-117">
+        <addColumn tableName="document">
+            <column name="production_district_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-118">
+        <addColumn tableName="document">
+            <column name="production_district_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-119">
+        <addColumn tableName="document">
+            <column name="production_email" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-120">
+        <addColumn tableName="document">
+            <column name="production_province_code" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-121">
+        <addColumn tableName="document">
+            <column name="production_province_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-122">
+        <addColumn tableName="document">
+            <column name="production_province_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-123">
+        <addColumn tableName="document">
+            <column name="production_ward_code" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-124">
+        <addColumn tableName="document">
+            <column name="production_ward_id" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-125">
+        <addColumn tableName="document">
+            <column name="production_ward_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-126">
+        <addColumn tableName="role">
+            <column name="reated_date" type="timestamp(6)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-127">
+        <addColumn tableName="document_attachment">
+            <column name="stt" type="integer"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-128">
+        <addColumn tableName="drug_precursor">
+            <column name="stt" type="integer"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-129">
+        <addColumn tableName="license_drug_precursor">
+            <column name="stt" type="integer"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-130">
+        <addColumn tableName="document">
+            <column name="ward_code" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-131">
+        <addColumn tableName="document">
+            <column name="ward_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-132">
+        <addUniqueConstraint columnNames="license_id" constraintName="UC_DOCUMENTLICENSE_ID_COL" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-133">
+        <addUniqueConstraint columnNames="nsw_code" constraintName="UC_DOCUMENTNSW_CODE_COL" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-134">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="organization" constraintName="FK2rkgs2llxpnstnqhjubm20qbl" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-135">
+        <addForeignKeyConstraint baseColumnNames="production_province_id" baseTableName="document" constraintName="FK38h6javpxan2k732hpvyfbf4m" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="province" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-136">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="organization" constraintName="FK4hdoni8hefmm4dwj7gas0764m" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-137">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="request_edit_doc" constraintName="FK4u5iw6nf12qxtiyomcq8c68fl" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-138">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="role" constraintName="FK736byslnbbo5opjbr3yo732oi" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-139">
+        <addForeignKeyConstraint baseColumnNames="licenses_id" baseTableName="license_border_gate" constraintName="FK7ibwe4xjqcnskv69evg1n1fbg" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="license" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-140">
+        <addForeignKeyConstraint baseColumnNames="production_district_id" baseTableName="document" constraintName="FK8rsrnygx45j9919blndsferf7" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="district" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-141">
+        <addForeignKeyConstraint baseColumnNames="production_ward_id" baseTableName="document" constraintName="FK90w3pkjjxw7e46j3tyux93ia4" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="ward" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-142">
+        <addForeignKeyConstraint baseColumnNames="license_id" baseTableName="license_history" constraintName="FKacmilspu6usdstbob3nwodo9l" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="license" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-143">
+        <addForeignKeyConstraint baseColumnNames="origin_country_id" baseTableName="drug_precursor" constraintName="FKattkcyc9o6rmmwls2gx6ojwqa" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="origin_country" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-144">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_border_gate" constraintName="FKc362y8sg0okttldpgnxgqtkik" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-145">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="license" constraintName="FKc3cwrsfapq60okwiw5ygp2n2c" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-146">
+        <addForeignKeyConstraint baseColumnNames="license_id" baseTableName="document" constraintName="FKdgfc1h6iy4ls3h5t1eaps3c7" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="license" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-147">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_custom_formality" constraintName="FKf588fhldcn4adkawfkae901d1" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-148">
+        <addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="request_edit_doc" constraintName="FKhcp62nga8q04achlelx29bvhd" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-149">
+        <addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="license_history" constraintName="FKhtjkbe4m3g011u48cexwsx0mv" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-150">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="organization" constraintName="FKl435uc6nx8de838v045ggpbju" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-151">
+        <addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="request_withdraw_doc" constraintName="FKl7tpksukbh0o5edqopo7f5tp5" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-152">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="license" constraintName="FKlqatx0evltqay44lnrtl1lw9" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-153">
+        <addForeignKeyConstraint baseColumnNames="origin_country_id" baseTableName="license_drug_precursor" constraintName="FKn5ta57k6k1y6cfogou3meqy9o" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="origin_country" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-154">
+        <addForeignKeyConstraint baseColumnNames="issued_by_id" baseTableName="document" constraintName="FKo9ld2x7tqen0lr1qbbsjeyh8e" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-155">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="role" constraintName="FKpncn62x6csp9b84ca9yvx7a0p" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-156">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_vehicle" constraintName="FKpr7gcatrjbyv2rji2ffvq7o6j" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-157">
+        <addForeignKeyConstraint baseColumnNames="expert_id" baseTableName="document" constraintName="FKsm1bpfyi73mm6b4p76yi33by6" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-158">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="request_withdraw_doc" constraintName="FKt0r1y8u2ww0ywdr61x0tuvdhe" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-159">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="role" constraintName="FKtgl2n8on5o5dqheomypal74rk" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-172">
+        <dropTable tableName="rel_document__border_gate_list"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-173">
+        <dropTable tableName="rel_document__custom_formality_list"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-174">
+        <dropTable tableName="rel_document__vehicle_list"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-175">
+        <dropTable tableName="rel_license__border_gate_list"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-176">
+        <dropColumn columnName="document_id" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-177">
+        <dropColumn columnName="document_id" tableName="license_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-178">
+        <dropColumn columnName="im_export_date" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-179">
+        <dropColumn columnName="is_nsw_recall" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-180">
+        <dropColumn columnName="new_license_id" tableName="license_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-181">
+        <dropColumn columnName="old_license_id" tableName="license_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-182">
+        <dropSequence sequenceName="sequence_generator"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-1">
+        <setTableRemarks tableName="custom_formality"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-2">
+        <setTableRemarks tableName="district"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-3">
+        <setTableRemarks tableName="document_attachment"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-4">
+        <setTableRemarks tableName="document_attachment_type"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-5">
+        <setTableRemarks tableName="document_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-6">
+        <setTableRemarks tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-7">
+        <setTableRemarks tableName="license_drug_precursor"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-8">
+        <setTableRemarks tableName="license_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-9">
+        <setTableRemarks tableName="nsw_status"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-10">
+        <setTableRemarks tableName="organization"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-11">
+        <setTableRemarks tableName="process_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-12">
+        <setTableRemarks tableName="province"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-13">
+        <setTableRemarks tableName="quantity_unit"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-14">
+        <setTableRemarks tableName="status"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-15">
+        <setTableRemarks tableName="step_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-16">
+        <setTableRemarks tableName="vehicle"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-17">
+        <setTableRemarks tableName="ward"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-18">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="action_time" tableName="license_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-19">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="active_time" tableName="step_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-20">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="cert_bussiness_registry_issued_date" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-21">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="completed_time" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-22">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="completed_time" tableName="step_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-23">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="effective_date" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-24">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="expiry_date" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-25">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="border_gate"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-26">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-27">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="document_type"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-28">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="drug_precursor"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-29">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="process"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-30">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="role"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-31">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="step"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-32">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="step_in_process"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-33">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="im_export_end_date" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-34">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="im_export_start_date" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-35">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="issued_date" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-36">
+        <setColumnRemarks columnDataType="uuid" columnName="old_nsw_status_id" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-37">
+        <setColumnRemarks columnDataType="uuid" columnName="old_status_id" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-38">
+        <setColumnRemarks columnDataType="uuid" columnName="parent_id" tableName="organization"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-39">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="processing_time" tableName="document_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-40">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="receive_time" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-41">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="sign_date" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717404437904-42">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="start_processing_time" tableName="document_history"/>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,172 @@
+[
+  {
+    "stt": 1,
+    "code": "CHECK_01",
+    "name": "Thành phố Hà Nội"
+  },
+  {
+    "stt": 2,
+    "code": "CHECK_04",
+    "name": "Tỉnh Cao Bằng"
+  },
+  {
+    "stt": 3,
+    "code": "CHECK_08",
+    "name": "Tỉnh Tuyên Quang"
+  },
+  {
+    "stt": 4,
+    "code": "CHECK_11",
+    "name": "Tỉnh Điện Biên"
+  },
+  {
+    "stt": 5,
+    "code": "CHECK_12",
+    "name": "Tỉnh Lai Châu"
+  },
+  {
+    "stt": 6,
+    "code": "CHECK_14",
+    "name": "Tỉnh Sơn La"
+  },
+  {
+    "stt": 7,
+    "code": "CHECK_15",
+    "name": "Tỉnh Lào Cai"
+  },
+  {
+    "stt": 8,
+    "code": "CHECK_19",
+    "name": "Tỉnh Thái Nguyên"
+  },
+  {
+    "stt": 9,
+    "code": "CHECK_20",
+    "name": "Tỉnh Lạng Sơn"
+  },
+  {
+    "stt": 10,
+    "code": "CHECK_22",
+    "name": "Tỉnh Quảng Ninh"
+  },
+  {
+    "stt": 11,
+    "code": "CHECK_24",
+    "name": "Tỉnh Bắc Ninh"
+  },
+  {
+    "stt": 12,
+    "code": "CHECK_25",
+    "name": "Tỉnh Phú Thọ"
+  },
+  {
+    "stt": 13,
+    "code": "CHECK_31",
+    "name": "TP Hải Phòng"
+  },
+  {
+    "stt": 14,
+    "code": "CHECK_33",
+    "name": "Tỉnh Hưng Yên"
+  },
+  {
+    "stt": 15,
+    "code": "CHECK_37",
+    "name": "Tỉnh Ninh Bình"
+  },
+  {
+    "stt": 16,
+    "code": "CHECK_38",
+    "name": "Tỉnh Thanh Hóa"
+  },
+  {
+    "stt": 17,
+    "code": "CHECK_40",
+    "name": "Tỉnh Nghệ An"
+  },
+  {
+    "stt": 18,
+    "code": "CHECK_42",
+    "name": "Tỉnh Hà Tĩnh"
+  },
+  {
+    "stt": 19,
+    "code": "CHECK_44",
+    "name": "Tỉnh Quảng Trị"
+  },
+  {
+    "stt": 20,
+    "code": "CHECK_46",
+    "name": " Thành phố Huế"
+  },
+  {
+    "stt": 21,
+    "code": "CHECK_48",
+    "name": "TP Đà Nẵng"
+  },
+  {
+    "stt": 22,
+    "code": "CHECK_51",
+    "name": "Tỉnh Quảng Ngãi"
+  },
+  {
+    "stt": 23,
+    "code": "CHECK_52",
+    "name": "Tỉnh Gia Lai"
+  },
+  {
+    "stt": 24,
+    "code": "CHECK_56",
+    "name": "Tỉnh Khánh Hòa"
+  },
+  {
+    "stt": 25,
+    "code": "CHECK_66",
+    "name": "Tỉnh Đắk Lắk"
+  },
+  {
+    "stt": 26,
+    "code": "CHECK_68",
+    "name": "Tỉnh Lâm Đồng"
+  },
+  {
+    "stt": 27,
+    "code": "CHECK_75",
+    "name": "Tỉnh Đồng Nai"
+  },
+  {
+    "stt": 28,
+    "code": "CHECK_79",
+    "name": "TP Hồ Chí Minh"
+  },
+  {
+    "stt": 29,
+    "code": "CHECK_80",
+    "name": "Tỉnh Tây Ninh"
+  },
+  {
+    "stt": 30,
+    "code": "CHECK_82",
+    "name": "Tỉnh Đồng Tháp"
+  },
+  {
+    "stt": 31,
+    "code": "CHECK_86",
+    "name": "Tỉnh Vĩnh Long"
+  },
+  {
+    "stt": 32,
+    "code": "CHECK_91",
+    "name": "Tỉnh An Giang"
+  },
+  {
+    "stt": 33,
+    "code": "CHECK_92",
+    "name": "TP Cần Thơ"
+  },
+  {
+    "stt": 34,
+    "code": "CHECK_96",
+    "name": "Tỉnh Cà Mau"
+  }
+]

@@ -1,0 +1,330 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="DuowngTora (generated)" id="1717406675528-1">
+        <dropForeignKeyConstraint baseTableName="district" constraintName="fk_district__province_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-2">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__district_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-3">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__document_type_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-4">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__expert_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-5">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__issued_by_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-6">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__license_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-7">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__nsw_status_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-8">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__process_doc_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-9">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__production_district_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-10">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__production_province_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-11">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__production_ward_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-12">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__province_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-13">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__status_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-14">
+        <dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__ward_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-15">
+        <dropForeignKeyConstraint baseTableName="document_attachment" constraintName="fk_document_attachment__doc_attachment_type_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-16">
+        <dropForeignKeyConstraint baseTableName="document_attachment" constraintName="fk_document_attachment__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-17">
+        <dropForeignKeyConstraint baseTableName="document_border_gate" constraintName="fk_document_border_gate__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-18">
+        <dropForeignKeyConstraint baseTableName="document_custom_formality" constraintName="fk_document_custom_formality__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-19">
+        <dropForeignKeyConstraint baseTableName="document_history" constraintName="fk_document_history__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-20">
+        <dropForeignKeyConstraint baseTableName="document_history" constraintName="fk_document_history__processor_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-21">
+        <dropForeignKeyConstraint baseTableName="document_type" constraintName="fk_document_type__created_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-22">
+        <dropForeignKeyConstraint baseTableName="document_type" constraintName="fk_document_type__deleted_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-23">
+        <dropForeignKeyConstraint baseTableName="document_type" constraintName="fk_document_type__modified_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-24">
+        <dropForeignKeyConstraint baseTableName="document_type" constraintName="fk_document_type__process_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-25">
+        <dropForeignKeyConstraint baseTableName="document_vehicle" constraintName="fk_document_vehicle__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-26">
+        <dropForeignKeyConstraint baseTableName="drug_precursor" constraintName="fk_drug_precursor__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-27">
+        <dropForeignKeyConstraint baseTableName="drug_precursor" constraintName="fk_drug_precursor__origin_country_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-28">
+        <dropForeignKeyConstraint baseTableName="drug_precursor" constraintName="fk_drug_precursor__quantity_unit_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-29">
+        <dropForeignKeyConstraint baseTableName="jhi_user" constraintName="fk_jhi_user__organization_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-30">
+        <dropForeignKeyConstraint baseTableName="jhi_user" constraintName="fk_jhi_user__role_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-31">
+        <dropForeignKeyConstraint baseTableName="license" constraintName="fk_license__created_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-32">
+        <dropForeignKeyConstraint baseTableName="license" constraintName="fk_license__issued_by_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-33">
+        <dropForeignKeyConstraint baseTableName="license" constraintName="fk_license__modified_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-34">
+        <dropForeignKeyConstraint baseTableName="license_border_gate" constraintName="fk_license_border_gate__licenses_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-35">
+        <dropForeignKeyConstraint baseTableName="license_drug_precursor" constraintName="fk_license_drug_precursor__license_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-36">
+        <dropForeignKeyConstraint baseTableName="license_drug_precursor" constraintName="fk_license_drug_precursor__origin_country_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-37">
+        <dropForeignKeyConstraint baseTableName="license_drug_precursor" constraintName="fk_license_drug_precursor__quantity_unit_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-38">
+        <dropForeignKeyConstraint baseTableName="license_history" constraintName="fk_license_history__license_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-39">
+        <dropForeignKeyConstraint baseTableName="license_history" constraintName="fk_license_history__processor_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-40">
+        <dropForeignKeyConstraint baseTableName="organization" constraintName="fk_organization__created_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-41">
+        <dropForeignKeyConstraint baseTableName="organization" constraintName="fk_organization__deleted_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-42">
+        <dropForeignKeyConstraint baseTableName="organization" constraintName="fk_organization__modified_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-43">
+        <dropForeignKeyConstraint baseTableName="process" constraintName="fk_process__created_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-44">
+        <dropForeignKeyConstraint baseTableName="process" constraintName="fk_process__deleted_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-45">
+        <dropForeignKeyConstraint baseTableName="process" constraintName="fk_process__modified_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-46">
+        <dropForeignKeyConstraint baseTableName="rel_step__user_in_steps" constraintName="fk_rel_step__user_in_steps__step_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-47">
+        <dropForeignKeyConstraint baseTableName="rel_step__user_in_steps" constraintName="fk_rel_step__user_in_steps__user_in_steps_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-48">
+        <dropForeignKeyConstraint baseTableName="rel_step_doc__user_in_step_docs" constraintName="fk_rel_step_doc__user_in_step_docs__step_doc_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-49">
+        <dropForeignKeyConstraint baseTableName="rel_step_doc__user_in_step_docs" constraintName="fk_rel_step_doc__user_in_step_docs__user_in_step_docs_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-50">
+        <dropForeignKeyConstraint baseTableName="rel_step_in_process__user_in_steps" constraintName="fk_rel_step_in_process__user_in_steps__step_in_process_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-51">
+        <dropForeignKeyConstraint baseTableName="rel_step_in_process__user_in_steps" constraintName="fk_rel_step_in_process__user_in_steps__user_in_steps_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-52">
+        <dropForeignKeyConstraint baseTableName="request_edit_doc" constraintName="fk_request_edit_doc__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-53">
+        <dropForeignKeyConstraint baseTableName="request_edit_doc" constraintName="fk_request_edit_doc__processor_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-54">
+        <dropForeignKeyConstraint baseTableName="request_withdraw_doc" constraintName="fk_request_withdraw_doc__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-55">
+        <dropForeignKeyConstraint baseTableName="request_withdraw_doc" constraintName="fk_request_withdraw_doc__processor_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-56">
+        <dropForeignKeyConstraint baseTableName="role" constraintName="fk_role__created_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-57">
+        <dropForeignKeyConstraint baseTableName="role" constraintName="fk_role__deleted_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-58">
+        <dropForeignKeyConstraint baseTableName="role" constraintName="fk_role__modified_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-59">
+        <dropForeignKeyConstraint baseTableName="step" constraintName="fk_step__created_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-60">
+        <dropForeignKeyConstraint baseTableName="step" constraintName="fk_step__deleted_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-61">
+        <dropForeignKeyConstraint baseTableName="step" constraintName="fk_step__modified_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-62">
+        <dropForeignKeyConstraint baseTableName="step_doc" constraintName="fk_step_doc__document_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-63">
+        <dropForeignKeyConstraint baseTableName="step_doc" constraintName="fk_step_doc__process_doc_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-64">
+        <dropForeignKeyConstraint baseTableName="step_in_process" constraintName="fk_step_in_process__created_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-65">
+        <dropForeignKeyConstraint baseTableName="step_in_process" constraintName="fk_step_in_process__deleted_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-66">
+        <dropForeignKeyConstraint baseTableName="step_in_process" constraintName="fk_step_in_process__modified_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-67">
+        <dropForeignKeyConstraint baseTableName="step_in_process" constraintName="fk_step_in_process__process_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-68">
+        <dropForeignKeyConstraint baseTableName="ward" constraintName="fk_ward__district_id"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-69">
+        <dropUniqueConstraint constraintName="ux_document__license_id" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-70">
+        <dropUniqueConstraint constraintName="ux_document__nsw_code" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-71">
+        <dropUniqueConstraint constraintName="ux_document__process_doc_id" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-72">
+        <dropTable tableName="border_gate"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-73">
+        <dropTable tableName="custom_formality"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-74">
+        <dropTable tableName="district"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-75">
+        <dropTable tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-76">
+        <dropTable tableName="document_attachment"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-77">
+        <dropTable tableName="document_attachment_type"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-78">
+        <dropTable tableName="document_border_gate"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-79">
+        <dropTable tableName="document_custom_formality"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-80">
+        <dropTable tableName="document_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-81">
+        <dropTable tableName="document_type"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-82">
+        <dropTable tableName="document_vehicle"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-83">
+        <dropTable tableName="drug_precursor"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-84">
+        <dropTable tableName="jhi_user"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-85">
+        <dropTable tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-86">
+        <dropTable tableName="license_border_gate"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-87">
+        <dropTable tableName="license_drug_precursor"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-88">
+        <dropTable tableName="license_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-89">
+        <dropTable tableName="nsw_status"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-90">
+        <dropTable tableName="organization"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-91">
+        <dropTable tableName="orgin_country"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-92">
+        <dropTable tableName="origin_country"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-93">
+        <dropTable tableName="process"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-94">
+        <dropTable tableName="process_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-95">
+        <dropTable tableName="province"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-96">
+        <dropTable tableName="quantity_unit"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-97">
+        <dropTable tableName="rel_step__user_in_steps"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-98">
+        <dropTable tableName="rel_step_doc__user_in_step_docs"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-99">
+        <dropTable tableName="rel_step_in_process__user_in_steps"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-100">
+        <dropTable tableName="request_edit_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-101">
+        <dropTable tableName="request_withdraw_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-102">
+        <dropTable tableName="role"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-103">
+        <dropTable tableName="status"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-104">
+        <dropTable tableName="step"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-105">
+        <dropTable tableName="step_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-106">
+        <dropTable tableName="step_in_process"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-107">
+        <dropTable tableName="vehicle"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-108">
+        <dropTable tableName="ward"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717406675528-109">
+        <dropSequence sequenceName="sequence_generator"/>
+    </changeSet>
+</databaseChangeLog>

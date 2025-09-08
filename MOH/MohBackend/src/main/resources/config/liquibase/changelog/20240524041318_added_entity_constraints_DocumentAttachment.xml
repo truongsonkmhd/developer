@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity DocumentAttachment.
+    -->
+    <changeSet id="20240524041318-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="document_id"
+                                 baseTableName="document_attachment"
+                                 constraintName="fk_document_attachment__document_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="document"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="doc_attachment_type_id"
+                                 baseTableName="document_attachment"
+                                 constraintName="fk_document_attachment__doc_attachment_type_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="document_attachment_type"
+                                 />
+    </changeSet>
+</databaseChangeLog>

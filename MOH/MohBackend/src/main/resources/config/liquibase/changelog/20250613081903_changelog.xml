@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="ADMIN (generated)" id="1749802770106-1">
+<createTable tableName="template_support_document">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="template_support_documentPK"/>
+</column>
+<column name="document_type_code" type="VARCHAR(255)"/>
+<column name="document_type_name" type="VARCHAR(255)"/>
+<column name="file_code" type="VARCHAR(255)"/>
+<column name="file_name" type="VARCHAR(255)"/>
+<column name="is_activated" type="BOOLEAN"/>
+<column name="is_fill_in" type="BOOLEAN"/>
+<column name="link" type="VARCHAR(255)"/>
+<column name="stt" type="INTEGER"/>
+</createTable>
+</changeSet>
+</databaseChangeLog>

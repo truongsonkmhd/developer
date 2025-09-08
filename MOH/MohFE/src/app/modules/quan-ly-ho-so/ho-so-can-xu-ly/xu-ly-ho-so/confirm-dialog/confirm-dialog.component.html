@@ -1,0 +1,10 @@
+<div class="w-full">
+  <div class="w-full text-center font-bold text-2xl">
+    {{ data.title }}
+  </div>
+  <div>{{ data.content }}</div>
+  <div class="flex justify-end gap-2 mt-2">
+    <button mat-flat-button class="rounded" color="primary" (click)="onConfirm()"> {{ "dongY" | transloco | capitalize }}</button>
+  </div>
+
+</div>

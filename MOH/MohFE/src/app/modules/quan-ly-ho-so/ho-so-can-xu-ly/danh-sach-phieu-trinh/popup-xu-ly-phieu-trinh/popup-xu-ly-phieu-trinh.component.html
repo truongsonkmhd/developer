@@ -1,0 +1,101 @@
+<div class="w-full">
+    <div class="flex">
+        <div class="w-full text-center font-bold custom-text-size">
+            {{ "phieuTrinh" | transloco | capitalize }}
+        </div>
+        <button mat-icon-button (click)="closePopup()">
+            <mat-icon> close </mat-icon>
+        </button>
+    </div>
+    <div class="w-full mt-2">
+        <form action="" [formGroup]="xuLyForm">
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label class="text-black font-bold custom-text-label">{{
+                    "reason" | transloco
+                }} </mat-label>
+                <textarea
+                    name=""
+                    id=""
+                    matInput
+                    [readonly]="isLoading"
+                    (input)="onInputChange()"
+                    formControlName="reason"
+                    [maxLength]="2000"
+                ></textarea>
+            </mat-form-field>
+            <div
+                *ngIf="
+                    danhSachLyDoGoiY.length > 0 &&
+                    xuLyForm.get('reason')?.value !== '' &&
+                    isShowDanhSachGoiy
+                "
+                class="absolute max-h-48 overflow-y-auto bg-white border border-gray-300 rounded-lg shadow-lg z-10"
+                style="width: calc(100% - 48px)"
+            >
+                <div
+                    *ngFor="let suggestion of danhSachLyDoGoiY"
+                    (click)="onSelectLyDoGoiY(suggestion)"
+                    class="p-2 cursor-pointer hover:bg-gray-200"
+                >
+                    {{ suggestion }}
+                </div>
+            </div>
+        </form>
+        <div class="w-full mb-2 flex">
+            <button
+                mat-icon-button
+                (click)="inputFile.click()"
+                [matTooltip]="'attachment' | transloco | capitalize"
+            >
+                <mat-icon svgIcon="feather:paperclip"></mat-icon>
+            </button>
+            <input
+                #inputFile
+                hidden
+                (change)="eventUpload($event)"
+                type="file"
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+                name=""
+                id=""
+            />
+            <div
+                class="flex ml-2 items-center truncate"
+                [matTooltip]="fileName"
+            >
+                {{ fileName }}
+            </div>
+        </div>
+    </div>
+    <div class="flex justify-end gap-4">
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="btnDongY()"
+            class="rounded"
+        >
+            {{ "dongY" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="btnTuChoi()"
+            class="rounded"
+        >
+            {{ "tuChoi" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="warn"
+            (click)="closePopup()"
+            class="rounded"
+        >
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>
+<div
+    class="w-full h-full absolute top-0 left-0 flex justify-center items-center bg-[#fefefe] opacity-30 z-10"
+    *ngIf="isLoading"
+>
+    <mat-spinner class=""></mat-spinner>
+</div>

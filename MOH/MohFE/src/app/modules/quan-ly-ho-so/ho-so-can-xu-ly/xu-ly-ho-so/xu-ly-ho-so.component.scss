@@ -1,0 +1,20 @@
+#term * {
+    background-color: aquamarine !important;
+}
+h4 {
+    display: inline !important;
+}
+p {
+    display: inline !important;
+    background-color: bisque !important;
+}
+.ql-align-center{
+    display: inline !important;
+}
+
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden; 
+  text-overflow: ellipsis; 
+  max-width: 100px; 
+}

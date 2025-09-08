@@ -1,0 +1,44 @@
+/* ----------------------------------------------------------------------------------------------------- */
+/*  @ Import/write your custom styles here.
+/*  @ Styles from this file will override 'vendors.scss' and Fuse's base styles.
+/* ----------------------------------------------------------------------------------------------------- */
+
+@use 'node_modules/@ngneat/hot-toast/src/styles/styles.scss';
+
+span.mdc-floating-label--required::after {
+  color: red;
+}
+
+@media print {
+  #printContainer>.printedPage {
+    width: 99% !important;
+  }
+}
+
+::ng-deep .mat-mdc-select-trigger {
+  font-family: 'Times New Roman', serif !important;
+  font-size: 16px !important;
+}
+
+::ng-deep .mat-mdc-option {
+  font-family: 'Times New Roman', serif !important;
+  font-size: 16px !important;
+}
+
+::ng-deep .mat-mdc-option input {
+  font-family: 'Times New Roman', serif !important;
+  font-size: 16px !important;
+}
+
+::ng-deep .mdc-menu-surface.mat-mdc-select-panel {
+  font-family: 'Times New Roman', serif !important;
+}
+
+/* Utility classes for use in the template */
+.font-times-new-roman {
+  font-family: 'Times New Roman', serif !important;
+}
+
+.text-base {
+  font-size: 16px !important;
+}

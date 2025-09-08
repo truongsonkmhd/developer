@@ -1,0 +1,1411 @@
+<div class="w-full bg-card">
+    <div class="flex justify-between">
+        <div class="flex sticky">
+            <button mat-icon-button (click)="backPage()">
+                <mat-icon svgIcon="heroicons_outline:chevron-left"></mat-icon>
+            </button>
+            <div class="w-full text-center font-bold text-2xl my-1 ml-2">
+                {{ "quyTrinh" | transloco | capitalize }}
+                {{
+                loaiQuyTrinhFromQuery == loaiQuyTrinh.XULY
+                ? "xử lý"
+                : loaiQuyTrinhFromQuery == loaiQuyTrinh.THUHOI
+                ? "thu hồi giấy phép"
+                : "điều chỉnh giấy phép"
+                }}
+            </div>
+        </div>
+        <div class="flex gap-2">
+            <button mat-flat-button (click)="btnSave()" *ngIf="editMode"
+                class="rounded text-primary text-xl hover:bg-primary hover:text-white">
+                <mat-icon svgIcon="feather:save"></mat-icon>
+                <span class="ml-1 px-2">
+                    {{ "save" | transloco | capitalize }}
+                </span>
+            </button>
+            <button mat-flat-button *ngIf="!editMode && !quyTrinh.isDeleted" (click)="clickToToggleEdit()"
+                class="rounded text-primary text-xl hover:bg-primary hover:text-white">
+                <mat-icon svgIcon="feather:edit"></mat-icon>
+                <span class="ml-1 px-2">
+                    {{ "edit" | transloco | capitalize }}
+                </span>
+            </button>
+            <button mat-flat-button class="rounded text-warn text-xl hover:bg-warn hover:text-white"
+                (click)="backPage()">
+                <mat-icon svgIcon="feather:x"></mat-icon>
+                <span class="ml-1 px-2">
+                    {{ "close" | transloco | capitalize }}
+                </span>
+            </button>
+        </div>
+    </div>
+    <div class="w-full sticky pb-2 mt-4">
+        <form action="" class="px-2" [formGroup]="quyTrinhForm">
+            <div class="w-full flex gap-2 px-2">
+                <mat-form-field class="w-full fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{ "maQuyTrinh" | transloco | capitalize }}
+                    </mat-label>
+                    <input type="text" matInput formControlName="code" [readonly]="!editMode" maxlength="255" />
+                </mat-form-field>
+                <mat-form-field class="w-full fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{ "tenQuyTrinh" | transloco | capitalize }}
+                    </mat-label>
+                    <input type="text" matInput formControlName="name" [readonly]="!editMode" maxlength="255" />
+                </mat-form-field>
+            </div>
+            <div class="w-full flex gap-2 px-2" *ngIf="loaiQuyTrinhFromQuery == loaiQuyTrinh.XULY">
+                <mat-form-field class="w-1/2 fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{
+                        "trangThaiNhanYeuCauSuaDoi" | transloco | capitalize
+                        }}
+                        <span class="text-red-500">*</span>
+                    </mat-label>
+
+                    <input type="text" matInput [value]="statusQuyTrinh.initNSWEditStatus?.name" (keyup)="
+                            filterStepStatus(
+                                $event,
+                                'stepStatuses',
+                                'filterInitStepStatus',
+                                'name'
+                            )
+                        " maxlength="255" (blur)="closeFilterStepProcess()" [matAutocomplete]="initNSWEditStatus"
+                        [placeholder]="
+                            'chonTrangThaiDoanhNghiepHoanThanhBoSung'
+                                | transloco
+                                | capitalize
+                        " [readonly]="!editMode" />
+                    <mat-autocomplete #initNSWEditStatus="matAutocomplete" (closed)="closeFilterStepProcess()">
+                        <mat-option *ngFor="let status of filterInitStepStatus" [value]="status.name" (click)="
+                                clickToSelectStep('initNSWEditStatus', status)
+                            " [disabled]="!editMode">
+                            {{ status.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <button #matShuffix mat-icon-button *ngIf="editMode" (click)="
+                            quyTrinh.initNSWEditStatus.name = '';
+                            statusQuyTrinh.initNSWEditStatus.name = '';
+                            quyTrinhForm.controls['initNSWEditStatus'].reset()
+                        ">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+                <mat-form-field class="w-1/2 fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{ "trangThaiDongYSuaDoi" | transloco | capitalize }}
+                        <span class="text-red-500">*</span>
+                    </mat-label>
+
+                    <input type="text" matInput [value]="statusQuyTrinh.approveNSWEditStatus?.name" (keyup)="
+                            filterStepStatus(
+                                $event,
+                                'stepStatuses',
+                                'filterInitStepStatus',
+                                'name'
+                            )
+                        " maxlength="255" (blur)="closeFilterStepProcess()" [matAutocomplete]="approveNSWEditStatus"
+                        [placeholder]="
+                            'chonTrangThaiDoanhNghiepHoanThanhBoSung'
+                                | transloco
+                                | capitalize
+                        " [readonly]="!editMode" />
+                    <mat-autocomplete #approveNSWEditStatus="matAutocomplete" (closed)="closeFilterStepProcess()">
+                        <mat-option *ngFor="let status of filterInitStepStatus" [value]="status.name" (click)="
+                                clickToSelectStep(
+                                    'approveNSWEditStatus',
+                                    status
+                                )
+                            " [disabled]="!editMode">
+                            {{ status.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <button #matShuffix mat-icon-button *ngIf="editMode" (click)="
+                            quyTrinh.approveNSWEditStatus.name = '';
+                            statusQuyTrinh.approveNSWEditStatus.name = '';
+                            quyTrinhForm.controls[
+                                'approveNSWEditStatus'
+                            ].reset()
+                        ">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+            </div>
+            <div class="w-full flex gap-2 px-2" *ngIf="loaiQuyTrinhFromQuery == loaiQuyTrinh.XULY">
+                <mat-form-field class="w-1/2 fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{ "trangThaiNhanYeuCauRut" | transloco | capitalize }}
+                        <span class="text-red-500">*</span>
+                    </mat-label>
+
+                    <input type="text" matInput [value]="statusQuyTrinh.initNSWWithDrawStatus?.name" (keyup)="
+                            filterStepStatus(
+                                $event,
+                                'stepStatuses',
+                                'filterInitStepStatus',
+                                'name'
+                            )
+                        " maxlength="255" (blur)="closeFilterStepProcess()" [matAutocomplete]="initNSWWithDrawStatus"
+                        [placeholder]="
+                            'chonTrangThaiDoanhNghiepHoanThanhBoSung'
+                                | transloco
+                                | capitalize
+                        " [readonly]="!editMode" />
+                    <mat-autocomplete #initNSWWithDraw #initNSWWithDrawStatus="matAutocomplete"
+                        (closed)="closeFilterStepProcess()">
+                        <mat-option *ngFor="let status of filterInitStepStatus" [value]="status.name" (click)="
+                                clickToSelectStep(
+                                    'initNSWWithDrawStatus',
+                                    status
+                                )
+                            " [disabled]="!editMode">
+                            {{ status.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <button #matShuffix mat-icon-button *ngIf="editMode" (click)="
+                            initNSWWithDraw.deselect();
+                            quyTrinh.initNSWWithDrawStatus.name = '';
+                            statusQuyTrinh.initNSWWithDrawStatus.name = '';
+                            quyTrinhForm.controls[
+                                'initNSWWithDrawStatus'
+                            ].reset()
+                        ">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+                <mat-form-field class="w-1/2 fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{ "trangThaiDongYRut" | transloco | capitalize }}
+                        <span class="text-red-500">*</span>
+                    </mat-label>
+
+                    <input type="text" matInput [value]="statusQuyTrinh.approveNSWWithDrawStatus?.name" (keyup)="
+                            filterStepStatus(
+                                $event,
+                                'stepStatuses',
+                                'filterInitStepStatus',
+                                'name'
+                            )
+                        " maxlength="255" (blur)="closeFilterStepProcess()"
+                        [matAutocomplete]="approveNSWWithDrawStatus" [placeholder]="
+                            'chonTrangThaiDoanhNghiepHoanThanhBoSung'
+                                | transloco
+                                | capitalize
+                        " [readonly]="!editMode" />
+                    <mat-autocomplete #approveNSWWithDrawStatus="matAutocomplete" (closed)="closeFilterStepProcess()">
+                        <mat-option *ngFor="let status of filterInitStepStatus" [value]="status.name" (click)="
+                                clickToSelectStep(
+                                    'approveNSWWithDrawStatus',
+                                    status
+                                )
+                            " [disabled]="!editMode">
+                            {{ status.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <button #matShuffix mat-icon-button *ngIf="editMode" (click)="
+                            quyTrinh.approveNSWWithDrawStatus.name = '';
+                            statusQuyTrinh.approveNSWWithDrawStatus.name = '';
+                            quyTrinhForm.controls[
+                                'approveNSWWithDrawStatus'
+                            ].reset()
+                        ">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+            </div>
+            <div class="w-full flex gap-2 px-2">
+                <mat-form-field class="w-1/2 fuse-mat-dense">
+                    <mat-label class="text-black">
+                        <span *ngIf="loaiQuyTrinhFromQuery == loaiQuyTrinh.XULY">
+                            {{ "trangThaiBanDau" | transloco | capitalize }}
+                        </span>
+                        <span *ngIf="loaiQuyTrinhFromQuery == loaiQuyTrinh.THUHOI">
+                            {{
+                            "trangThaiBatDauThuHoi" | transloco | capitalize
+                            }}
+                        </span>
+                        <span *ngIf="
+                                loaiQuyTrinhFromQuery == loaiQuyTrinh.DIEUCHINH
+                            ">
+                            {{
+                            "trangThaiBatDauDieuChinh"
+                            | transloco
+                            | capitalize
+                            }}
+                        </span>
+                        <span class="text-red-500">*</span>
+                    </mat-label>
+                    <input type="text" matInput maxlength="255" [value]="statusQuyTrinh.initStepStatus?.name" (keyup)="
+                            filterStepStatus(
+                                $event,
+                                'stepStatuses',
+                                'filterInitStepStatus',
+                                'name'
+                            )
+                        " (blur)="closeFilterStepProcess()" [matAutocomplete]="initStepStatus" [placeholder]="
+                            'chonTrangThaiDoanhNghiepHoanThanhBoSung'
+                                | transloco
+                                | capitalize
+                        " [readonly]="!editMode" />
+                    <mat-autocomplete #initStepStatus="matAutocomplete" (closed)="closeFilterStepProcess()">
+                        <mat-option *ngFor="let status of filterInitStepStatus" [value]="status.name" (click)="
+                                clickToSelectStep('initStepStatus', status)
+                            " [disabled]="!editMode">
+                            {{ status.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <button #matShuffix mat-icon-button *ngIf="editMode" (click)="
+                            quyTrinh.initStepStatus.name = '';
+                            statusQuyTrinh.initStepStatus.name = '';
+                            quyTrinhForm.controls['initStepStatus'].reset()
+                        ">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+                <mat-form-field class="w-1/2 fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{
+                        "trangThaiDoanhNghiepTraKetQuaThanhToanPhi"
+                        | transloco
+                        | capitalize
+                        }}
+                        <span class="text-red-500">*</span>
+                    </mat-label>
+
+                    <input type="text" matInput [value]="statusQuyTrinh.recievePaidInfoNswStatus?.name" (keyup)="
+                            filterStepStatus(
+                                $event,
+                                'stepStatuses',
+                                'filterInitStepStatus',
+                                'name'
+                            )
+                        " maxlength="255" (blur)="closeFilterStepProcess()"
+                        [matAutocomplete]="recievePaidInfoNswStatus" [placeholder]="
+                            'chonTrangThaiDoanhNghiepTraKetQuaThanhToanPhi'
+                                | transloco
+                                | capitalize
+                        " [readonly]="!editMode" />
+                    <mat-autocomplete #recievePaidInfoNswStatus="matAutocomplete" (closed)="closeFilterStepProcess()">
+                        <mat-option *ngFor="let status of filterInitStepStatus" [value]="status.name" (click)="
+                                clickToSelectStep(
+                                    'recievePaidInfoNswStatus',
+                                    status
+                                )
+                            " [disabled]="!editMode">
+                            {{ status.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <button #matShuffix mat-icon-button *ngIf="editMode" (click)="
+                            quyTrinh.recievePaidInfoNswStatus.name = '';
+                            statusQuyTrinh.recievePaidInfoNswStatus.name = '';
+                            quyTrinhForm.controls[
+                                'recievePaidInfoNswStatus'
+                            ].reset()
+                        ">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+            </div>
+        </form>
+        <div class="w-full px-2" *ngIf="loaiQuyTrinhFromQuery != loaiQuyTrinh.XULY">
+            <div class="flex gap-2 ml-2 items-center">
+                <button *ngIf="loaiQuyTrinhFromQuery == loaiQuyTrinh.THUHOI" mat-icon-button
+                    (click)="clickToSelectUserGroup()" [matTooltip]="
+                        'themNhomNguoiDungThuHoi' | transloco | capitalize
+                    " color="primary">
+                    <mat-icon class="icon-size-7" svgIcon="feather:users"></mat-icon>
+                </button>
+                <button *ngIf="loaiQuyTrinhFromQuery == loaiQuyTrinh.DIEUCHINH" mat-icon-button
+                    (click)="clickToSelectUserGroup()" [matTooltip]="
+                        'themNhomNguoiDungDieuChinh' | transloco | capitalize
+                    " color="primary">
+                    <mat-icon class="icon-size-7" svgIcon="feather:users"></mat-icon>
+                </button>
+                <span class="">
+                    {{ "nhomDeXuat" | transloco | capitalize }}
+                    {{
+                    loaiQuyTrinhFromQuery == loaiQuyTrinh.THUHOI
+                    ? "thu hồi"
+                    : "điều chỉnh"
+                    }}
+                    {{ "giayPhep" | transloco }}
+                </span>
+            </div>
+            <mat-chip-listbox *ngIf="
+                    quyTrinh?.userGroupList && quyTrinh?.userGroupList.length
+                ">
+                <mat-chip *ngFor="let item of quyTrinh.userGroupList; let i = index">
+                    {{ item.name }}
+                    <button *ngIf="editMode" matChipRemove (click)="removeUserGroup(i)">
+                        <mat-icon>cancel</mat-icon>
+                    </button>
+                </mat-chip>
+            </mat-chip-listbox>
+        </div>
+    </div>
+    <div class="w-full grid grid-cols-3 md:grid-cols-12">
+        <div class="w-full col-span-1 md:col-span-3">
+            <div class="w-full text-center text-2xl font-bold my-1 border-b-2">
+                {{ "cauHinhQuyen" | transloco | capitalize }}
+            </div>
+        </div>
+        <div class="w-full col-span-2 md:col-span-9">
+            <div class="w-full text-center font-bold text-2xl my-1 sticky border-b-2">
+                Danh sách bước
+            </div>
+        </div>
+    </div>
+    <div class="w-full grid grid-cols-3 md:grid-cols-12">
+        <div class="w-full col-span-1 md:col-span-3">
+            <div *ngFor="
+                    let item of currentTab === 'branchDocFail'
+                        ? quenHoSoKhongDat
+                        : quyens;
+                    let i = index
+                ">
+                <div class="my-1 text-center italic w-full" *ngIf="i == 0 && item.isNSW == 1">
+                    {{ "chucNangGiaoTiepNSW" | transloco | capitalize }}
+                </div>
+                <div class="my-1 text-center italic w-full" *ngIf="borderIndex == i">
+                    {{ "chucNangXuLyNoiBo" | transloco | capitalize }}
+                </div>
+                <mat-checkbox [disabled]="!editMode" (change)="selectQuyen(item, $event)"
+                    [checked]="selection.isSelected(item)">
+                    {{ item.value }}
+                </mat-checkbox>
+                <div class="flex justify-end w-full md:pr-4 sm:pr-4"
+                    *ngIf="selection.isSelected(item) && item.isShow && (currentTab ? (currentTab === 'branchDocPass' ? buocQuyTrinhs[selectedStepIndex]?.branchDocPass[selectedSubStepIndex]?.[item.key] : buocQuyTrinhs[selectedStepIndex]?.branchDocFail[selectedSubStepIndex]?.[item.key]) : buocQuyTrinhs[indexSelectedBuoc]?.[item.key])">
+                    <mat-form-field class="fuse-mat-dense w-11/12 -mt-2">
+                        <input type="text"
+                            [ngModel]="(currentTab ? (currentTab === 'branchDocPass' ? buocQuyTrinhs[selectedStepIndex]?.branchDocPass[selectedSubStepIndex]?.[item.status] : buocQuyTrinhs[selectedStepIndex]?.branchDocFail[selectedSubStepIndex]?.[item.status]) : buocQuyTrinhs[indexSelectedBuoc]?.[item.status]) || ''"
+                            matInput (keyup)="
+                                filterStepStatus(
+                                    $event,
+                                    'stepStatuses',
+                                    'filterStepStatuses',
+                                    'name'
+                                )
+                            " maxlength="255" (blur)="blurAuToInput(item)" [matAutocomplete]="auto" [placeholder]="
+                                item.key === 'isAppraiseDoc'
+                                    ? ('trangThaiThamDinhDat'
+                                      | transloco
+                                      | capitalize)
+                                    : ('chonTrangThai' | transloco | capitalize)
+                            " />
+                        <mat-autocomplete #auto="matAutocomplete" (closed)="closedAutocomplete()">
+                            <mat-option *ngFor="let status of filterStepStatuses" [value]="status.name"
+                                (click)="selectStepStatus(item, status)" [disabled]="!editMode">
+                                {{ status.name }}
+                            </mat-option>
+                        </mat-autocomplete>
+                        <button #matShuffix mat-icon-button *ngIf="editMode" (click)="
+                                buocQuyTrinhs[indexSelectedBuoc][item.status] =
+                                    null;
+                                buocQuyTrinhs[indexSelectedBuoc][
+                                    item.statusId
+                                ] = null
+                            ">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                        <button [disabled]="!editMode" #matShuffix mat-icon-button (click)="
+                                $event.preventDefault();
+                                $event.stopPropagation();
+                                createStepStatus()
+                            ">
+                            <mat-icon svgIcon="feather:plus"></mat-icon>
+                        </button>
+                    </mat-form-field>
+                </div>
+                <div class="flex justify-end w-full md:pr-4 sm:pr-4" *ngIf="
+                        item.key == 'isExportCVC04' &&
+                        selection.isSelected(item)
+                    ">
+                    <mat-form-field class="fuse-mat-dense w-11/12 -mt-2 -mb-1">
+                        <input type="text" matInput [placeholder]="
+                                'chonNguoiKyCVXNK' | transloco | capitalize
+                            " (click)="selectUser()" [value]="
+                                (currentTab
+                                    ? currentTab === 'branchDocPass'
+                                        ? buocQuyTrinhs[selectedStepIndex]
+                                              ?.branchDocPass[
+                                              selectedSubStepIndex
+                                          ]?.signNameExportCVC04
+                                        : buocQuyTrinhs[selectedStepIndex]
+                                              ?.branchDocFail[
+                                              selectedSubStepIndex
+                                          ]?.signNameExportCVC04
+                                    : buocQuyTrinhs[indexSelectedBuoc]
+                                          ?.signNameExportCVC04) ?? ''
+                            " readonly />
+                    </mat-form-field>
+                </div>
+                <div class="flex justify-end w-full md:pr-4 sm:pr-4" *ngIf="
+                        item.key == 'isExportCVC04' &&
+                        selection.isSelected(item)
+                    ">
+                    <mat-form-field class="fuse-mat-dense w-11/12 -mt-2 -mb-1">
+                        <input type="text" matInput [placeholder]="
+                                'chucDanhKy' | transloco | capitalize
+                            " maxlength="255" [ngModel]="
+                                currentTab
+                                    ? currentTab === 'branchDocPass'
+                                        ? buocQuyTrinhs[selectedStepIndex]
+                                              .branchDocPass[
+                                              selectedSubStepIndex
+                                          ].signRankExportCVC04
+                                        : buocQuyTrinhs[selectedStepIndex]
+                                              .branchDocFail[
+                                              selectedSubStepIndex
+                                          ].signRankExportCVC04
+                                    : buocQuyTrinhs[indexSelectedBuoc]
+                                          .signRankExportCVC04
+                            " />
+                    </mat-form-field>
+                </div>
+
+                <!-- thêm cấu hình chọn bước quy trình sẽ trả lại -->
+                <div class="flex justify-end w-full md:pr-4 sm:pr-4" *ngIf="
+                        item.key == 'isGiveBackDoc' &&
+                        selection.isSelected(item)
+                    ">
+                    <mat-form-field class="fuse-mat-dense w-11/12 -mt-2">
+                        <mat-select [placeholder]="
+                                'chonBuocQuyTrinhSeTraLai'
+                                    | transloco
+                                    | capitalize
+                            " [value]="
+                                currentTab
+                                    ? currentTab === 'branchDocPass'
+                                        ? buocQuyTrinhs[selectedStepIndex]
+                                              ?.branchDocPass[
+                                              selectedSubStepIndex
+                                          ]?.sttStepGiveBackDoc
+                                        : buocQuyTrinhs[selectedStepIndex]
+                                              ?.branchDocFail[
+                                              selectedSubStepIndex
+                                          ]?.sttStepGiveBackDoc
+                                    : buocQuyTrinhs[indexSelectedBuoc]
+                                          ?.sttStepGiveBackDoc
+                            ">
+                            <mat-option *ngIf="
+                                    loaiQuyTrinhFromQuery ==
+                                        loaiQuyTrinh.DIEUCHINH ||
+                                    loaiQuyTrinhFromQuery == loaiQuyTrinh.THUHOI
+                                " (click)="selectBuocQuyTrinhTraLai(-1)" [value]="-1">
+                                {{ "nguoiDeXuat" | transloco | capitalize }}
+                            </mat-option>
+                            <mat-option *ngFor="
+                                    let buocQuyTrinh of getBuocQuyTrinhCanGiveBack();
+                                    let i = index
+                                " [value]="buocQuyTrinh.sttInProcess ?? i + 1" (click)="
+                                    selectBuocQuyTrinhTraLai(
+                                        buocQuyTrinh?.sttInProcess ?? i + 1
+                                    )
+                                " [disabled]="!editMode">
+                                Bước {{ i + 1 }}: {{ buocQuyTrinh?.name }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <!-- -->
+                <!-- thêm cấu hình chọn bước quy trình phê duyệt sẽ đi tiếp -->
+                <div class="flex justify-end w-full md:pr-4 sm:pr-4" *ngIf="
+                        item.key == 'isApproveAppraiseDoc' &&
+                        selection.isSelected(item)
+                    ">
+                    <mat-form-field class="fuse-mat-dense w-11/12 -mt-2">
+                        <mat-select [placeholder]="
+                                'chonBuocQuyTrinh' | transloco | capitalize
+                            " [value]="
+                                currentTab
+                                    ? currentTab === 'branchDocPass'
+                                        ? buocQuyTrinhs[selectedStepIndex]
+                                              ?.branchDocPass[
+                                              selectedSubStepIndex
+                                          ]?.sttStepApproveAppraiseDoc
+                                        : buocQuyTrinhs[selectedStepIndex]
+                                              ?.branchDocFail[
+                                              selectedSubStepIndex
+                                          ]?.sttStepApproveAppraiseDoc
+                                    : buocQuyTrinhs[indexSelectedBuoc]
+                                          ?.sttStepApproveAppraiseDoc
+                            ">
+                            <mat-option *ngIf="
+                                    loaiQuyTrinhFromQuery ==
+                                        loaiQuyTrinh.DIEUCHINH ||
+                                    loaiQuyTrinhFromQuery == loaiQuyTrinh.THUHOI
+                                " (click)="selectBuocQuyTrinhPheDuyet(-1)" [value]="-1">
+                                {{ "nguoiDeXuat" | transloco | capitalize }}
+                            </mat-option>
+                            <mat-option *ngFor="
+                                    let buocQuyTrinh of getBuocQuyTrinhCanGiveBack();
+                                    let i = index
+                                " [value]="
+                                    buocQuyTrinh.sttStepApproveAppraiseDoc ??
+                                    i + 1
+                                " (click)="selectBuocQuyTrinhPheDuyet(i + 1)" [disabled]="!editMode">
+                                Bước {{ i + 1 }}: {{ buocQuyTrinh?.name }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <!-- -->
+
+                <!-- thêm cấu hình trạng thái doanh nghiệp đã gửi sửa đổi bổ sung -->
+                <div class="flex justify-end w-full md:pr-4 sm:pr-4" *ngIf="
+                        item.key == 'isRequestEditNswDoc' &&
+                        selection.isSelected(item)
+                    ">
+                    <mat-form-field class="fuse-mat-dense w-11/12 -mt-2">
+                        <input type="text"
+                            [ngModel]="(currentTab ? (currentTab === 'branchDocPass' ? buocQuyTrinhs[selectedStepIndex]?.branchDocPass[selectedSubStepIndex]?.[item.subStatus] : buocQuyTrinhs[selectedStepIndex]?.branchDocFail[selectedSubStepIndex]?.[item.subStatus]) : buocQuyTrinhs[indexSelectedBuoc]?.[item.subStatus])"
+                            maxlength="255" matInput (keyup)="
+                                filterStepStatus(
+                                    $event,
+                                    'stepStatuses',
+                                    'filterStepStatuses',
+                                    'name'
+                                )
+                            " (blur)="blurAuToInput(item)" [matAutocomplete]="auto" [placeholder]="
+                                'chonTrangThaiDoanhNghiepHoanThanhBoSung'
+                                    | transloco
+                                    | capitalize
+                            " />
+                        <mat-autocomplete #auto="matAutocomplete" (closed)="closedAutocomplete()">
+                            <mat-option *ngFor="let status of filterStepStatuses" [value]="status.name"
+                                (click)="selectSubStepStatus(item, status)" [disabled]="!editMode">
+                                {{ status.name }}
+                            </mat-option>
+                        </mat-autocomplete>
+                        <button #matShuffix mat-icon-button *ngIf="editMode" (click)="
+                                buocQuyTrinhs[indexSelectedBuoc][
+                                    item.subStatus
+                                ] = null;
+                                buocQuyTrinhs[indexSelectedBuoc][
+                                    item.subStatusId
+                                ] = null
+                            ">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                        <button [disabled]="!editMode" #matShuffix mat-icon-button (click)="
+                                $event.preventDefault();
+                                $event.stopPropagation();
+                                createStepStatus()
+                            ">
+                            <mat-icon svgIcon="feather:plus"></mat-icon>
+                        </button>
+                    </mat-form-field>
+                </div>
+
+                <!-- thêm cấu hình trạng thái doanh nghiệp đã khắc phục -->
+                <div class="flex justify-end w-full md:pr-4 sm:pr-4" *ngIf="
+                        item.key == 'isRemedyRequestNswDoc' &&
+                        selection.isSelected(item)
+                    ">
+                    <mat-form-field class="fuse-mat-dense w-11/12 -mt-2">
+                        <input type="text"
+                            [ngModel]="(currentTab ? (currentTab === 'branchDocPass' ? buocQuyTrinhs[selectedStepIndex]?.branchDocPass[selectedSubStepIndex]?.[item.subStatus] : buocQuyTrinhs[selectedStepIndex]?.branchDocFail[selectedSubStepIndex]?.[item.subStatus]) : buocQuyTrinhs[indexSelectedBuoc]?.[item.subStatus])"
+                            maxlength="255" matInput (keyup)="
+                                filterStepStatus(
+                                    $event,
+                                    'stepStatuses',
+                                    'filterStepStatuses',
+                                    'name'
+                                )
+                            " (blur)="blurAuToInput(item)" [matAutocomplete]="auto" [placeholder]="
+                                'chonTrangThaiDoanhNghiepHoanThanhKhacPhuc'
+                                    | transloco
+                                    | capitalize
+                            " />
+                        <mat-autocomplete #auto="matAutocomplete" (closed)="closedAutocomplete()">
+                            <mat-option *ngFor="let status of filterStepStatuses" [value]="status.name"
+                                (click)="selectSubStepStatus(item, status)" [disabled]="!editMode">
+                                {{ status.name }}
+                            </mat-option>
+                        </mat-autocomplete>
+                        <button #matShuffix mat-icon-button *ngIf="editMode" (click)="
+                                buocQuyTrinhs[indexSelectedBuoc][
+                                    item.subStatus
+                                ] = null;
+                                buocQuyTrinhs[indexSelectedBuoc][
+                                    item.subStatusId
+                                ] = null
+                            ">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                        <button [disabled]="!editMode" #matShuffix mat-icon-button (click)="
+                                $event.preventDefault();
+                                $event.stopPropagation();
+                                createStepStatus()
+                            ">
+                            <mat-icon svgIcon="feather:plus"></mat-icon>
+                        </button>
+                    </mat-form-field>
+                </div>
+
+                <!-- Tạo Văn Bản  -->
+                <!-- <div
+                    class="flex justify-end w-full md:pr-4 sm:pr-4"
+                    *ngIf="item.key == 'isDraftingDoc' && selection.isSelected(item)"
+                >
+                    <mat-form-field class="fuse-mat-dense w-11/12 -mt-2">
+                        <mat-select
+                            [placeholder]="'mauLoaiVanBan' | transloco | capitalize"
+                            [multiple]="true"
+                            [value]="(currentTab ? (currentTab === 'branchDocPass' ? buocQuyTrinhs[selectedStepIndex]?.branchDocPass[selectedSubStepIndex]?.allowDraftingDocCodes : buocQuyTrinhs[selectedStepIndex]?.branchDocFail[selectedSubStepIndex]?.allowDraftingDocCodes) : buocQuyTrinhs[indexSelectedBuoc]?.allowDraftingDocCodes) || []"
+                            (selectionChange)="selectMultipleDocCodes($event, item)"
+                        >
+                            <mat-option
+                                *ngFor="let code of docCodes"
+                                [value]="code"
+                                [disabled]="!editMode"
+                            >
+                                {{ code }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div> -->
+
+                <div class="flex justify-end w-full md:pr-4 sm:pr-4" *ngIf="
+                        item.key == 'isAppraiseDoc' &&
+                        selection.isSelected(item)
+                    ">
+                    <mat-form-field class="fuse-mat-dense w-11/12 -mt-2">
+                        <input type="text"
+                            [ngModel]="(currentTab ? (currentTab === 'branchDocPass' ? buocQuyTrinhs[selectedStepIndex]?.branchDocPass[selectedSubStepIndex]?.[item.subStatus] : buocQuyTrinhs[selectedStepIndex]?.branchDocFail[selectedSubStepIndex]?.[item.subStatus]) : buocQuyTrinhs[indexSelectedBuoc]?.[item.subStatus])"
+                            maxlength="255" matInput (keyup)="
+                                filterStepStatus(
+                                    $event,
+                                    'stepStatuses',
+                                    'filterStepStatuses',
+                                    'name'
+                                )
+                            " (blur)="blurAuToInput(item)" [matAutocomplete]="auto" [placeholder]="
+                                'trangThaiThamDinhKhongDat'
+                                    | transloco
+                                    | capitalize
+                            " />
+                        <mat-autocomplete #auto="matAutocomplete" (closed)="closedAutocomplete()">
+                            <mat-option *ngFor="let status of filterStepStatuses" [value]="status.name"
+                                (click)="selectSubStepStatus(item, status)" [disabled]="!editMode">
+                                {{ status.name }}
+                            </mat-option>
+                        </mat-autocomplete>
+                        <button #matShuffix mat-icon-button *ngIf="editMode" (click)="
+                                buocQuyTrinhs[indexSelectedBuoc][
+                                    item.subStatus
+                                ] = null;
+                                buocQuyTrinhs[indexSelectedBuoc][
+                                    item.subStatusId
+                                ] = null
+                            ">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                        <button [disabled]="!editMode" #matShuffix mat-icon-button (click)="
+                                $event.preventDefault();
+                                $event.stopPropagation();
+                                createStepStatus()
+                            ">
+                            <mat-icon svgIcon="feather:plus"></mat-icon>
+                        </button>
+                    </mat-form-field>
+                </div>
+
+                <!--  trạng thánh doanh nghiệp trả kế quả -->
+                <div class="flex justify-end w-full md:pr-4 sm:pr-4" *ngIf="
+                        item.key == 'isConfirmPaymentNswDoc' &&
+                        selection.isSelected(item)
+                    ">
+                    <mat-form-field class="fuse-mat-dense w-11/12 -mt-2">
+                        <input type="text"
+                            [ngModel]="(currentTab ? (currentTab === 'branchDocPass' ? buocQuyTrinhs[selectedStepIndex]?.branchDocPass[selectedSubStepIndex]?.[item.subStatus] : buocQuyTrinhs[selectedStepIndex]?.branchDocFail[selectedSubStepIndex]?.[item.subStatus]) : buocQuyTrinhs[indexSelectedBuoc]?.[item.subStatus])"
+                            maxlength="255" matInput (keyup)="
+                                filterStepStatus(
+                                    $event,
+                                    'stepStatuses',
+                                    'filterStepStatuses',
+                                    'name'
+                                )
+                            " (blur)="blurAuToInput(item)" [matAutocomplete]="auto" [placeholder]="
+                                'trangThaiDoanhNghiepTraKetQuaThanhToanPhi'
+                                    | transloco
+                                    | capitalize
+                            " />
+                        <mat-autocomplete #auto="matAutocomplete" (closed)="closedAutocomplete()">
+                            <mat-option *ngFor="let status of filterStepStatuses" [value]="status.name"
+                                (click)="selectSubStepStatus(item, status)" [disabled]="!editMode">
+                                {{ status.name }}
+                            </mat-option>
+                        </mat-autocomplete>
+                        <button #matShuffix mat-icon-button *ngIf="editMode" (click)="
+                                buocQuyTrinhs[indexSelectedBuoc][
+                                    item.subStatus
+                                ] = null;
+                                buocQuyTrinhs[indexSelectedBuoc][
+                                    item.subStatusId
+                                ] = null
+                            ">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                        <button [disabled]="!editMode" #matShuffix mat-icon-button (click)="
+                                $event.preventDefault();
+                                $event.stopPropagation();
+                                createStepStatus()
+                            ">
+                            <mat-icon svgIcon="feather:plus"></mat-icon>
+                        </button>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full col-span-2 md:col-span-9 border-l">
+            <ng-container class="w-full overflow-y-auto h-[75vh] p-4 border-t-2">
+                <ng-container *ngFor="
+                        let item of buocQuyTrinhs;
+                        let i = index;
+                        trackBy: trackByFn
+                    ">
+                    <div class="px-4 py-2 grid grid-cols-12 items-center my-2 mx-4"
+                        (click)="clickToSelectBuoc(item, i)">
+                        <div class="col-span-11 my-1 p-2 border-2" [ngClass]="{
+                                'bg-[#E7E7E7]': i == indexSelectedBuoc
+                            }">
+                            <div class="flex justify-between">
+                                <div class="font-bold text-2xl my-1 w-full">
+                                    Bước {{ i + 1 }}
+                                </div>
+                            </div>
+                            <div class="w-full mt-1 gap-4 flex">
+                                <div class="flex w-full gap-2">
+                                    <span class="mt-2 md:whitespace-nowrap">
+                                        {{ "tenBuoc" | transloco | capitalize }}
+                                        <span class="text-red-500">*</span>
+                                    </span>
+                                    <mat-form-field class="w-full fuse-mat-dense">
+                                        <input type="text" [readonly]="!editMode" [placeholder]="
+                                                'tenBuoc'
+                                                    | transloco
+                                                    | capitalize
+                                            " (keyup)="
+                                                item.name = $event.target.value
+                                            " [value]="item.name" maxlength="255" matInput />
+                                    </mat-form-field>
+                                </div>
+                                <div class="flex w-full gap-2">
+                                    <span class="mt-2 md:whitespace-nowrap">
+                                        {{ "thoiHanXuLy" | transloco }}
+                                    </span>
+                                    <mat-form-field class="w-full fuse-mat-dense">
+                                        <input matInput maxlength="255" [readonly]="!editMode" type="text" (keyup)="
+                                                item.deadlineTime =
+                                                    $event.target.value;
+                                                checkRegex(item.deadlineTime, i)
+                                            " [value]="item?.deadlineTime" />
+                                        <span #matShuffix>{{
+                                            "ngay" | transloco
+                                            }}</span>
+                                        <mat-error *ngIf="arrCheckRegex[i]">
+                                            {{
+                                            "errorFormat"
+                                            | transloco
+                                            | capitalize
+                                            }}
+                                        </mat-error>
+                                    </mat-form-field>
+                                </div>
+                            </div>
+                            <div class="w-full flex gap-4 mt-1">
+                                <div class="flex gap-2 w-full items-center">
+                                    <span class="md:whitespace-nowrap">
+                                        {{
+                                        "processUserGroup"
+                                        | transloco
+                                        | capitalize
+                                        }}
+                                        <span class="text-red-500">*</span>
+                                    </span>
+                                    <button *ngIf="editMode" mat-icon-button color="primary"
+                                        (click)="clickToChinhSuaNguoiXuLy(i)" [matTooltip]="
+                                            'themNhomNguoiDung'
+                                                | transloco
+                                                | capitalize
+                                        ">
+                                        <mat-icon class="icon-size-8"
+                                            svgIcon="heroicons_outline:user-circle"></mat-icon>
+                                    </button>
+                                    <mat-chip-listbox>
+                                        <mat-chip *ngIf="item.userGroup">{{
+                                            item.userGroup.name
+                                            }}</mat-chip>
+                                    </mat-chip-listbox>
+                                </div>
+                                <div class="flex gap-2 w-full items-center">
+                                    <span class="md:whitespace-nowrap">
+                                        {{
+                                        "nguoiXuLyMacDinh"
+                                        | transloco
+                                        | capitalize
+                                        }}
+                                        <span class="text-red-500">*</span>
+                                    </span>
+                                    <mat-chip-listbox>
+                                        <mat-chip *ngIf="item.defaultUser">{{
+                                            item.defaultUser.fullName
+                                            }}</mat-chip>
+                                    </mat-chip-listbox>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-span-1 px-4 text-center" *ngIf="editMode">
+                            <button mat-icon-button (click)="clickToXoaBuoc(i)"
+                                *ngIf="editMode && buocQuyTrinhs.length > 1" [matTooltip]="
+                                    'xoaBuoc' | transloco | capitalize
+                                " class="my-1">
+                                <mat-icon class="icon-size-8" color="warn" svgIcon="heroicons_outline:trash"></mat-icon>
+                            </button>
+                            <div>
+                                <button mat-icon-button *ngIf="
+                                        i > 0 &&
+                                        i <= buocQuyTrinhs.length - 1 &&
+                                        !item.isHasBranching
+                                    " (click)="clickToMoveUp(i)" class="mb-1" color="primary" [matTooltip]="
+                                        'moveUp' | transloco | capitalize
+                                    ">
+                                    <mat-icon class="icon-size-8" svgIcon="feather:arrow-up-circle"></mat-icon>
+                                </button>
+                            </div>
+                            <div>
+                                <button mat-icon-button *ngIf="
+                                        buocQuyTrinhs.length > 1 &&
+                                        i < buocQuyTrinhs.length - 1
+                                    " (click)="clickToAddToIndex(i)" class="mb-1" [matTooltip]="
+                                        'add' | transloco | capitalize
+                                    ">
+                                    <mat-icon class="icon-size-8" style="color: green !important"
+                                        svgIcon="feather:plus-circle"></mat-icon>
+                                </button>
+                                <button mat-icon-button *ngIf="
+                                        buocQuyTrinhs.length > 1 &&
+                                        i < buocQuyTrinhs.length - 2
+                                    " (click)="clickToMoveDown(i)" class="mb-1" color="primary" [matTooltip]="
+                                        'moveDown' | transloco | capitalize
+                                    ">
+                                    <mat-icon class="icon-size-8" svgIcon="feather:arrow-down-circle"></mat-icon>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Checkbox rẽ nhánh -->
+                        <div class="flex items-center" style="width: 200px !important">
+                            <mat-checkbox class="w-full" *ngIf="
+                                    editMode && i === buocQuyTrinhs.length - 1
+                                " [checked]="item.isHasBranching" (change)="toggleBranchConfigTabs(i, $event)"
+                                [matTooltip]="
+                                    hasBranchingStep && !item.isHasBranching
+                                        ? ('onlyOneBranchingAllowed'
+                                          | transloco
+                                          | capitalize)
+                                        : ('toggleBranching'
+                                          | transloco
+                                          | capitalize)
+                                " [matTooltipDisabled]="
+                                    !hasBranchingStep || item.isHasBranching
+                                ">
+                                {{ "toggleBranching" | transloco | capitalize }}
+                            </mat-checkbox>
+                        </div>
+                    </div>
+                    <!-- Tab rẽ nhánh -->
+                    <div class="px-2 py-1 grid grid-cols-12 items-center my-2 mx-4">
+                        <mat-tab-group (selectedTabChange)="onTabChange($event)" class="col-span-11 my-1 p-2 border-2"
+                            *ngIf="item.isHasBranching" mat-align-tabs="start" animationDuration="0ms">
+                            <mat-tab label="{{
+                                    'branchDocPass' | transloco | capitalize
+                                }}">
+                                <div style="background-color: #ffff">
+                                    <ng-container *ngFor="
+                                            let subStep of item.branchDocPass;
+                                            let j = index;
+                                            trackBy: trackByFn
+                                        ">
+                                        <div class="grid grid-cols-12 items-center" (click)="
+                                                selectSubStep(
+                                                    item,
+                                                    i,
+                                                    subStep,
+                                                    j,
+                                                    'branchDocPass'
+                                                )
+                                            ">
+                                            <div class="col-span-11 p-2 border-2 my-2" [ngClass]="{
+                                                    'bg-[#E7E7E7]':
+                                                        j ==
+                                                            selectedSubStepIndex &&
+                                                        currentTab ===
+                                                            'branchDocPass'
+                                                }">
+                                                <div class="flex justify-between">
+                                                    <div class="font-bold text-2xl my-1 w-full">
+                                                        Bước rẽ nhánh
+                                                        {{ j + 1 }}
+                                                    </div>
+                                                </div>
+                                                <div class="w-full mt-1 gap-4 flex">
+                                                    <div class="flex w-full gap-2">
+                                                        <span class="mt-2 md:whitespace-nowrap">
+                                                            {{
+                                                            "tenBuoc"
+                                                            | transloco
+                                                            | capitalize
+                                                            }}
+                                                            <span class="text-red-500">*</span>
+                                                        </span>
+                                                        <mat-form-field class="w-full fuse-mat-dense">
+                                                            <input type="text" [readonly]="
+                                                                    !editMode
+                                                                " [placeholder]="
+                                                                    'tenBuoc'
+                                                                        | transloco
+                                                                        | capitalize
+                                                                " (keyup)="
+                                                                    subStep.name =
+                                                                        $event.target.value
+                                                                " [value]="
+                                                                    subStep.name
+                                                                " maxlength="255" matInput />
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div class="flex w-full gap-2">
+                                                        <span class="mt-2 md:whitespace-nowrap">
+                                                            {{
+                                                            "thoiHanXuLy"
+                                                            | transloco
+                                                            }}
+                                                        </span>
+                                                        <mat-form-field class="w-full fuse-mat-dense">
+                                                            <input matInput maxlength="255" [readonly]="
+                                                                    !editMode
+                                                                " type="text" (keyup)="
+                                                                    subStep.deadlineTime =
+                                                                        $event.target.value;
+                                                                    checkRegex(
+                                                                        subStep.deadlineTime,
+                                                                        i
+                                                                    )
+                                                                " [value]="
+                                                                    subStep?.deadlineTime
+                                                                " />
+                                                            <span #matShuffix>{{
+                                                                "ngay"
+                                                                | transloco
+                                                                }}</span>
+                                                            <mat-error *ngIf="
+                                                                    arrCheckRegex[
+                                                                        i
+                                                                    ]
+                                                                ">
+                                                                {{
+                                                                "errorFormat"
+                                                                | transloco
+                                                                | capitalize
+                                                                }}
+                                                            </mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                </div>
+                                                <div class="w-full flex gap-4 mt-1">
+                                                    <div class="flex gap-2 w-full items-center">
+                                                        <span class="md:whitespace-nowrap">
+                                                            {{
+                                                            "processUserGroup"
+                                                            | transloco
+                                                            | capitalize
+                                                            }}
+                                                            <span class="text-red-500">*</span>
+                                                        </span>
+                                                        <button *ngIf="editMode" mat-icon-button color="primary"
+                                                            (click)="
+                                                                clickToChinhSuaNguoiXuLySubStep(
+                                                                    i,
+                                                                    j,
+                                                                    'branchDocPass'
+                                                                )
+                                                            " [matTooltip]="
+                                                                'themNhomNguoiDung'
+                                                                    | transloco
+                                                                    | capitalize
+                                                            ">
+                                                            <mat-icon class="icon-size-8"
+                                                                svgIcon="heroicons_outline:user-circle"></mat-icon>
+                                                        </button>
+                                                        <mat-chip-listbox>
+                                                            <mat-chip *ngIf="
+                                                                    subStep.userGroup
+                                                                ">{{
+                                                                subStep
+                                                                .userGroup
+                                                                .name
+                                                                }}</mat-chip>
+                                                        </mat-chip-listbox>
+                                                    </div>
+                                                    <div class="flex gap-2 w-full items-center">
+                                                        <span class="md:whitespace-nowrap">
+                                                            {{
+                                                            "nguoiXuLyMacDinh"
+                                                            | transloco
+                                                            | capitalize
+                                                            }}
+                                                            <span class="text-red-500">*</span>
+                                                        </span>
+                                                        <mat-chip-listbox>
+                                                            <mat-chip *ngIf="
+                                                                    subStep.defaultUser
+                                                                ">{{
+                                                                subStep
+                                                                .defaultUser
+                                                                .fullName
+                                                                }}</mat-chip>
+                                                        </mat-chip-listbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-span-1 px-4 text-center" *ngIf="editMode">
+                                                <button mat-icon-button (click)="
+                                                        clickToXoaSubBuoc(
+                                                            i,
+                                                            j,
+                                                            'branchDocPass'
+                                                        )
+                                                    " *ngIf="
+                                                        editMode &&
+                                                        item.branchDocPass
+                                                            .length > 1
+                                                    " [matTooltip]="
+                                                        'xoaBuoc'
+                                                            | transloco
+                                                            | capitalize
+                                                    " class="my-1">
+                                                    <mat-icon class="icon-size-8" color="warn"
+                                                        svgIcon="heroicons_outline:trash"></mat-icon>
+                                                </button>
+                                                <div>
+                                                    <button mat-icon-button *ngIf="
+                                                            j > 0 &&
+                                                            j <=
+                                                                item
+                                                                    .branchDocPass
+                                                                    .length -
+                                                                    1
+                                                        " (click)="
+                                                            clickToMoveUpSubBuoc(
+                                                                i,
+                                                                j,
+                                                                'branchDocPass'
+                                                            )
+                                                        " class="mb-1" color="primary" [matTooltip]="
+                                                            'moveUp'
+                                                                | transloco
+                                                                | capitalize
+                                                        ">
+                                                        <mat-icon class="icon-size-8"
+                                                            svgIcon="feather:arrow-up-circle"></mat-icon>
+                                                    </button>
+                                                </div>
+                                                <div>
+                                                    <button mat-icon-button *ngIf="
+                                                            item.branchDocPass
+                                                                .length > 1 &&
+                                                            j <
+                                                                item
+                                                                    .branchDocPass
+                                                                    .length -
+                                                                    1
+                                                        " (click)="
+                                                            clickToMoveDownSubBuoc(
+                                                                i,
+                                                                j,
+                                                                'branchDocPass'
+                                                            )
+                                                        " class="mb-2" color="primary" [matTooltip]="
+                                                            'moveDown'
+                                                                | transloco
+                                                                | capitalize
+                                                        ">
+                                                        <mat-icon class="icon-size-8"
+                                                            svgIcon="feather:arrow-down-circle"></mat-icon>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                    <div class="w-full flex justify-center mt-2">
+                                        <button *ngIf="editMode" mat-flat-button (click)="
+                                                clickToThemSubBuoc(
+                                                    i,
+                                                    'branchDocPass'
+                                                )
+                                            " color="primary">
+                                            <mat-icon svgIcon="heroicons_outline:plus"></mat-icon>
+                                            <span class="ml-1">{{
+                                                "themBuoc"
+                                                | transloco
+                                                | capitalize
+                                                }}</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </mat-tab>
+                            <mat-tab label="{{
+                                    'branchDocFail' | transloco | capitalize
+                                }}">
+                                <div style="background-color: #fff">
+                                    <ng-container *ngFor="
+                                            let subStep of item.branchDocFail;
+                                            let j = index;
+                                            trackBy: trackByFn
+                                        ">
+                                        <div class="grid grid-cols-12 items-center" (click)="
+                                                selectSubStep(
+                                                    item,
+                                                    i,
+                                                    subStep,
+                                                    j,
+                                                    'branchDocFail'
+                                                )
+                                            ">
+                                            <div class="col-span-11 p-2 border-2 my-2" [ngClass]="{
+                                                    'bg-[#E7E7E7]':
+                                                        j ==
+                                                            selectedSubStepIndex &&
+                                                        currentTab ===
+                                                            'branchDocFail'
+                                                }">
+                                                <div class="flex justify-between">
+                                                    <div class="font-bold text-2xl my-1 w-full">
+                                                        Bước rẽ nhánh
+                                                        {{ j + 1 }}
+                                                    </div>
+                                                </div>
+                                                <div class="w-full mt-1 gap-4 flex">
+                                                    <div class="flex w-full gap-2">
+                                                        <span class="mt-2 md:whitespace-nowrap">
+                                                            {{
+                                                            "tenBuoc"
+                                                            | transloco
+                                                            | capitalize
+                                                            }}
+                                                            <span class="text-red-500">*</span>
+                                                        </span>
+                                                        <mat-form-field class="w-full fuse-mat-dense">
+                                                            <input type="text" [readonly]="
+                                                                    !editMode
+                                                                " [placeholder]="
+                                                                    'tenBuoc'
+                                                                        | transloco
+                                                                        | capitalize
+                                                                " (keyup)="
+                                                                    subStep.name =
+                                                                        $event.target.value
+                                                                " [value]="
+                                                                    subStep.name
+                                                                " maxlength="255" matInput />
+                                                        </mat-form-field>
+                                                    </div>
+                                                    <div class="w-full flex gap-2">
+                                                        <span class="mt-2 md:whitespace-nowrap">
+                                                            {{
+                                                            "thoiHanXuLy"
+                                                            | transloco
+                                                            }}
+                                                        </span>
+                                                        <mat-form-field class="w-full fuse-mat-dense">
+                                                            <input matInput maxlength="255" [readonly]="
+                                                                    !editMode
+                                                                " type="text" (keyup)="
+                                                                    subStep.deadlineTime =
+                                                                        $event.target.value;
+                                                                    checkRegex(
+                                                                        subStep.deadlineTime,
+                                                                        i
+                                                                    )
+                                                                " [value]="
+                                                                    subStep?.deadlineTime
+                                                                " />
+                                                            <span #matShuffix>{{
+                                                                "ngay"
+                                                                | transloco
+                                                                }}</span>
+                                                            <mat-error *ngIf="
+                                                                    arrCheckRegex[
+                                                                        i
+                                                                    ]
+                                                                ">
+                                                                {{
+                                                                "errorFormat"
+                                                                | transloco
+                                                                | capitalize
+                                                                }}
+                                                            </mat-error>
+                                                        </mat-form-field>
+                                                    </div>
+                                                </div>
+                                                <div class="w-full flex gap-4 mt-1">
+                                                    <div class="flex gap-2 w-full items-center">
+                                                        <span class="md:whitespace-nowrap">
+                                                            {{
+                                                            "processUserGroup"
+                                                            | transloco
+                                                            | capitalize
+                                                            }}
+                                                            <span class="text-red-500">*</span>
+                                                        </span>
+                                                        <button *ngIf="editMode" mat-icon-button color="primary"
+                                                            (click)="
+                                                                clickToChinhSuaNguoiXuLySubStep(
+                                                                    i,
+                                                                    j,
+                                                                    'branchDocFail'
+                                                                )
+                                                            " [matTooltip]="
+                                                                'themNhomNguoiDung'
+                                                                    | transloco
+                                                                    | capitalize
+                                                            ">
+                                                            <mat-icon class="icon-size-8"
+                                                                svgIcon="heroicons_outline:user-circle"></mat-icon>
+                                                        </button>
+                                                        <mat-chip-listbox>
+                                                            <mat-chip *ngIf="
+                                                                    subStep.userGroup
+                                                                ">{{
+                                                                subStep
+                                                                .userGroup
+                                                                .name
+                                                                }}</mat-chip>
+                                                        </mat-chip-listbox>
+                                                    </div>
+                                                    <div class="flex gap-2 w-full items-center">
+                                                        <span class="md:whitespace-nowrap">
+                                                            {{
+                                                            "nguoiXuLyMacDinh"
+                                                            | transloco
+                                                            | capitalize
+                                                            }}
+                                                            <span class="text-red-500">*</span>
+                                                        </span>
+                                                        <mat-chip-listbox>
+                                                            <mat-chip *ngIf="
+                                                                    subStep.defaultUser
+                                                                ">{{
+                                                                subStep
+                                                                .defaultUser
+                                                                .fullName
+                                                                }}</mat-chip>
+                                                        </mat-chip-listbox>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-span-1 px-4 text-center" *ngIf="editMode">
+                                                <button mat-icon-button (click)="
+                                                        clickToXoaSubBuoc(
+                                                            i,
+                                                            j,
+                                                            'branchDocFail'
+                                                        )
+                                                    " *ngIf="
+                                                        editMode &&
+                                                        item.branchDocFail
+                                                            .length > 1
+                                                    " [matTooltip]="
+                                                        'xoaBuoc'
+                                                            | transloco
+                                                            | capitalize
+                                                    " class="my-1">
+                                                    <mat-icon class="icon-size-8" color="warn"
+                                                        svgIcon="heroicons_outline:trash"></mat-icon>
+                                                </button>
+                                                <div>
+                                                    <button mat-icon-button *ngIf="
+                                                            j > 0 &&
+                                                            j <=
+                                                                item
+                                                                    .branchDocFail
+                                                                    .length -
+                                                                    1
+                                                        " (click)="
+                                                            clickToMoveUpSubBuoc(
+                                                                i,
+                                                                j,
+                                                                'branchDocFail'
+                                                            )
+                                                        " class="mb-1" color="primary" [matTooltip]="
+                                                            'moveUp'
+                                                                | transloco
+                                                                | capitalize
+                                                        ">
+                                                        <mat-icon class="icon-size-8"
+                                                            svgIcon="feather:arrow-up-circle"></mat-icon>
+                                                    </button>
+                                                </div>
+                                                <div>
+                                                    <button mat-icon-button *ngIf="
+                                                            item.branchDocFail
+                                                                .length > 1 &&
+                                                            j <
+                                                                item
+                                                                    .branchDocFail
+                                                                    .length -
+                                                                    1
+                                                        " (click)="
+                                                            clickToMoveDownSubBuoc(
+                                                                i,
+                                                                j,
+                                                                'branchDocFail'
+                                                            )
+                                                        " class="mb-2" color="primary" [matTooltip]="
+                                                            'moveDown'
+                                                                | transloco
+                                                                | capitalize
+                                                        ">
+                                                        <mat-icon class="icon-size-8"
+                                                            svgIcon="feather:arrow-down-circle"></mat-icon>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </ng-container>
+                                    <div class="w-full flex justify-center mt-2">
+                                        <button *ngIf="editMode" mat-flat-button (click)="
+                                                clickToThemSubBuoc(
+                                                    i,
+                                                    'branchDocFail'
+                                                )
+                                            " color="primary">
+                                            <mat-icon svgIcon="heroicons_outline:plus"></mat-icon>
+                                            <span class="ml-1">{{
+                                                "themBuoc"
+                                                | transloco
+                                                | capitalize
+                                                }}</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </mat-tab>
+                        </mat-tab-group>
+                    </div>
+                </ng-container>
+                <div class="w-full flex justify-center mt-2">
+                    <button *ngIf="editMode && !hasBranchingStep" mat-flat-button (click)="clickToThemBuoc()"
+                        id="onSubmit" color="primary">
+                        <mat-icon svgIcon="heroicons_outline:plus"></mat-icon>
+                        <span class="ml-1">{{
+                            "themBuoc" | transloco | capitalize
+                            }}</span>
+                    </button>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,418 @@
+<div *ngIf="document?.hinhThuc == hinhThucValue.NHAPKHAU; else xuatKhau">
+    <div
+        class="mt-2 w-full min-h-[21cm] pt-[2cm] pb-[2cm] pl-[3cm] pr-[1.5cm] border text-[14pt]"
+        style="font-family: 'Times New Roman', Times, serif"
+    >
+        <div class="mt-2">
+            <p class="text-center font-bold">
+                {{ "phuLuc" | transloco }}
+            </p>
+            <p class="text-center font-bold uppercase">
+                {{ "danhMucHoaChatChuaTienChat" | transloco }}
+            </p>
+            <p class="italic text-center">
+                ({{ "giayPhepKemTheo" | transloco }}:
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]': hightLightKey.licenseNumber
+                    }"
+                >
+                    {{
+                        license?.licenseNumber ??
+                            "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+                    }}
+                </span>
+                {{ "ngay" | transloco }}
+                {{ document?.receiveTime | date : "dd" }}
+                {{ "thang" | transloco }}
+                {{ document?.receiveTime | date : "MM" }}
+                {{ "nam" | transloco }}
+                {{ document?.receiveTime | date : "yyyy" }})
+            </p>
+            <div>
+                <table class="">
+                    <thead>
+                        <tr class="border border-collapse border-b-0">
+                            <th class="border border-collapse border-b-0"></th>
+                            <th class="border border-collapse border-b-0"></th>
+                            <th colspan="4" class="border border-collapse">
+                                <p>Thông tin hóa chất/ tên thành phần</p>
+                            </th>
+                            <th class="border border-collapse border-b-0"></th>
+                            <th class="border border-collapse border-b-0"></th>
+                        </tr>
+                        <tr class="border border-collapse border-t-0">
+                            <th class="border border-collapse border-t-0">
+                                {{ "stt" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "traceName" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "tenTienChat" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "casCode" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "formulaChemical" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "concentration" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "quantityUnitName" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "quantity" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{
+                                    "theoHopDongHoaDonPOSo"
+                                        | transloco
+                                        | capitalize
+                                }}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            *ngFor="
+                                let element of isViewButtonXemGiayPhepGoc
+                                    ? newDrugPrecursors
+                                    : drugPrecursors;
+                                let i = index
+                            "
+                            class="border border-collapse"
+                        >
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'casCode',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ i + 1 }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'traceName',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.traceName }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'englishName',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.englishName }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'casCode',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.casCode }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'formulaChemical',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.formulaChemical }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'concentration',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.concentration }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'quantityUnitName',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.quantityUnitName }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'quantity',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.quantity }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'describe',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.describe }}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-template #xuatKhau>
+    <div
+        class="w-full min-h-[29.7cm] pt-[2cm] pb-[2cm] pl-[3cm] pr-[1.5cm] border text-[14pt] mt-4"
+        style="font-family: 'Times New Roman', Times, serif"
+    >
+        <div class="mt-2">
+            <p class="text-center font-bold">
+                {{ "phuLuc" | transloco }}
+            </p>
+            <p class="text-center font-bold uppercase">
+                {{ "danhMucHoaChatChuaTienChat" | transloco }}
+            </p>
+            <p class="italic text-center">
+                ({{ "giayPhepKemTheo" | transloco }}:
+
+                {{
+                    license?.licenseNumber ??
+                        giayPhepForm.get("soKyHieu")?.value ??
+                        "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+                }}
+                {{ "ngay" | transloco }}
+                {{ document?.receiveTime | date : "dd" }}
+                {{ "thang" | transloco }}
+                {{ document?.receiveTime | date : "MM" }}
+                {{ "nam" | transloco }}
+                {{ document?.receiveTime | date : "yyyy" }})
+            </p>
+            <div>
+                <table class="">
+                    <thead>
+                        <tr class="border border-collapse border-b-0">
+                            <!-- <th class="border border-collapse border-b-0"></th> -->
+                            <th class="border border-collapse border-b-0"></th>
+                            <th class="border border-collapse border-b-0"></th>
+                            <th colspan="4" class="border border-collapse">
+                                <p>Thông tin hóa chất/ tên thành phần</p>
+                            </th>
+                            <th class="border border-collapse border-b-0"></th>
+                            <th class="border border-collapse border-b-0"></th>
+                        </tr>
+                        <tr class="border border-collapse border-t-0">
+                            <!-- <th class="border border-collapse border-t-0"></th> -->
+                            <th class="border border-collapse border-t-0">
+                                {{ "stt" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "traceName" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "tenTienChat" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "casCode" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "formulaChemical" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "concentration" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "quantityUnitName" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "quantity" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{
+                                    "theoHopDongHoaDonPOSo"
+                                        | transloco
+                                        | capitalize
+                                }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{
+                                    "chiCucDangKyVaMoToKhaihaiQuan"
+                                        | transloco
+                                        | capitalize
+                                }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{
+                                    "ngươiNhanHangCuoiCung"
+                                        | transloco
+                                        | capitalize
+                                }}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            *ngFor="
+                                let element of isViewButtonXemGiayPhepGoc
+                                    ? newDrugPrecursors
+                                    : drugPrecursors;
+                                let i = index
+                            "
+                            class="border border-collapse"
+                        >
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'casCode',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ i + 1 }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'traceName',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.traceName }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'englishName',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.englishName }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'casCode',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.casCode }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'formulaChemical',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.formulaChemical }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'concentration',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.concentration }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'quantityUnitName',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.quantityUnitName }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'quantity',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.quantity }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'describe',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element?.describe }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'casCode',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ getFieldValueDocumentCustomFormality() }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'casCode',
+                                        element
+                                    )
+                                }"
+                            ></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</ng-template>

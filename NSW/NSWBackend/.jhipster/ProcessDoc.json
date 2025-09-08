@@ -1,0 +1,40 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041327"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "quy trình của Hồ Sơ (clone lại Process)",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "documentation": "tên quy trình",
+      "fieldName": "code",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã quy trình",
+      "fieldName": "name",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "ProcessDoc",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "stepDoc",
+      "otherEntityRelationshipName": "processDoc",
+      "relationshipName": "stepDocs",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

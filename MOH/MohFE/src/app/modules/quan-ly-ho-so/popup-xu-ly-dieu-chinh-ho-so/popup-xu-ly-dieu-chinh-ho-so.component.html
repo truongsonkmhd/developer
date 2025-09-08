@@ -1,0 +1,341 @@
+<div class="h-full">
+    <div class="flex justify-end">
+        <button mat-icon-button (click)="closePopup()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <div class="my-2 flex gap-2 px-8">
+        <div class="whitespace-nowrap text-lg font-bold">
+            {{ "reason" | transloco | capitalize }}:
+        </div>
+        <div class="col-span-4 text-lg">
+            {{ requestEditDoc?.reason }}
+        </div>
+    </div>
+    <div class="flex text-lg justify-center gap-4 relative mt-2">
+        
+        <div [ngSwitch]="documentTypeCode">
+            <app-tthc-01
+                *ngSwitchCase="'1.001422'"
+                [data]="dataDocumentDetail"
+            ></app-tthc-01>
+
+            <app-tthc-04
+                *ngSwitchCase="'1.008435'"
+                [data]="dataDocumentDetail"
+            ></app-tthc-04>
+
+            <app-tthc-03
+                *ngSwitchCase="'1.006424'"
+                [data]="dataDocumentDetail"
+            ></app-tthc-03>
+
+            <app-tthc-09
+                *ngSwitchCase="'1.001411'"
+                [data]="dataDocumentDetail"
+            ></app-tthc-09>
+
+            <!-- Trường hợp không match -->
+            <div *ngSwitchDefault>Không có component phù hợp</div>
+        </div>
+
+        <button
+            mat-icon-button
+            [matTooltip]="'viewChangeInfo' | transloco | capitalize"
+            (click)="showTableChangeInfo = !showTableChangeInfo"
+        >
+            <mat-icon class="icon-size-8" svgIcon="feather:grid"></mat-icon>
+        </button>
+        <div
+            class="top-[0%] right-[0%] w-1/3 bg-card"
+            *ngIf="showTableChangeInfo"
+        >
+            <div class="flex justify-end">
+                <button
+                    mat-icon-button
+                    (click)="showTableChangeInfo = !showTableChangeInfo"
+                >
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+            <div class="grid grid-cols-5">
+                <div
+                    class="col-span-1 border border-collapse p-1 text-center font-bold"
+                >
+                    {{ "keyName" | transloco | capitalize }}
+                </div>
+                <div
+                    class="col-span-2 border border-collapse p-1 text-center font-bold"
+                >
+                    {{ "oldValue" | transloco | capitalize }}
+                </div>
+                <div
+                    class="col-span-2 border border-collapse p-1 text-center font-bold"
+                >
+                    {{ "newValue" | transloco | capitalize }}
+                </div>
+            </div>
+            <ng-container
+                *ngIf="changeAllFors.length || changeDocAttachmentFiles.length"
+            >
+                <div
+                    class="grid grid-cols-5"
+                    *ngFor="let item of changeAllFors"
+                >
+                    <div
+                        class="col-span-1 border border-collapse p-1"
+                        *ngIf="
+                            item.fieldName && shouldDisplayField(item.fieldName)
+                        "
+                        matTooltip="{{
+                            item.fieldName | transloco | capitalize
+                        }}"
+                        [ngClass]="{
+                            truncate: item.fieldName === 'companyEmail'
+                        }"
+                    >
+                        {{ item.fieldName | transloco | capitalize }}
+                    </div>
+                    <div
+                        class="col-span-2 border border-collapse p-1"
+                        *ngIf="
+                            item.oldValue !== null &&
+                            item.oldValue !== undefined &&
+                            shouldDisplayField(item.fieldName)
+                        "
+                        matTooltip="{{
+                            item.oldValue | transloco | capitalize
+                        }}"
+                        [ngClass]="{
+                            truncate: item.fieldName === 'companyEmail'
+                        }"
+                    >
+                        <span
+                            *ngIf="
+                                item.fieldName.includes('Date');
+                                else viewText
+                            "
+                            #viewText
+                        >
+                            {{ item.oldValue | date : "dd/MM/yyyy" }}
+                        </span>
+                        <ng-template #viewText>
+                            {{ item.oldValue }}
+                        </ng-template>
+                    </div>
+                    <div
+                        class="col-span-2 border border-collapse p-1"
+                        *ngIf="
+                            item.newValue !== null &&
+                            item.newValue !== undefined &&
+                            shouldDisplayField(item.fieldName)
+                        "
+                        matTooltip="{{
+                            item.newValue | transloco | capitalize
+                        }}"
+                        [ngClass]="{
+                            truncate: item.fieldName === 'companyEmail'
+                        }"
+                    >
+                        <span
+                            *ngIf="
+                                item.fieldName.includes('Date');
+                                else viewText
+                            "
+                            #viewText
+                        >
+                            {{ item.newValue | date : "dd/MM/yyyy" }}
+                        </span>
+                        <ng-template #viewText>
+                            {{ item.newValue }}
+                        </ng-template>
+                    </div>
+                </div>
+                <!-- Danh sách file thay đổi -->
+                <div
+                    class="grid grid-cols-5"
+                    *ngFor="let item of changeDocAttachmentFiles"
+                >
+                    <div
+                        class="col-span-1 border border-collapse p-1"
+                        *ngIf="
+                            item.fieldName && shouldDisplayField(item.fieldName)
+                        "
+                        matTooltip="{{
+                            item.fieldName | transloco | capitalize
+                        }}"
+                        [ngClass]="{
+                            truncate: item.fieldName === 'companyEmail'
+                        }"
+                    >
+                        {{ item.fieldName | transloco | capitalize }}
+                    </div>
+                    <div
+                        class="col-span-2 border border-collapse p-1 space-y-1"
+                        *ngIf="
+                            item.oldValue !== null &&
+                            item.oldValue !== undefined &&
+                            shouldDisplayField(item.fieldName)
+                        "
+                    >
+                        <div
+                            class="flex justify-between w-full"
+                            *ngFor="let fileChange of item.oldValue"
+                        >
+                            <span
+                                class="w-4/5"
+                                matTooltip="{{
+                                    fileChange.fileName | transloco | capitalize
+                                }}"
+                            >
+                                {{ fileChange?.fileName }}
+                            </span>
+                            <button
+                                class="w-1/5"
+                                [matTooltip]="'taiVe' | transloco | capitalize"
+                                (click)="downloadFile(fileChange)"
+                            >
+                                <mat-icon svgIcon="feather:download"></mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        class="col-span-2 border border-collapse p-1 space-y-1"
+                        *ngIf="
+                            item.oldValue !== null &&
+                            item.oldValue !== undefined &&
+                            shouldDisplayField(item.fieldName)
+                        "
+                    >
+                        <div
+                            class="flex justify-between w-full"
+                            *ngFor="let fileChange of item.newValue"
+                        >
+                            <span
+                                class="w-4/5"
+                                matTooltip="{{
+                                    fileChange.fileName | transloco | capitalize
+                                }}"
+                            >
+                                {{ fileChange?.fileName }}
+                            </span>
+                            <button
+                                class="w-1/5"
+                                [matTooltip]="'taiVe' | transloco | capitalize"
+                                (click)="downloadFile(fileChange)"
+                            >
+                                <mat-icon svgIcon="feather:download"></mat-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-container>
+                <div
+                    class="grid grid-cols-5"
+                    *ngIf="isViewVeh && isViewVehicle"
+                >
+                    <div class="col-span-1 border border-collapse p-1">
+                        <div>
+                            {{ "vehicleLists_name" | transloco | capitalize }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ oldValueStringVehicle }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ newValueStringVehicle }}
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="grid grid-cols-5"
+                    *ngIf="isViewBorber && isViewBorberGate"
+                >
+                    <div class="col-span-1 border border-collapse p-1">
+                        <div>
+                            {{
+                                "borderGateLists_name" | transloco | capitalize
+                            }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ oldValueString }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ newValueString }}
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="grid grid-cols-5"
+                    *ngIf="isViewCus && isViewCustomFormality"
+                >
+                    <div class="col-span-1 border border-collapse p-1">
+                        <div>
+                            {{ "noiLamThuTucHaiQuan" | transloco | capitalize }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ oldValueStringDocumentCustomFormality }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ newValueStringDocumentCustomFormality }}
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+    <div class="flex justify-end gap-4 pt-2">
+        <button
+            *ngIf="isHandleNswRequestEdit"
+            mat-flat-button
+            color="primary"
+            (click)="btnSave(true)"
+            class="rounded"
+        >
+            {{ "dongY" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="btnSave(false)"
+            class="rounded"
+        >
+            {{ "tuChoi" | transloco | capitalize }}
+        </button>
+        <button
+            *ngIf="!isHandleNswRequestEdit"
+            mat-flat-button
+            color="primary"
+            class="rounded"
+            (click)="btnChuyenTiep()"
+        >
+            {{ "chuyenTiep" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="warn"
+            (click)="closePopup()"
+            class="rounded"
+        >
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>
+<!-- <div
+    class="w-full h-full absolute top-0 left-0 flex justify-center items-center bg-[#fefefe] opacity-30 z-10"
+    *ngIf="isLoading"
+>
+    <mat-spinner class=""></mat-spinner>
+</div> -->

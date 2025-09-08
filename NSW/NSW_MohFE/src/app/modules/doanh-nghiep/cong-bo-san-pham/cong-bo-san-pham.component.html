@@ -1,0 +1,1645 @@
+<form
+    [formGroup]="form"
+    class="w-[95%] mx-auto space-y-12 p-4"
+    (ngSubmit)="btnEmitSaveDocument()"
+>
+    <div class="flex items-center justify-center w-full text-[18.67px] gap-4">
+        <label
+            for="productAnnouncementNumber"
+            class="text-left whitespace-nowrap"
+        >
+            {{ "productAnnouncementNumber" | transloco | capitalize
+            }}<span class="text-red-500 text-sm italic">*</span>
+            :
+        </label>
+        <div class="w-[235px]">
+            <input
+                class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                matInput
+                id="productAnnouncementNumber"
+                formControlName="productAnnouncementNumber"
+            />
+            <div
+                class="text-red-500 text-xs mt-1"
+                *ngIf="
+                    form.get('productAnnouncementNumber')?.invalid &&
+                    form.get('productAnnouncementNumber')?.touched
+                "
+            >
+                <span
+                    *ngIf="
+                        form
+                            .get('productAnnouncementNumber')
+                            ?.hasError('required') &&
+                        (form.get('productAnnouncementNumber')?.touched ||
+                            form.get('productAnnouncementNumber')?.dirty)
+                    "
+                    class="text-red-600 italic text-base"
+                >
+                    Trường này là bắt buộc.
+                </span>
+            </div>
+        </div>
+    </div>
+    <!-- Organization Info Section -->
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800">
+            I.
+            {{ "organizationInfo" | transloco | capitalize }}
+        </h2>
+        <div class="space-y-6 ml-4 text-[18.67px] mt-4">
+            <div class="flex items-center w-full gap-4">
+                <label for="organizationName" class="w-[20%] text-left">
+                    {{ "organizationName" | transloco | capitalize
+                    }}<span class="text-red-500 text-sm italic">*</span>:
+                </label>
+                <div class="w-[80%]">
+                    <input
+                        class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                        matInput
+                        id="organizationName"
+                        formControlName="organizationName"
+                    />
+                    <div
+                        class="text-red-500 text-xs mt-1"
+                        *ngIf="
+                            form.get('organizationName')?.invalid &&
+                            form.get('organizationName')?.touched
+                        "
+                    >
+                        <span
+                            *ngIf="
+                                form
+                                    .get('organizationName')
+                                    ?.hasError('required') &&
+                                (form.get('organizationName')?.touched ||
+                                    form.get('organizationName')?.dirty)
+                            "
+                            class="text-red-600 italic text-base"
+                        >
+                            Trường này là bắt buộc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex space-x-6">
+                <div class="flex items-center w-full gap-4">
+                    <label for="province" class="w-[42%] text-left">
+                        {{ "province" | transloco | capitalize
+                        }}<span class="text-red-500 text-sm italic">*</span>:
+                    </label>
+                    <div class="w-[58%]">
+                        <div
+                            class="flex items-center gap-2 w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer px-2"
+                        >
+                            <mat-select
+                                [compareWith]="compareById"
+                                class="roman-select w-full min-w-fit inline-block py-2"
+                                [panelClass]="'roman-panel'"
+                                formControlName="province"
+                                (openedChange)="
+                                    provinceState.searchTerm.setValue('');
+                                    filterSelectList(provinceState)
+                                "
+                            >
+                                <mat-option>
+                                    <input
+                                        type="text"
+                                        placeholder="Tìm kiếm..."
+                                        [formControl]="provinceState.searchTerm"
+                                        (click)="$event.stopPropagation()"
+                                        (keydown.space)="
+                                            $event.stopPropagation()
+                                        "
+                                        (input)="
+                                            filterSelectList(provinceState)
+                                        "
+                                        class="w-full px-2 py-1 border border-gray-300 rounded"
+                                        autocomplete="off"
+                                    />
+                                </mat-option>
+
+                                <mat-option disabled
+                                    >-- Vui lòng chọn Tỉnh/TP --</mat-option
+                                >
+
+                                <mat-option
+                                    *ngFor="
+                                        let province of provinceState.filteredList
+                                    "
+                                    [value]="province"
+                                >
+                                    {{ province.name }}
+                                </mat-option>
+                            </mat-select>
+                            <button
+                                mat-icon-button
+                                matSuffix
+                                *ngIf="form.get('province')?.value"
+                                (click)="clearSelect('province', provinceState)"
+                                type="button"
+                                class="w-6 h-6"
+                            >
+                                <mat-icon class="text-sm">close</mat-icon>
+                            </button>
+                        </div>
+
+                        <div
+                            class="text-red-500 text-xs mt-1"
+                            *ngIf="
+                                form.get('province')?.invalid &&
+                                form.get('province')?.touched
+                            "
+                        >
+                            <span
+                                *ngIf="
+                                    form
+                                        .get('province')
+                                        ?.hasError('required') &&
+                                    (form.get('province')?.touched ||
+                                        form.get('province')?.dirty)
+                                "
+                                class="text-red-600 italic text-base"
+                            >
+                                Trường này là bắt buộc.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center w-full gap-4">
+                    <label for="ward" class="w-[38%] text-left">
+                        {{ "ward" | transloco | capitalize
+                        }}<span class="text-red-500 text-sm italic">*</span>:
+                    </label>
+                    <div class="w-[62%]">
+                        <div
+                            class="flex items-center gap-2 w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer px-2"
+                        >
+                            <mat-select
+                                [compareWith]="compareById"
+                                class="roman-select w-full min-w-fit inline-block py-2"
+                                [panelClass]="'roman-panel'"
+                                formControlName="ward"
+                                (openedChange)="
+                                    wardState.searchTerm.setValue('');
+                                    filterSelectList(wardState)
+                                "
+                            >
+                                <mat-option>
+                                    <input
+                                        type="text"
+                                        placeholder="Tìm kiếm..."
+                                        [formControl]="wardState.searchTerm"
+                                        (click)="$event.stopPropagation()"
+                                        (keydown.space)="
+                                            $event.stopPropagation()
+                                        "
+                                        (input)="filterSelectList(wardState)"
+                                        class="w-full px-2 py-1 border border-gray-300 rounded"
+                                        autocomplete="off"
+                                    />
+                                </mat-option>
+
+                                <mat-option
+                                    *ngIf="form.get('province')?.value"
+                                    disabled
+                                    >-- Vui lòng chọn phường/xã --</mat-option
+                                >
+                                <mat-option
+                                    *ngIf="!form.get('province')?.value"
+                                    disabled
+                                    >-- Vui lòng chọn tỉnh trước --</mat-option
+                                >
+
+                                <mat-option
+                                    *ngFor="let ward of wardState.filteredList"
+                                    [value]="ward"
+                                >
+                                    {{ ward.name }}
+                                </mat-option>
+                            </mat-select>
+                            <button
+                                mat-icon-button
+                                matSuffix
+                                *ngIf="form.get('ward')?.value"
+                                (click)="clearSelect('ward', wardState)"
+                                type="button"
+                                class="w-6 h-6"
+                            >
+                                <mat-icon class="text-sm">close</mat-icon>
+                            </button>
+                        </div>
+
+                        <div
+                            class="text-red-500 text-xs mt-1"
+                            *ngIf="
+                                form.get('ward')?.invalid &&
+                                form.get('ward')?.touched
+                            "
+                        >
+                            <span
+                                *ngIf="
+                                    form.get('ward')?.hasError('required') &&
+                                    (form.get('ward')?.touched ||
+                                        form.get('ward')?.dirty)
+                                "
+                                class="text-red-600 italic text-base"
+                            >
+                                Trường này là bắt buộc.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center w-full gap-4">
+                <label for="address" class="w-[20%] text-left">
+                    {{ "address" | transloco | capitalize
+                    }}<span class="text-red-500 text-sm italic">*</span>:
+                </label>
+                <div class="w-[80%]">
+                    <input
+                        class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                        matInput
+                        id="address"
+                        formControlName="address"
+                    />
+                    <div
+                        class="text-red-500 text-xs mt-1"
+                        *ngIf="
+                            form.get('address')?.invalid &&
+                            form.get('address')?.touched
+                        "
+                    >
+                        <span
+                            *ngIf="
+                                form.get('address')?.hasError('required') &&
+                                (form.get('address')?.touched ||
+                                    form.get('address')?.dirty)
+                            "
+                            class="text-red-600 italic text-base"
+                        >
+                            Trường này là bắt buộc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex space-x-6">
+                <div class="flex items-center w-full gap-4">
+                    <label for="phone" class="w-[42%] text-left">
+                        {{ "phone" | transloco | capitalize
+                        }}<span class="text-red-500 text-sm italic">*</span>:
+                    </label>
+                    <div class="w-[58%]">
+                        <input
+                            class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                            matInput
+                            id="phone"
+                            formControlName="phone"
+                        />
+                        <div
+                            class="text-red-500 text-xs mt-1"
+                            *ngIf="
+                                form.get('phone')?.invalid &&
+                                form.get('phone')?.touched
+                            "
+                        >
+                            <span
+                                *ngIf="
+                                    form.get('phone')?.hasError('required') &&
+                                    (form.get('phone')?.touched ||
+                                        form.get('phone')?.dirty)
+                                "
+                                class="text-red-600 italic text-base"
+                            >
+                                Trường này là bắt buộc.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center w-full gap-4">
+                    <label for="fax" class="w-[30%] text-left">
+                        {{ "fax" | transloco | capitalize }}:
+                    </label>
+                    <div class="w-[70%]">
+                        <input
+                            class="w-[70%] border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                            matInput
+                            id="fax"
+                            formControlName="fax"
+                        />
+                        <div
+                            class="text-red-500 text-xs mt-1"
+                            *ngIf="
+                                form.get('fax')?.invalid &&
+                                form.get('fax')?.touched
+                            "
+                        >
+                            <span
+                                *ngIf="
+                                    form.get('fax')?.hasError('required') &&
+                                    (form.get('fax')?.touched ||
+                                        form.get('fax')?.dirty)
+                                "
+                                class="text-red-600 italic text-base"
+                            >
+                                Trường này là bắt buộc.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center w-full gap-4">
+                <label for="email" class="w-[20%] text-left">
+                    {{ "email" | transloco | capitalize
+                    }}<span class="text-red-500 text-sm italic">*</span>:
+                </label>
+                <div class="w-[80%]">
+                    <input
+                        class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                        matInput
+                        id="email"
+                        formControlName="mail"
+                    />
+                    <div
+                        class="text-red-500 text-xs mt-1"
+                        *ngIf="
+                            form.get('email')?.invalid &&
+                            form.get('email')?.touched
+                        "
+                    >
+                        <span
+                            *ngIf="
+                                form.get('email')?.hasError('required') &&
+                                (form.get('email')?.touched ||
+                                    form.get('email')?.dirty)
+                            "
+                            class="text-red-600 italic text-base"
+                        >
+                            Trường này là bắt buộc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center w-full gap-4">
+                <label for="businessCode" class="w-[20%] text-left">
+                    {{ "businessCode" | transloco | capitalize
+                    }}<span class="text-red-500 text-sm italic">*</span>:
+                </label>
+                <div class="w-[80%]">
+                    <input
+                        class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                        matInput
+                        id="businessCode"
+                        formControlName="businessCode"
+                    />
+                    <div
+                        class="text-red-500 text-xs mt-1"
+                        *ngIf="
+                            form.get('businessCode')?.invalid &&
+                            form.get('businessCode')?.touched
+                        "
+                    >
+                        <span
+                            *ngIf="
+                                form
+                                    .get('businessCode')
+                                    ?.hasError('required') &&
+                                (form.get('businessCode')?.touched ||
+                                    form.get('businessCode')?.dirty)
+                            "
+                            class="text-red-600 italic text-base"
+                        >
+                            Trường này là bắt buộc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center w-full gap-4">
+                <label for="foodSafetyCertificate" class="w-[40%] text-left">
+                    {{ "foodSafetyCertificate" | transloco | capitalize }}:
+                </label>
+                <div class="w-[60%]">
+                    <input
+                        class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                        matInput
+                        id="foodSafetyCertificate"
+                        formControlName="foodSafetyCertificate"
+                    />
+                    <div
+                        class="text-red-500 text-xs mt-1"
+                        *ngIf="
+                            form.get('foodSafetyCertificate')?.invalid &&
+                            form.get('foodSafetyCertificate')?.touched
+                        "
+                    >
+                        <span
+                            *ngIf="
+                                form
+                                    .get('foodSafetyCertificate')
+                                    ?.hasError('required') &&
+                                (form.get('foodSafetyCertificate')?.touched ||
+                                    form.get('foodSafetyCertificate')?.dirty)
+                            "
+                            class="text-red-600 italic text-base"
+                        >
+                            Trường này là bắt buộc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex space-x-6">
+                <div class="flex items-center w-[40%] gap-4">
+                    <label for="issueDate" class="w-[30%] text-left">
+                        {{ "issueDate" | transloco | capitalize }}:
+                    </label>
+
+                    <div class="w-[70%] relative">
+                        <input
+                            class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                            matInput
+                            [matDatepicker]="issueDatePicker"
+                            formControlName="issueDate"
+                            (focus)="issueDatePicker.open()"
+                            (click)="issueDatePicker.open()"
+                            readonly
+                        />
+
+                        <!-- Đặt icon vào trong input -->
+                        <mat-datepicker-toggle
+                            matSuffix
+                            [for]="issueDatePicker"
+                            class="absolute right-2 top-1/2 -translate-y-1/2 text-gray-600"
+                        >
+                        </mat-datepicker-toggle>
+
+                        <mat-datepicker #issueDatePicker></mat-datepicker>
+                        <div
+                            class="text-red-500 text-xs mt-1"
+                            *ngIf="
+                                form.get('issueDate')?.invalid &&
+                                form.get('issueDate')?.touched
+                            "
+                        >
+                            <span
+                                *ngIf="
+                                    form
+                                        .get('issueDate')
+                                        ?.hasError('required') &&
+                                    (form.get('issueDate')?.touched ||
+                                        form.get('issueDate')?.dirty)
+                                "
+                                class="text-red-600 italic text-base"
+                            >
+                                Trường này là bắt buộc.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center w-[60%] gap-4">
+                    <label for="issuePlace" class="w-[20%] text-left">
+                        {{ "issuePlace" | transloco | capitalize }}:
+                    </label>
+                    <div class="w-[80%]">
+                        <input
+                            class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                            matInput
+                            id="issuePlace"
+                            formControlName="issuePlace"
+                        />
+                        <div
+                            class="text-red-500 text-xs mt-1"
+                            *ngIf="
+                                form.get('issuePlace')?.invalid &&
+                                form.get('issuePlace')?.touched
+                            "
+                        >
+                            <span
+                                *ngIf="
+                                    form
+                                        .get('issuePlace')
+                                        ?.hasError('required') &&
+                                    (form.get('issuePlace')?.touched ||
+                                        form.get('issuePlace')?.dirty)
+                                "
+                                class="text-red-600 italic text-base"
+                            >
+                                Trường này là bắt buộc.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="italic text-[18.67px]">
+                ({{ "giayATTPcho" | transloco | capitalize }})
+            </p>
+        </div>
+    </div>
+
+    <!-- Product Info Section -->
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800">
+            II. {{ "productInfo" | transloco | capitalize }}
+        </h2>
+        <div class="space-y-6 ml-4 text-[18.67px] mt-4">
+            <div class="flex items-center w-full gap-4">
+                <label for="productName" class="w-[20%] text-left">
+                    {{ "productName" | transloco | capitalize
+                    }}<span class="text-red-500 text-sm italic">*</span>:
+                </label>
+                <div class="w-[80%]">
+                    <input
+                        class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                        matInput
+                        id="productName"
+                        formControlName="productName"
+                    />
+                    <div
+                        class="text-red-500 text-xs mt-1"
+                        *ngIf="
+                            form.get('productName')?.invalid &&
+                            form.get('productName')?.touched
+                        "
+                    >
+                        <span
+                            *ngIf="
+                                form.get('productName')?.hasError('required') &&
+                                (form.get('productName')?.touched ||
+                                    form.get('productName')?.dirty)
+                            "
+                            class="text-red-600 italic text-base"
+                        >
+                            Trường này là bắt buộc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center w-full gap-4">
+                <label for="ingredients" class="w-[20%] text-left">
+                    {{ "ingredients" | transloco | capitalize
+                    }}<span class="text-red-500 text-sm italic">*</span>:
+                </label>
+                <div class="w-[80%]">
+                    <input
+                        class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                        matInput
+                        id="ingredients"
+                        formControlName="ingredients"
+                    />
+                    <div
+                        class="text-red-500 text-xs mt-1"
+                        *ngIf="
+                            form.get('ingredients')?.invalid &&
+                            form.get('ingredients')?.touched
+                        "
+                    >
+                        <span
+                            *ngIf="
+                                form.get('ingredients')?.hasError('required') &&
+                                (form.get('ingredients')?.touched ||
+                                    form.get('ingredients')?.dirty)
+                            "
+                            class="text-red-600 italic text-base"
+                        >
+                            Trường này là bắt buộc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="space-y-2">
+                <label for="qualityIndicators" class="w-full text-left">
+                    {{ "qualityIndicators" | transloco | capitalize
+                    }}<span class="text-red-500 text-sm italic">*</span>:
+                </label>
+                <table
+                    mat-table
+                    [dataSource]="qualityIndicatorsDataSource"
+                    class="custom-mat-table mat-elevation-z0"
+                >
+                    <ng-container matColumnDef="stt">
+                        <th mat-header-cell *matHeaderCellDef>
+                            {{ "stt" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element; let i = index">
+                            {{ i + 1 }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef>
+                            {{
+                                "nameQualityIndicators" | transloco | capitalize
+                            }}
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{ element.name }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="unit">
+                        <th mat-header-cell *matHeaderCellDef>
+                            {{ "unit" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{ element.unit }}
+                        </td>
+                    </ng-container>
+
+                    <!-- Symbol Column -->
+                    <ng-container matColumnDef="declaredValue">
+                        <th mat-header-cell *matHeaderCellDef>
+                            {{ "declaredValue" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{ element.declaredValue }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="thaotac">
+                        <th
+                            mat-header-cell
+                            *matHeaderCellDef
+                            style="
+                                width: 100px;
+                                min-width: 100px;
+                                max-width: 100px;
+                            "
+                        >
+                            <button
+                                type="button"
+                                mat-icon-button
+                                (click)="btnThemSanPham()"
+                            >
+                                <mat-icon
+                                    svgIcon="heroicons_outline:plus-circle"
+                                    class="text-green-600"
+                                >
+                                </mat-icon>
+                            </button>
+                        </th>
+                        <td
+                            mat-cell
+                            *matCellDef="let element; let i = index"
+                            style="
+                                width: 100px;
+                                min-width: 100px;
+                                max-width: 100px;
+                            "
+                        >
+                            <div class="flex gap-4 justify-center">
+                                <button
+                                    type="button"
+                                    mat-icon-button
+                                    (click)="btnThemSanPham(i, element)"
+                                >
+                                    <mat-icon
+                                        svgIcon="heroicons_outline:pencil-square"
+                                        class="text-blue-600"
+                                    ></mat-icon>
+                                </button>
+                                <button
+                                    type="button"
+                                    mat-icon-button
+                                    (click)="btnDeleteSanPham(i)"
+                                >
+                                    <mat-icon
+                                        svgIcon="heroicons_outline:trash"
+                                        class="text-red-600"
+                                    ></mat-icon>
+                                </button>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayColumn"></tr>
+                    <tr
+                        class="border border-gray-300"
+                        mat-row
+                        *matRowDef="let row; columns: displayColumn"
+                    ></tr>
+                    <tr class="mat-row" *matNoDataRow>
+                        <td
+                            class="mat-cell text-[18.67px] text-center custom-no-data font-['Times_New_Roman',serif]"
+                            colspan="5"
+                        >
+                            {{ "noData" | transloco | capitalize }}
+                        </td>
+                    </tr>
+                </table>
+                <span
+                    *ngIf="
+                        submitted && qualityIndicatorsDataSource.length === 0
+                    "
+                    class="text-red-600 italic text-base"
+                >
+                    Vui lòng nhập chỉ tiêu
+                </span>
+            </div>
+            <div class="flex items-center w-full gap-4">
+                <label for="shelfLife" class="w-[20%] text-left">
+                    {{ "shelfLife" | transloco | capitalize
+                    }}<span class="text-red-500 text-sm italic">*</span>:
+                </label>
+                <div class="w-[80%]">
+                    <input
+                        class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                        matInput
+                        id="shelfLife"
+                        formControlName="shelfLife"
+                    />
+                    <div
+                        class="text-red-500 text-xs mt-1"
+                        *ngIf="
+                            form.get('shelfLife')?.invalid &&
+                            form.get('shelfLife')?.touched
+                        "
+                    >
+                        <span
+                            *ngIf="
+                                form.get('shelfLife')?.hasError('required') &&
+                                (form.get('shelfLife')?.touched ||
+                                    form.get('shelfLife')?.dirty)
+                            "
+                            class="text-red-600 italic text-base"
+                        >
+                            Trường này là bắt buộc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center w-full gap-4">
+                <label for="packaging" class="w-[20%] text-left">
+                    {{ "packaging" | transloco | capitalize
+                    }}<span class="text-red-500 text-sm italic">*</span>:
+                </label>
+                <div class="w-[80%]">
+                    <input
+                        class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                        matInput
+                        id="packaging"
+                        formControlName="packaging"
+                    />
+                    <div
+                        class="text-red-500 text-xs mt-1"
+                        *ngIf="
+                            form.get('packaging')?.invalid &&
+                            form.get('packaging')?.touched
+                        "
+                    >
+                        <span
+                            *ngIf="
+                                form.get('packaging')?.hasError('required') &&
+                                (form.get('packaging')?.touched ||
+                                    form.get('packaging')?.dirty)
+                            "
+                            class="text-red-600 italic text-base"
+                        >
+                            Trường này là bắt buộc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex space-x-6">
+                <div class="flex items-center w-full gap-4">
+                    <label for="productionProvince" class="w-[42%] text-left">
+                        {{ "province" | transloco | capitalize
+                        }}<span class="text-red-500 text-sm italic">*</span>:
+                    </label>
+                    <div class="w-[58%]">
+                        <div
+                            class="flex items-center gap-2 w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer px-2"
+                        >
+                            <mat-select
+                                [compareWith]="compareById"
+                                class="roman-select w-full min-w-fit inline-block py-2"
+                                formControlName="productionProvince"
+                                (openedChange)="
+                                    productionProvinceState.searchTerm.setValue(
+                                        ''
+                                    );
+                                    filterSelectList(productionProvinceState)
+                                "
+                            >
+                                <mat-option>
+                                    <input
+                                        type="text"
+                                        placeholder="Tìm kiếm..."
+                                        [formControl]="
+                                            productionProvinceState.searchTerm
+                                        "
+                                        (click)="$event.stopPropagation()"
+                                        (keydown.space)="
+                                            $event.stopPropagation()
+                                        "
+                                        (input)="
+                                            filterSelectList(
+                                                productionProvinceState
+                                            )
+                                        "
+                                        class="w-full px-2 py-1 border border-gray-300 rounded"
+                                        autocomplete="off"
+                                    />
+                                </mat-option>
+
+                                <mat-option disabled
+                                    >-- Vui lòng chọn Tỉnh/TP CSSX
+                                    --</mat-option
+                                >
+
+                                <mat-option
+                                    *ngFor="
+                                        let productionProvince of productionProvinceState.filteredList
+                                    "
+                                    [value]="productionProvince"
+                                >
+                                    {{ productionProvince.name }}
+                                </mat-option>
+                            </mat-select>
+                            <button
+                                mat-icon-button
+                                matSuffix
+                                *ngIf="form.get('productionProvince')?.value"
+                                (click)="
+                                    clearSelect(
+                                        'productionProvince',
+                                        productionProvinceState
+                                    )
+                                "
+                                type="button"
+                                class="w-6 h-6"
+                            >
+                                <mat-icon class="text-sm">close</mat-icon>
+                            </button>
+                        </div>
+
+                        <div
+                            class="text-red-500 text-xs mt-1"
+                            *ngIf="
+                                form.get('productionProvince')?.invalid &&
+                                form.get('productionProvince')?.touched
+                            "
+                        >
+                            <span
+                                *ngIf="
+                                    form
+                                        .get('productionProvince')
+                                        ?.hasError('required') &&
+                                    (form.get('productionProvince')?.touched ||
+                                        form.get('productionProvince')?.dirty)
+                                "
+                                class="text-red-600 italic text-base"
+                            >
+                                Trường này là bắt buộc.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center w-full gap-4">
+                    <label for="productionWard" class="w-[42%] text-left">
+                        {{ "ward" | transloco | capitalize
+                        }}<span class="text-red-500 text-sm italic">*</span>:
+                    </label>
+                    <div class="w-[58%]">
+                        <div
+                            class="flex items-center gap-2 w-full border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer px-2"
+                        >
+                            <mat-select
+                                [compareWith]="compareById"
+                                class="roman-select w-full min-w-fit inline-block py-2"
+                                formControlName="productionWard"
+                                (openedChange)="
+                                    productionWardState.searchTerm.setValue('');
+                                    filterSelectList(productionWardState)
+                                "
+                            >
+                                <mat-option>
+                                    <input
+                                        type="text"
+                                        placeholder="Tìm kiếm..."
+                                        [formControl]="
+                                            productionWardState.searchTerm
+                                        "
+                                        (click)="$event.stopPropagation()"
+                                        (keydown.space)="
+                                            $event.stopPropagation()
+                                        "
+                                        (input)="
+                                            filterSelectList(
+                                                productionWardState
+                                            )
+                                        "
+                                        class="w-full px-2 py-1 border border-gray-300 rounded"
+                                        autocomplete="off"
+                                    />
+                                </mat-option>
+
+                                <mat-option
+                                    *ngIf="form.get('province')?.value"
+                                    disabled
+                                    >-- Vui lòng chọn phường/xã CSSX
+                                    --</mat-option
+                                >
+
+                                <!-- Nếu chưa chọn tỉnh -->
+                                <mat-option
+                                    *ngIf="!form.get('province')?.value"
+                                    disabled
+                                >
+                                    -- Vui lòng chọn tỉnh CSSX trước --
+                                </mat-option>
+
+                                <mat-option
+                                    *ngFor="
+                                        let productionWard of productionWardState.filteredList
+                                    "
+                                    [value]="productionWard"
+                                >
+                                    {{ productionWard.name }}
+                                </mat-option>
+                            </mat-select>
+                            <button
+                                mat-icon-button
+                                matSuffix
+                                *ngIf="form.get('productionWard')?.value"
+                                (click)="
+                                    clearSelect(
+                                        'productionWard',
+                                        productionWardState
+                                    )
+                                "
+                                type="button"
+                                class="w-6 h-6"
+                            >
+                                <mat-icon class="text-sm">close</mat-icon>
+                            </button>
+                        </div>
+
+                        <div
+                            class="text-red-500 text-xs mt-1"
+                            *ngIf="
+                                form.get('productionWard')?.invalid &&
+                                form.get('productionWard')?.touched
+                            "
+                        >
+                            <span
+                                *ngIf="
+                                    form
+                                        .get('productionWard')
+                                        ?.hasError('required') &&
+                                    (form.get('productionWard')?.touched ||
+                                        form.get('productionWard')?.dirty)
+                                "
+                                class="text-red-600 italic text-base"
+                            >
+                                Trường này là bắt buộc.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center w-full gap-4">
+                <label for="manufacturerInfo" class="w-[20%] text-left">
+                    {{ "manufacturerInfo" | transloco | capitalize
+                    }}<span class="text-red-500 text-sm italic">*</span>:
+                </label>
+                <div class="w-[80%]">
+                    <input
+                        class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                        matInput
+                        id="manufacturerInfo"
+                        formControlName="manufacturerInfo"
+                    />
+                    <div
+                        class="text-red-500 text-xs mt-1"
+                        *ngIf="
+                            form.get('manufacturerInfo')?.invalid &&
+                            form.get('manufacturerInfo')?.touched
+                        "
+                    >
+                        <span
+                            *ngIf="
+                                form
+                                    .get('manufacturerInfo')
+                                    ?.hasError('required') &&
+                                (form.get('manufacturerInfo')?.touched ||
+                                    form.get('manufacturerInfo')?.dirty)
+                            "
+                            class="text-red-600 italic text-base"
+                        >
+                            Trường này là bắt buộc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="flex items-center">
+            <h2 class="text-2xl font-bold text-gray-800">
+                III.
+                {{ "productLabel" | transloco | capitalize }}
+            </h2>
+            <p class="italic text-[18.67px]">
+                ({{ "productLabelComment" | transloco | capitalize }})
+            </p>
+        </div>
+        <div class="flex items-center text-[18.67px] gap-2 ml-4 mt-4">
+            <button
+                type="button"
+                (click)="fileInput.click()"
+                class="flex items-center gap-1 hover:text-blue-600"
+            >
+                <mat-icon>attachment</mat-icon>
+                {{ "attachment" | transloco | capitalize
+                }}<span class="text-red-500 text-sm italic">*</span>
+            </button>
+            <input
+                #fileInput
+                id="fileProductLabelInput"
+                type="file"
+                (change)="onFileProductLabelSelected($event)"
+                hidden
+                multiple
+            />
+            <ng-container>
+                <div
+                    *ngFor="
+                        let fileProductLabelInfo of selectedUploadedFileInfo;
+                        let i = index
+                    "
+                    class="ml-2 text-gray-600 text-sm truncate max-w-[180px]"
+                >
+                    <div class="flex items-center">
+                        <span
+                            matTooltip="{{ fileProductLabelInfo.fileName }}"
+                            matTooltipPosition="above"
+                            class="truncate flex-1"
+                        >
+                            {{ fileProductLabelInfo.fileName }}
+                        </span>
+                        <!-- loading -->
+                        <mat-spinner
+                            *ngIf="
+                                replaceLoading[
+                                    fileProductLabelInfo.id +
+                                        '-' +
+                                        fileProductLabelInfo.stt
+                                ]
+                            "
+                            diameter="20"
+                        >
+                        </mat-spinner>
+                    </div>
+
+                    <!-- Input file ẩn dùng cho thay thế -->
+                    <input
+                        #replaceFileProductLabelInput
+                        type="file"
+                        hidden
+                        [id]="
+                            'replaceFileProductLabelInput-' +
+                            fileProductLabelInfo.id +
+                            '-' +
+                            fileProductLabelInfo.stt
+                        "
+                        (change)="
+                            onReplaceFileProductLabelChange(
+                                $event,
+                                fileProductLabelInfo
+                            )
+                        "
+                    />
+                </div>
+            </ng-container>
+
+            <div
+                *ngIf="uploadedProductLabelFiles?.length"
+                class="items-center gap-2 mt-2 truncate max-w-[180px]"
+            >
+                <div
+                    *ngFor="
+                        let file of uploadedProductLabelFiles;
+                        let i = index
+                    "
+                    class="flex items-center"
+                >
+                    <span
+                        class="truncate flex-1"
+                        matTooltip="{{ file.name }}"
+                        matTooltipPosition="above"
+                        >{{ file.name }}</span
+                    >
+                    <button type="button" (click)="removeProductLabelFile(i)">
+                        <mat-icon class="text-red-500 hover:text-red-700"
+                            >remove_circle_outline</mat-icon
+                        >
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800">
+            IV.
+            {{ "foodSafetyRequirements" | transloco | capitalize }}
+        </h2>
+        <div class="space-y-6 ml-4 text-[18.67px] mt-4">
+            <p class="text-[18.67px]">
+                {{ "yeuCauATTP" | transloco | capitalize }}:
+            </p>
+
+            <select
+                class="w-auto min-w-fit inline-block px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
+                formControlName="selectedField"
+            >
+                <option value="nationalTechnicalRegulations">
+                    {{
+                        "nationalTechnicalRegulations" | transloco | capitalize
+                    }}
+                </option>
+                <option value="circularsOfMinistriesAndBranches">
+                    {{
+                        "circularsOfMinistriesAndBranches"
+                            | transloco
+                            | capitalize
+                    }}
+                </option>
+                <option value="localTechnicalStandards">
+                    {{ "localTechnicalStandards" | transloco | capitalize }}
+                </option>
+            </select>
+
+            <input
+                class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                matInput
+                id="inputValue"
+                formControlName="inputValue"
+            />
+
+            <div
+                *ngIf="
+                    form.get('inputValue')?.invalid &&
+                    form.get('inputValue')?.touched
+                "
+            >
+                <small
+                    class="text-danger"
+                    *ngIf="
+                        form.get('inputValue')?.hasError('required') &&
+                        (form.get('inputValue')?.touched ||
+                            form.get('inputValue')?.dirty)
+                    "
+                    class="text-red-600 italic text-base"
+                >
+                    Trường này là bắt buộc.
+                </small>
+                <small
+                    class="text-danger"
+                    *ngIf="form.get('inputValue')?.hasError('minlength')"
+                >
+                    Tối thiểu 3 ký tự.
+                </small>
+                <small
+                    class="text-danger"
+                    *ngIf="form.get('inputValue')?.hasError('pattern')"
+                >
+                    Phải là số nguyên.
+                </small>
+                <small
+                    class="text-danger"
+                    *ngIf="form.get('inputValue')?.hasError('email')"
+                >
+                    Email không hợp lệ.
+                </small>
+            </div>
+
+            <div class="items-center w-full gap-4">
+                <label for="nationalStandard" class="w-full text-left">
+                    {{ "nationalStandard" | transloco | capitalize }}
+                    ({{
+                        "nationalStandardPlaceholder" | transloco | capitalize
+                    }}):
+                </label>
+                <input
+                    class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                    matInput
+                    id="nationalStandard"
+                    formControlName="nationalStandard"
+                />
+                <div
+                    class="text-red-500 text-xs mt-1"
+                    *ngIf="
+                        form.get('nationalStandard')?.invalid &&
+                        form.get('nationalStandard')?.touched
+                    "
+                >
+                    <span
+                        *ngIf="
+                            form
+                                .get('nationalStandard')
+                                ?.hasError('required') &&
+                            (form.get('nationalStandard')?.touched ||
+                                form.get('nationalStandard')?.dirty)
+                        "
+                        class="text-red-600 italic text-base"
+                    >
+                        Trường này là bắt buộc.
+                    </span>
+                </div>
+            </div>
+            <div class="items-center w-full gap-4">
+                <label for="internationalStandards" class="w-full text-left">
+                    {{ "internationalStandards" | transloco | capitalize }}
+                    ({{
+                        "internationalStandardsPlaceholder"
+                            | transloco
+                            | capitalize
+                    }}):
+                </label>
+                <input
+                    class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                    matInput
+                    id="internationalStandards"
+                    formControlName="internationalStandards"
+                />
+                <div
+                    class="text-red-500 text-xs mt-1"
+                    *ngIf="
+                        form.get('internationalStandards')?.invalid &&
+                        form.get('internationalStandards')?.touched
+                    "
+                >
+                    <span
+                        *ngIf="
+                            form
+                                .get('internationalStandards')
+                                ?.hasError('required') &&
+                            (form.get('internationalStandards')?.touched ||
+                                form.get('internationalStandards')?.dirty)
+                        "
+                        class="text-red-600 italic text-base"
+                    >
+                        Trường này là bắt buộc.
+                    </span>
+                </div>
+            </div>
+            <div class="items-center w-full gap-4">
+                <label for="manufacturerStandards" class="w-full text-left">
+                    {{ "manufacturerStandards" | transloco | capitalize }}
+                    ({{
+                        "manufacturerStandardsPlaceholder"
+                            | transloco
+                            | capitalize
+                    }}):
+                </label>
+                <input
+                    class="w-full border-b border-dotted border-black bg-transparent focus:outline-none px-1"
+                    matInput
+                    id="manufacturerStandards"
+                    formControlName="manufacturerStandards"
+                />
+                <div
+                    class="text-red-500 text-xs mt-1"
+                    *ngIf="
+                        form.get('manufacturerStandards')?.invalid &&
+                        form.get('manufacturerStandards')?.touched
+                    "
+                >
+                    <span
+                        *ngIf="
+                            form
+                                .get('manufacturerStandards')
+                                ?.hasError('required') &&
+                            (form.get('manufacturerStandards')?.touched ||
+                                form.get('manufacturerStandards')?.dirty)
+                        "
+                        class="text-red-600 italic text-base"
+                    >
+                        Trường này là bắt buộc.
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="p-6">
+        <p
+            class="italic text-[17.67px] text-gray-600 mb-4 font-['Times_New_Roman',serif]"
+        >
+            Các tài liệu có dấu * yêu cầu bắt buộc phải tải lên, dung lượng và
+            định dạng file tải lên theo yêu cầu của từng tài liệu!
+        </p>
+
+        <div class="flex justify-end w-full mb-2">
+            <button
+                mat-stroked-button
+                type="button"
+                color="warn"
+                (click)="dialogKySo()"
+            >
+                {{ "signFile" | transloco | capitalize }}
+                <mat-icon>border_color</mat-icon>
+            </button>
+        </div>
+
+        <table
+            mat-table
+            [dataSource]="documents"
+            class="custom-mat-table mat-elevation-z0"
+        >
+            <!-- Tên giấy tờ -->
+            <ng-container matColumnDef="title">
+                <th
+                    mat-header-cell
+                    *matHeaderCellDef
+                    class="w-[60%] bg-gray-100 p-3 text-[18.67px] font-['Times_New_Roman',serif]"
+                >
+                    Tên giấy tờ
+                </th>
+                <td
+                    mat-cell
+                    *matCellDef="let doc; let i = index"
+                    class="w-[60%] p-3 align-top font-['Times_New_Roman',serif]"
+                >
+                    <div class="font-medium">
+                        {{ i + 1 }}. {{ doc.title }}
+                        <span *ngIf="doc?.required" class="text-red-500"
+                            >*</span
+                        >
+                    </div>
+                    <div
+                        *ngIf="doc?.required"
+                        class="text-[17.67px] text-gray-500 mt-1"
+                    >
+                        Mã thành phần giấy tờ yêu cầu doanh nghiệp ký số trước
+                        khi tải lên
+                    </div>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="upload">
+                <th
+                    mat-header-cell
+                    *matHeaderCellDef
+                    class="w-[20%] bg-gray-100 p-3 text-[18.67px] font-['Times_New_Roman',serif]"
+                >
+                    Tải lên
+                </th>
+
+                <td
+                    mat-cell
+                    *matCellDef="let doc; let i = index"
+                    class="p-3 font-['Times_New_Roman',serif]"
+                >
+                    <button
+                        type="button"
+                        (click)="triggerFileInput(doc.id)"
+                        class="w-[20%] flex items-center gap-1 hover:text-blue-600"
+                    >
+                        <mat-icon>attachment</mat-icon>
+                    </button>
+
+                    <input
+                        #fileInput
+                        type="file"
+                        (change)="onFileSelected($event, doc.id)"
+                        hidden
+                        [id]="'fileInput-' + doc.id"
+                        multiple
+                    />
+
+                    <ng-container>
+                        <div
+                            *ngFor="
+                                let fileInfo of selectedUploadedFileInfos[
+                                    doc.id
+                                ];
+                                let i = index
+                            "
+                            class="ml-2 text-gray-600 text-sm truncate max-w-[180px]"
+                        >
+                            <div class="flex items-center">
+                                <span
+                                    matTooltip="{{ fileInfo.fileName }}"
+                                    matTooltipPosition="above"
+                                    class="truncate flex-1"
+                                >
+                                    {{ fileInfo.fileName }}
+                                </span>
+                                <!-- loading -->
+                                <mat-spinner
+                                    *ngIf="
+                                        replaceLoading[
+                                            fileInfo.docAttachmentTypeCode +
+                                                '-' +
+                                                fileInfo.id +
+                                                '-' +
+                                                fileInfo.stt
+                                        ]
+                                    "
+                                    diameter="20"
+                                >
+                                </mat-spinner>
+                                <!-- Nút thay thế -->
+                                <div class="flex">
+                                    <button
+                                        type="button"
+                                        mat-icon-button
+                                        class="rounded"
+                                        (click)="btnDelete(fileInfo)"
+                                    >
+                                        <mat-icon
+                                            class="text-red-500 hover:text-red-700"
+                                            >remove_circle_outline</mat-icon
+                                        >
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Input file ẩn dùng cho thay thế -->
+                            <input
+                                #replaceFileInput
+                                type="file"
+                                hidden
+                                [id]="
+                                    'replaceFileInput-' +
+                                    fileInfo.id +
+                                    '-' +
+                                    fileInfo.stt
+                                "
+                                (change)="onReplaceFileChange($event, fileInfo)"
+                            />
+                        </div>
+                    </ng-container>
+
+                    <div
+                        *ngIf="selectedFiles[doc.id]?.length"
+                        class="items-center text-base gap-2 mt-2 truncate max-w-[180px]"
+                    >
+                        <div
+                            *ngFor="
+                                let file of selectedFiles[doc.id];
+                                let i = index
+                            "
+                            class="flex items-center"
+                        >
+                            <span
+                                class="truncate flex-1"
+                                matTooltip="{{ file.name }}"
+                                matTooltipPosition="above"
+                                >{{ file.name }}</span
+                            >
+                            <button
+                                type="button"
+                                (click)="removeFile(doc.id, i)"
+                            >
+                                <mat-icon
+                                    class="text-red-500 hover:text-red-700"
+                                    >remove_circle_outline</mat-icon
+                                >
+                            </button>
+                        </div>
+                    </div>
+                </td>
+            </ng-container>
+
+            <!-- Chọn từ kho -->
+            <ng-container matColumnDef="select">
+                <th
+                    mat-header-cell
+                    *matHeaderCellDef
+                    class="w-[20%] bg-gray-100 p-3 text-[18.67px] font-['Times_New_Roman',serif]"
+                >
+                    Chọn từ kho
+                </th>
+                <td mat-cell *matCellDef="let doc" class="w-[20%] p-3">
+                    <label>
+                        <button
+                            mat-stroked-button
+                            type="button"
+                            color="primary"
+                            (click)="btnClickFromStorage(doc.id)"
+                        >
+                            Chọn từ kho
+                        </button>
+                    </label>
+                </td>
+            </ng-container>
+
+            <!-- Header & Row Declarations -->
+            <tr
+                mat-header-row
+                *matHeaderRowDef="displayedColumns"
+                class="bg-gray-100"
+            ></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+    </div>
+    <div>
+        <p class="text-[18.67px] font-bold font-['Times_New_Roman',serif]">
+            {{ "camKetCongBoSanPham" | transloco | capitalize }}
+        </p>
+        <div class="flex items-center gap-2 mt-2">
+            <input
+                type="checkbox"
+                id="commit"
+                formControlName="isCommitted"
+                class="w-5 h-5"
+            />
+            <label
+                for="commit"
+                class="text-[18.67px] font-bold font-['Times_New_Roman',serif]"
+            >
+                {{ "camKetKhaiBao" | transloco | capitalize }}
+                <span class="text-red-500 text-sm italic">*</span>
+            </label>
+        </div>
+        <div
+            *ngIf="
+                form.get('isCommitted')?.touched &&
+                form.get('isCommitted')?.invalid
+            "
+            class="text-red-500 text-[18.67px] font-['Times_New_Roman',serif] mt-1"
+        >
+            Bạn cần xác nhận cam kết trước khi gửi.
+        </div>
+    </div>
+    <div class="grid grid-cols-12 mt-4">
+        <div class="col-start-8 col-span-4 text-center">
+       <div class="flex items-center justify-center italic font-['Times_New_Roman',serif] whitespace-nowrap">
+                <input type="text" formControlName="sign_place" placeholder="......"
+                    class="text-right w-40 italic font-['Times_New_Roman',serif]" required />
+                <sup class="text-red-600 ml-1">*</sup>,
+                <span class="ml-1">
+                    ngày {{ day ?? "...." }} tháng {{ month ?? "...." }} năm {{ year ?? "...." }}
+                </span>
+
+            </div>
+
+            <div *ngIf="form.get('sign_place')?.touched && form.get('sign_place')?.invalid"
+                class="text-right pr-[15%] text-red-600 italic text-base">
+                Trường này là bắt buộc.
+            </div>
+            <div class="text-xl font-bold">
+                <p>ĐẠI DIỆN TỔ CHỨC, CÁ NHÂN</p>
+                <div class="italic text-sm">(Ký tên, đóng dấu)</div>
+                <div class="relative">
+                    <button
+                        mat-stroked-button
+                        color="primary"
+                        type="button"
+                        (click)="dialogChonChuKy()"
+                        matTooltip="Chọn chữ ký"
+                        class="py-2 px-3 my-3"
+                    >
+                        <mat-icon class="mr-1">edit</mat-icon> Chọn chữ ký
+                    </button>
+                    <img
+                        *ngIf="signatureImg"
+                        [src]="signatureImg"
+                        class="object-cover absolute left-1/2 top-5 -translate-x-1/2 translate-y-5 z-0 w-auto h-auto"
+                        [style.width.px]="signatureWidth"
+                        [style.height.px]="signatureHeight"
+                    />
+
+                    <div class="flex justify-center relative z-10">
+                        <div class="w-full">
+                            Tên đơn vị
+                            <input
+                                formControlName="signerPosition"
+                                class="w-full uppercase text-center block"
+                                placeholder="Chức danh ký"
+                            />
+                            <input
+                                formControlName="signer"
+                                class="w-full uppercase text-center block"
+                                placeholder="Người ký"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <!-- Submit Button -->
+        <div class="mt-30 mb-4 flex justify-end gap-1 font-sans">
+            <button
+                type="button"
+                (click)="btnEmitSendDocument()"
+                class="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+            >
+                {{ "submitForm" | transloco | capitalize }}
+            </button>
+            <button
+                type="submit"
+                class="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+            >
+                {{ "saveForm" | transloco | capitalize }}
+            </button>
+        </div>
+    </div>
+</form>

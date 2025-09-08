@@ -1,0 +1,35 @@
+{
+  "annotations": {
+    "changelogDate": "20240528053156"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "Danh mục quốc gia xuất xứ tiền chất",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "documentation": "số thứ tự (1, 2, 2)",
+      "fieldName": "stt",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "OriginCountry",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

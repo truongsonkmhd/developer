@@ -1,0 +1,107 @@
+<div class="w-full relative">
+    <div class="justify-end flex">
+        <button mat-icon-button (click)="closePopup()">
+            <mat-icon> close </mat-icon>
+        </button>
+    </div>
+    <div class="text-center font-bold text-2xl">
+        {{ title | transloco | capitalize}}
+    </div>
+    <div class="w-full mt-2">
+        <mat-form-field class="w-full fuse-mat-dense">
+            <mat-label>
+                {{ "buocXuLy" | transloco | capitalize }}
+            </mat-label>
+            <!-- <mat-select [(ngModel)]="selectedStepDocId">
+                <mat-option
+                    *ngFor="let item of stepDocs"
+                    [value]="item.id"
+                    (click)="selectStepDoc(item)"
+                >
+                    {{ item.name }}
+                </mat-option>
+            </mat-select> -->
+            <mat-select [(ngModel)]="selectedStepDocId">
+                <mat-option
+                    *ngFor="let item of stepDocs"
+                    [value]="item.id"
+                >
+                    {{ item.name }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        <!-- <mat-form-field class="fuse-mat-dense w-full">
+            <mat-label class="text-black">
+                {{ "nguoiXuLy" | transloco | capitalize }}
+            </mat-label>
+            <input
+                type="text"
+                [placeholder]="'search' | transloco | capitalize"
+                matInput
+                [formControl]="searchUserCtrl"
+                [matAutocomplete]="auto"
+            />
+            <mat-autocomplete #auto="matAutocomplete">
+                <mat-option
+                    *ngFor="let user of users"
+                    [value]="user.fullName"
+                    (click)="selectUser(user)"
+                >
+                    {{ user.fullName }}
+                </mat-option>
+            </mat-autocomplete>
+        </mat-form-field> -->
+        <mat-form-field class="fuse-mat-dense w-full">
+            <mat-label class="text-black">{{ "nguoiXuLy" | transloco | capitalize }}</mat-label>
+            <mat-select [(ngModel)]="selectedUserId">
+                <mat-option
+                    *ngFor="let user of users"
+                    [value]="user.id"
+                >
+                    {{ user.fullName }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+        
+    </div>
+    <div class="my-2">
+        <form action="" [formGroup]="xuLyForm">
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label class="text-black">{{
+                    "reason" | transloco
+                }}</mat-label>
+                <textarea
+                    name=""
+                    id=""
+                    matInput
+                    formControlName="reason"
+                    [maxLength]="2000"
+                ></textarea>
+            </mat-form-field>
+        </form>
+    </div>
+    <div class="flex justify-end gap-4">
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="btnXuLy()"
+            class="rounded"
+        >
+            {{ "chuyenTiep" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="warn"
+            (click)="closePopup()"
+            class="rounded"
+        >
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>
+<div
+    class="w-full h-full absolute top-0 left-0 flex justify-center items-center bg-[#fefefe] opacity-30 z-10"
+    *ngIf="isLoading"
+>
+    <mat-spinner class=""></mat-spinner>
+</div>

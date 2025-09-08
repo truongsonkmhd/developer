@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="DuowngTora (generated)" id="1749614236073-1">
+<addColumn tableName="document">
+<column name="company_code" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749614236073-2">
+<addUniqueConstraint columnNames="document_attachment_id" constraintName="UC_DOCUMENT_01DOCUMENT_ATTACHMENT_ID_COL" tableName="document_01"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749614236073-3">
+<addUniqueConstraint columnNames="document_id" constraintName="UC_DOCUMENT_01DOCUMENT_ID_COL" tableName="document_01"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749614236073-4">
+<addUniqueConstraint columnNames="document_id" constraintName="UC_DOCUMENT_04DOCUMENT_ID_COL" tableName="document_04"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749614236073-5">
+<dropTable tableName="jhi_date_time_wrapper"/>
+</changeSet>
+</databaseChangeLog>

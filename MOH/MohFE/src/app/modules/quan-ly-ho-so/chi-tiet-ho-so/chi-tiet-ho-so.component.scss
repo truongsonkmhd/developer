@@ -1,0 +1,14 @@
+.align-top {
+  vertical-align: top;
+}
+
+.text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100px;
+}
+
+.action-buttons {
+  gap: 12px;
+}

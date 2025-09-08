@@ -1,0 +1,95 @@
+<div class="w-full">
+    <div class="flex">
+        <div class="w-full text-center font-bold custom-text-size">
+            {{ title | capitalize }}
+        </div>
+        <button mat-icon-button (click)="closePopup()">
+            <mat-icon> close </mat-icon>
+        </button>
+    </div>
+    <div class="w-full mt-2">
+        <!-- <mat-card class="mb-4">
+            <mat-card-header>
+                <mat-card-title>Thông tin chuyển khoản</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <div class="grid grid-cols-1 gap-4">
+                    <div>
+                        <strong>Tên ngân hàng:</strong> {{ bankInfo?.bankName || 'Chưa cung cấp' }}
+                    </div>
+                    <div>
+                        <strong>Số thẻ:</strong> {{ bankInfo?.bankAccountNumber || 'Chưa cung cấp' }}
+                    </div>
+                    <div>
+                        <strong>Người hưởng thụ:</strong> {{ bankInfo?.bankAccountName || 'Chưa cung cấp' }}
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card> -->
+
+        <mat-card>
+            <mat-card-header>
+                <mat-card-title>Lịch sử thanh toán</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <div class="mat-table-container">
+                    <table mat-table [dataSource]="paymentHistory" class="w-full">
+                        <ng-container matColumnDef="user">
+                        <th mat-header-cell *matHeaderCellDef>Người thực hiện</th>
+                        <td mat-cell *matCellDef="let payment">{{ payment?.actionName }}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="fileName">
+                        <th mat-header-cell *matHeaderCellDef>File</th>
+                        <td mat-cell *matCellDef="let payment">
+                            <div class="text-ellipsis" matTooltip="{{ payment.fileName }}" matTooltipPosition="above">
+                            {{ payment.fileName }}
+                            </div>
+                        </td>
+                        </ng-container>
+                        <ng-container matColumnDef="lyDo">
+                        <th mat-header-cell *matHeaderCellDef>Lý do</th>
+                        <td mat-cell *matCellDef="let payment">{{ payment?.reason }}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="actionTime">
+                        <th mat-header-cell *matHeaderCellDef>Thời gian</th>
+                        <td mat-cell *matCellDef="let payment">{{ payment?.actionTime | date : "dd/MM/yyyy HH:mm" }}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="action">
+                        <th mat-header-cell *matHeaderCellDef>Hoạt động</th>
+                        <td mat-cell *matCellDef="let payment">
+                            <button *ngIf="isPreviewable(payment.extension)" (click)="clickToPreviewFile(payment)"
+                            mat-icon-button color="accent" matTooltip="Xem file">
+                            <mat-icon>visibility</mat-icon>
+                            </button>
+                            <button *ngIf="payment?.fileName" (click)="downloadFilePayment(payment)" mat-icon-button color="accent"
+                            matTooltip="Tải file xuống">
+                            <mat-icon>download</mat-icon>
+                            </button>
+                        </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                    </table>
+                    </div>
+                    <div *ngIf="paymentHistory.length === 0" class="text-center py-4">
+                    Không có lịch sử thanh toán.
+                    </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+    <div class="flex justify-end gap-4 mt-4">
+        <button mat-flat-button color="primary" (click)="btnXacNhanThanhToan()" class="rounded">
+            {{ title | capitalize }}
+        </button>
+        <button (click)="btnTuChoiThanhToan()" mat-flat-button color="primary" class="rounded">
+            {{ 'Từ chối' | capitalize }}
+        </button>
+        <button mat-flat-button color="warn" (click)="closePopup()" class="rounded">
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>
+<div class="w-full h-full absolute top-0 left-0 flex justify-center items-center bg-[#fefefe] opacity-30 z-10"
+    *ngIf="isLoading">
+    <mat-spinner class=""></mat-spinner>
+</div>

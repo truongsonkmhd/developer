@@ -1,0 +1,9 @@
+<div class="flex">
+    <div class="w-full text-center font-bold text-xl">
+        {{ "resultProcess" | transloco | capitalize }}
+    </div>
+    <button mat-icon-button>
+        <mat-icon (click)="closeDialog()">close</mat-icon>
+    </button>
+</div>
+<app-ket-qua [isPopup]="true" [documentId]="documentId"></app-ket-qua>

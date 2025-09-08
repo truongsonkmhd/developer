@@ -1,0 +1,35 @@
+<div class="container">
+    <button class="close-btn" (click)="closeDialog()">
+        <mat-icon>close</mat-icon>
+    </button>
+
+    <div class="warning-message">
+        <p>Cảnh báo: Những người này không thể thay đổi.</p>
+    </div>
+
+    <div>
+        <div *ngFor="let userName of data.defaultUserNames">
+            <div class="user-section">
+                <div class="user-title">
+                    <strong>{{ userName }}</strong>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th class="process-name">Tên quy trình</th>
+                            <th class="step-name">Tên bước</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let detail of data.defaultUserDetails[userName]">
+                            <tr>
+                                <td class="process-name">{{ detail.processDTO.name }}</td>
+                                <td class="step-name">{{ detail.stepInProcessDTO.name }}</td>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

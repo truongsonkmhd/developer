@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="ADMIN (generated)" id="1753064407496-1">
+<createTable tableName="sync_dvc_history">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="sync_dvc_historyPK"/>
+</column>
+<column name="create_at" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="error_message" type="VARCHAR(255)"/>
+<column name="flag" type="INTEGER"/>
+<column name="nsw_code" type="VARCHAR(255)"/>
+<column name="priority" type="INTEGER"/>
+<column name="queue_name" type="VARCHAR(255)"/>
+<column name="retry_count" type="INTEGER"/>
+<column name="status" type="SMALLINT"/>
+<column name="sync_action_type" type="SMALLINT"/>
+<column name="update_at" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-2">
+<addUniqueConstraint columnNames="document_id" constraintName="UC_DOCUMENT_03DOCUMENT_ID_COL" tableName="document_03"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-3">
+<addUniqueConstraint columnNames="document_id" constraintName="UC_DOCUMENT_09DOCUMENT_ID_COL" tableName="document_09"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-4">
+<addForeignKeyConstraint baseColumnNames="doc_attachment_type_id" baseTableName="document_attachment" constraintName="FK17qyo799cr35wfu9kupqbwy6j" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document_attachment_type" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-5">
+<addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="process" constraintName="FK1kwjo897a36mjpe99n8gy1nv5" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-6">
+<addForeignKeyConstraint baseColumnNames="process_id" baseTableName="document_type" constraintName="FK1m295v3b0hrb7ji8icjkahk0e" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="process" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-7">
+<addForeignKeyConstraint baseColumnNames="user_groups_id" baseTableName="rel_process__user_groups" constraintName="FK1o411i889ub0mjx5b9vqnttar" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="user_group" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-8">
+<addForeignKeyConstraint baseColumnNames="default_user_id" baseTableName="step_in_process" constraintName="FK1rm612x1v5w7dutp675ch0p9e" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-9">
+<addForeignKeyConstraint baseColumnNames="province_id" baseTableName="district" constraintName="FK276utu38g5lgqeth6pwfm3rw2" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="province" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-10">
+<addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="terms" constraintName="FK27rfh1qaqim2goxo269wmejk" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-11">
+<addForeignKeyConstraint baseColumnNames="quantity_unit_id" baseTableName="license_drug_precursor" constraintName="FK2lbuxbxlkqk46fcbatsimx3vb" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="quantity_unit" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-12">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_content" constraintName="FK2nlur533mov9xoan43tkn9aem" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-13">
+<addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="organization" constraintName="FK2rkgs2llxpnstnqhjubm20qbl" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-14">
+<addForeignKeyConstraint baseColumnNames="license_id" baseTableName="license_drug_precursor" constraintName="FK31a03ehmais8no0ojeccb8wxa" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="license" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-15">
+<addForeignKeyConstraint baseColumnNames="production_province_id" baseTableName="document" constraintName="FK38h6javpxan2k732hpvyfbf4m" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="province" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-16">
+<addForeignKeyConstraint baseColumnNames="initnswedit_status_id" baseTableName="process_doc" constraintName="FK3996pblmob14e1hgwlju1p7nv" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-17">
+<addForeignKeyConstraint baseColumnNames="process_id" baseTableName="rel_process__user_groups" constraintName="FK3p07o2dglsfw4t63kx9ifigk8" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="process" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-18">
+<addForeignKeyConstraint baseColumnNames="approve_edit_license_user_id" baseTableName="document" constraintName="FK4d9e664uynaul82xstf81ijra" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-19">
+<addForeignKeyConstraint baseColumnNames="user_in_steps_id" baseTableName="rel_step_in_process__user_in_steps" constraintName="FK4eamlub6owo7d3h19au714eju" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-20">
+<addForeignKeyConstraint baseColumnNames="created_id" baseTableName="organization" constraintName="FK4hdoni8hefmm4dwj7gas0764m" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-21">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="request_edit_doc" constraintName="FK4u5iw6nf12qxtiyomcq8c68fl" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-22">
+<addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="document_type" constraintName="FK50cjgpwafu1skrj9ug3f2ud8i" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-23">
+<addForeignKeyConstraint baseColumnNames="init_step_status_id" baseTableName="process" constraintName="FK51y7n21iubrod8cs8ha82y8qj" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-24">
+<addForeignKeyConstraint baseColumnNames="request_retrieve_license_user_id" baseTableName="document" constraintName="FK52yl270bma3piwqvxbth9j171" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-25">
+<addForeignKeyConstraint baseColumnNames="roles_id" baseTableName="rel_jhi_user__roles" constraintName="FK5olav7t3nnrouekljprc8bu5m" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="role" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-26">
+<addForeignKeyConstraint baseColumnNames="request_user_id" baseTableName="request_retrieve_license" constraintName="FK5sihan3ebe33gm0v2lmhmkbex" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-27">
+<addForeignKeyConstraint baseColumnNames="created_id" baseTableName="process" constraintName="FK6eawil1clv6sgbtkeasnhpsf6" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-28">
+<addForeignKeyConstraint baseColumnNames="step_status_id" baseTableName="document" constraintName="FK6iaso91xjwgs9cf0sx74r1fsk" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-29">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="request_edit_license" constraintName="FK6mmib8que8a5ihpayd6j5wbmy" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-30">
+<addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="role" constraintName="FK736byslnbbo5opjbr3yo732oi" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-31">
+<addForeignKeyConstraint baseColumnNames="request_retrieve_license_id" baseTableName="retrieve_license_prodocss_history" constraintName="FK73iaphab77l7872vyqs1qnvgd" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="request_retrieve_license" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-32">
+<addForeignKeyConstraint baseColumnNames="request_edit_license_user_id" baseTableName="document" constraintName="FK76i4x5ukw6946d5vj6jso0whr" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-33">
+<addForeignKeyConstraint baseColumnNames="jhi_user_id" baseTableName="rel_jhi_user__user_groups" constraintName="FK7h0fjn5lcx3iidq68ae7sc2n8" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-34">
+<addForeignKeyConstraint baseColumnNames="licenses_id" baseTableName="license_border_gate" constraintName="FK7ibwe4xjqcnskv69evg1n1fbg" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="license" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-35">
+<addForeignKeyConstraint baseColumnNames="created_id" baseTableName="document_type" constraintName="FK85icv2xfgfy3s1dpp0d4f8q8i" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-36">
+<addForeignKeyConstraint baseColumnNames="created_id" baseTableName="terms" constraintName="FK8gi3fk5fjy7sxgn0easg9wypl" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-37">
+<addForeignKeyConstraint baseColumnNames="user_group_id" baseTableName="step_in_process" constraintName="FK8klsygcbuxmbijt5atdthwtov" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="user_group" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-38">
+<addForeignKeyConstraint baseColumnNames="step_id" baseTableName="rel_step__user_in_steps" constraintName="FK8m2d74jnjsy0fp0ikmfypren4" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-39">
+<addForeignKeyConstraint baseColumnNames="approvenswwith_draw_status_id" baseTableName="process_doc" constraintName="FK8migcgw485xh80jwjwdo4q6o2" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-40">
+<addForeignKeyConstraint baseColumnNames="production_district_id" baseTableName="document" constraintName="FK8rsrnygx45j9919blndsferf7" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="district" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-41">
+<addForeignKeyConstraint baseColumnNames="production_ward_id" baseTableName="document" constraintName="FK90w3pkjjxw7e46j3tyux93ia4" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="ward" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-42">
+<addForeignKeyConstraint baseColumnNames="processer_id" baseTableName="give_back_request" constraintName="FK914qqsy7f2j6mg4f1xxk3lwqp" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-43">
+<addForeignKeyConstraint baseColumnNames="origin_country_id" baseTableName="document_drug_precursor" constraintName="FK98kvaikl13ddt7cttyh5yjkay" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="origin_country" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-44">
+<addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="step_status" constraintName="FK99ger8hnplc3wpftg5m1ugkvj" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-45">
+<addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="rank" constraintName="FK9auoo5gs211p9qlvmxea575h1" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-46">
+<addForeignKeyConstraint baseColumnNames="province_id" baseTableName="ward" constraintName="FK9eetr1usw9r684sbag6hb8bbh" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="province" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-47">
+<addForeignKeyConstraint baseColumnNames="process_id" baseTableName="step_in_process" constraintName="FK9psncyjuespr5eb6nhdmx64ku" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="process" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-48">
+<addForeignKeyConstraint baseColumnNames="user_in_step_docs_id" baseTableName="rel_step_doc__user_in_step_docs" constraintName="FK9txo6f2k3b5ec3e7pa1qvfs6" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-49">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="user_in_document" constraintName="FK9w9oig0fm09kv9y1anouut38w" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-50">
+<addForeignKeyConstraint baseColumnNames="edit_license_process_id" baseTableName="document_type" constraintName="FK9ybka8l2oshlr7bukfe5bxjn4" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="process" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-51">
+<addForeignKeyConstraint baseColumnNames="retrieve_license_process_id" baseTableName="document" constraintName="FKabicse9tcdkcq4sih02my4vga" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="process_doc" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-52">
+<addForeignKeyConstraint baseColumnNames="license_id" baseTableName="license_history" constraintName="FKacmilspu6usdstbob3nwodo9l" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="license" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-53">
+<addForeignKeyConstraint baseColumnNames="user_id" baseTableName="signature_information" constraintName="FKaidlfi8it0ekeopncbkvs29ys" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-54">
+<addForeignKeyConstraint baseColumnNames="default_user_id" baseTableName="step_doc" constraintName="FKat9qu0ormnmbvyujajo20swdd" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-55">
+<addForeignKeyConstraint baseColumnNames="origin_country_id" baseTableName="drug_precursor" constraintName="FKattkcyc9o6rmmwls2gx6ojwqa" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="origin_country" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-56">
+<addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="process" constraintName="FKb0phd0kuv4ux3mpbcafg736ua" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-57">
+<addForeignKeyConstraint baseColumnNames="jhi_user_id" baseTableName="rel_jhi_user__roles" constraintName="FKb4mda9cs5pqyqa0gkg26ku0h1" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-58">
+<addForeignKeyConstraint baseColumnNames="user_groups_id" baseTableName="rel_process_doc__user_groups" constraintName="FKb9y4yvtn1xlpmwqpx5ior5l3b" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="user_group" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-59">
+<addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="rank" constraintName="FKbbmn8gu3si5ka7b9pem6p5ym2" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-60">
+<addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="step" constraintName="FKbik5jbu5hyjiq3cjrw16kbalw" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-61">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_border_gate" constraintName="FKc362y8sg0okttldpgnxgqtkik" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-62">
+<addForeignKeyConstraint baseColumnNames="created_id" baseTableName="license" constraintName="FKc3cwrsfapq60okwiw5ygp2n2c" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-63">
+<addForeignKeyConstraint baseColumnNames="organization_id" baseTableName="jhi_user" constraintName="FKc5mupsid5m6h7i4ak5snp6tsf" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="organization" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-64">
+<addForeignKeyConstraint baseColumnNames="status_id" baseTableName="document" constraintName="FKc9dnua7l5qwcs0hiatt9qot42" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-65">
+<addForeignKeyConstraint baseColumnNames="created_id" baseTableName="drug_precursor" constraintName="FKcik2tmirglsn5uagn33fsilmd" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-66">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_drug_precursor" constraintName="FKcjh0bek2xkp01vly8n5bjriw5" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-67">
+<addForeignKeyConstraint baseColumnNames="ward_id" baseTableName="document" constraintName="FKcjij1rcphnt2glaelwvjjxbkm" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="ward" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-68">
+<addForeignKeyConstraint baseColumnNames="approve_user_id" baseTableName="request_retrieve_license" constraintName="FKd3o4e200hyymyls90qmmegn32" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-69">
+<addForeignKeyConstraint baseColumnNames="user_id" baseTableName="user_in_document" constraintName="FKdejaino0nu17eaale7nbk9eju" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-70">
+<addForeignKeyConstraint baseColumnNames="license_id" baseTableName="document" constraintName="FKdgfc1h6iy4ls3h5t1eaps3c7" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="license" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-71">
+<addForeignKeyConstraint baseColumnNames="initnswwith_draw_status_id" baseTableName="process_doc" constraintName="FKdhek4vdglm5lkgeexsc87vav1" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-72">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_result" constraintName="FKdn4u3r6d7dei0um1arlcwqcy9" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-73">
+<addForeignKeyConstraint baseColumnNames="issued_by_id" baseTableName="license" constraintName="FKdy8g6cecm6wmrmgq5e14x392o" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-74">
+<addForeignKeyConstraint baseColumnNames="document_type_id" baseTableName="document" constraintName="FKe2no7rafy2kby8devwkuyfak3" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document_type" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-75">
+<addForeignKeyConstraint baseColumnNames="created_id" baseTableName="step" constraintName="FKe8yf1efyv0phhd849u2m3vdo8" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-76">
+<addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="step" constraintName="FKehagvnnvo7n780ldwwr6hfi3l" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-77">
+<addForeignKeyConstraint baseColumnNames="step_in_process_id" baseTableName="rel_step_in_process__user_in_steps" constraintName="FKf0n3c3y7a2oyn33cih144ovwn" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_in_process" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-78">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_custom_formality" constraintName="FKf588fhldcn4adkawfkae901d1" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-79">
+<addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="drug_precursor" constraintName="FKfb2ees5dkt98b67mn66223ot4" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-80">
+<addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="edit_pending_license" constraintName="FKfg3ga4wa6p9k5llytjrmo01k6" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-81">
+<addForeignKeyConstraint baseColumnNames="approve_user_id" baseTableName="request_edit_license" constraintName="FKfgwhrm52fhuuxjyy5vvn1cs6c" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-82">
+<addForeignKeyConstraint baseColumnNames="request_user_id" baseTableName="request_edit_license" constraintName="FKggsahtumpup8it1bb98ocsbom" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-83">
+<addForeignKeyConstraint baseColumnNames="approvenswedit_status_id" baseTableName="process" constraintName="FKgrfqk3y11hayr7nh2f1o65aew" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-84">
+<addForeignKeyConstraint baseColumnNames="district_id" baseTableName="company_info" constraintName="FKgs2574tmyrxb87f90b68eemms" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="district" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-85">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_01" constraintName="FKgxbaulbcbjothw04mqnelvlsp" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-86">
+<addForeignKeyConstraint baseColumnNames="created_id" baseTableName="user_group" constraintName="FKh08y03aix6uwrb9clb2pvauky" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-87">
+<addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="request_edit_doc" constraintName="FKhcp62nga8q04achlelx29bvhd" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-88">
+<addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="license_history" constraintName="FKhtjkbe4m3g011u48cexwsx0mv" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-89">
+<addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="user_group" constraintName="FKi1kldlr8vn40k8dhk99d20h74" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-90">
+<addForeignKeyConstraint baseColumnNames="syncnswuser_id" baseTableName="terms" constraintName="FKijpxkildivmxwjb1o2kplslmb" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-91">
+<addForeignKeyConstraint baseColumnNames="approve_retrieve_license_user_id" baseTableName="document" constraintName="FKikg7yktyrfij0859wghw2weg1" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-92">
+<addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="terms" constraintName="FKinq5ape5gtyaf871iyg6v1n66" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-93">
+<addForeignKeyConstraint baseColumnNames="district_id" baseTableName="document" constraintName="FKioxkejor0ecw75n11avhwi483" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="district" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-94">
+<addForeignKeyConstraint baseColumnNames="user_in_steps_id" baseTableName="rel_step__user_in_steps" constraintName="FKivcnqchea3q6d3o39dlm6urnt" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-95">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="give_back_request" constraintName="FKiwp8bjm4u60yep2hfv4tt8nfi" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-96">
+<addForeignKeyConstraint baseColumnNames="approvenswwith_draw_status_id" baseTableName="process" constraintName="FKixngo18brtfy2py3w3ynjsvpd" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-97">
+<addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="document_type" constraintName="FKj9emvovnph2ufoixp8r3k7t8d" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-98">
+<addForeignKeyConstraint baseColumnNames="initnswedit_status_id" baseTableName="process" constraintName="FKk6hov0gax8u665xtpjg70qceb" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-99">
+<addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="step_status" constraintName="FKkja31b3hywu56ly0wayc4i191" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-100">
+<addForeignKeyConstraint baseColumnNames="document_history_id" baseTableName="document_attachment_history" constraintName="FKkvg2qboljy6vvgw4wrn9paequ" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document_history" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-101">
+<addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="organization" constraintName="FKl435uc6nx8de838v045ggpbju" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-102">
+<addForeignKeyConstraint baseColumnNames="nsw_status_id" baseTableName="document" constraintName="FKl4s0w0cfeyfi20g379570t3ue" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="nsw_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-103">
+<addForeignKeyConstraint baseColumnNames="ward_id" baseTableName="company_info" constraintName="FKl5urhlb7en32pey40of1hsstk" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="ward" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753064407496-104">
+<addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="request_withdraw_doc" constraintName="FKl7tpksukbh0o5edqopo7f5tp5" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+</databaseChangeLog>

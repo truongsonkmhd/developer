@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Document.
+    -->
+    <changeSet id="20240524041316-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="process_doc_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__process_doc_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="process_doc"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="license_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__license_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="license"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="document_type_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__document_type_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="document_type"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="expert_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__expert_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="jhi_user"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="issued_by_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__issued_by_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="jhi_user"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="status_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__status_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="status"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="nsw_status_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__nsw_status_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="nsw_status"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="province_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__province_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="province"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="district_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__district_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="district"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="ward_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__ward_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="ward"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="production_province_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__production_province_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="province"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="production_district_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__production_district_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="district"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="production_ward_id"
+                                 baseTableName="document"
+                                 constraintName="fk_document__production_ward_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="ward"
+                                 />
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,138 @@
+<div class="w-full">
+    <div class="flex">
+        <div class="w-full text-center font-bold text-2xl">
+            {{ "profile" | transloco | capitalize }}
+        </div>
+        <div class="flex justify-end">
+            <button mat-flat-button (click)="btnClosePopup()">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+    </div>
+    <form action="" [formGroup]="userForm">
+        <div class="flex w-full gap-4">
+            <mat-form-field class="fuse-mat-dense w-full">
+                <mat-label>
+                    {{ "email" | transloco | capitalize }}
+                </mat-label>
+                <input
+                    type="text"
+                    matInput
+                    formControlName="email"
+                    maxlength="255"
+                    [placeholder]="'email' | transloco | capitalize"
+                />
+            </mat-form-field>
+            <mat-form-field class="fuse-mat-dense w-full">
+                <mat-label>
+                    {{ "phoneNumber" | transloco | capitalize }}
+                </mat-label>
+                <input
+                    type="text"
+                    matInput
+                    formControlName="phoneNumber"
+                    maxlength="255"
+                    [placeholder]="'phoneNumber' | transloco | capitalize"
+                />
+            </mat-form-field>
+        </div>
+        <div class="flex w-full gap-4">
+            <mat-form-field class="fuse-mat-dense w-full">
+                <mat-label>
+                    {{ "oldPassword" | transloco | capitalize }}
+                </mat-label>
+                <input
+                    type="password"
+                    matInput
+                    formControlName="oldPassword"
+                    maxlength="255"
+                    [placeholder]="'oldPassword' | transloco | capitalize"
+                    #oldPasswordField
+                />
+                <button
+                    mat-icon-button
+                    type="button"
+                    (click)="
+                        oldPasswordField.type === 'password'
+                            ? (oldPasswordField.type = 'text')
+                            : (oldPasswordField.type = 'password')
+                    "
+                    matSuffix
+                >
+                    <mat-icon
+                        class="icon-size-5"
+                        *ngIf="oldPasswordField.type === 'password'"
+                        [svgIcon]="'heroicons_solid:eye'"
+                    ></mat-icon>
+                    <mat-icon
+                        class="icon-size-5"
+                        *ngIf="oldPasswordField.type === 'text'"
+                        [svgIcon]="'heroicons_solid:eye-slash'"
+                    ></mat-icon>
+                </button>
+                <mat-error *ngIf="userForm.get('oldPassword').hasError('')">
+                    {{ "passwordLengthValid" | transloco | capitalize }}
+                </mat-error>
+            </mat-form-field>
+            <mat-form-field class="fuse-mat-dense w-full">
+                <mat-label>
+                    {{ "password" | transloco | capitalize }}
+                </mat-label>
+                <input
+                    type="password"
+                    matInput
+                    formControlName="password"
+                    maxlength="255"
+                    [placeholder]="'password' | transloco | capitalize"
+                    #passwordField
+                />
+                <button
+                    mat-icon-button
+                    type="button"
+                    (click)="
+                        passwordField.type === 'password'
+                            ? (passwordField.type = 'text')
+                            : (passwordField.type = 'password')
+                    "
+                    matSuffix
+                >
+                    <mat-icon
+                        class="icon-size-5"
+                        *ngIf="passwordField.type === 'password'"
+                        [svgIcon]="'heroicons_solid:eye'"
+                    ></mat-icon>
+                    <mat-icon
+                        class="icon-size-5"
+                        *ngIf="passwordField.type === 'text'"
+                        [svgIcon]="'heroicons_solid:eye-slash'"
+                    ></mat-icon>
+                </button>
+                <mat-error *ngIf="userForm.get('password').hasError('')">
+                    {{ "passwordLengthValid" | transloco | capitalize }}
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <!-- <div class="w-full">
+            <p>Avatar</p>
+            <input type="file" name="avatar" id="" />
+        </div> -->
+    </form>
+    <div class="flex justify-end gap-2">
+        <button
+            mat-flat-button
+            color="primary"
+            class="rounded"
+            (click)="btnSave()"
+        >
+            {{ "save" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="warn"
+            (click)="btnClosePopup()"
+            class="rounded"
+        >
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>

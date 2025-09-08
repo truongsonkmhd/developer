@@ -1,0 +1,98 @@
+import { IProcessesModel } from './Processes.Model';
+import { IUserModel } from './User.Model';
+import { IUserGroupModel } from './UserGroup.Model';
+
+export interface IStepInProcessModel {
+    id?: string;
+    name?: string;
+    code?: string;
+    sttInProcess?: number;
+    isRefuseNswDoc?: boolean;
+    isRequestEditNswDoc?: boolean;
+    isReceiveNswDoc?: boolean;
+    isLicensingNswDoc?: boolean;
+    isEditLicenseNswDoc?: boolean;
+    isRetrieveLicenseNswDoc?: boolean;
+    isRefuseDoc?: boolean;
+    isGiveBackDoc?: boolean;
+    isAcceptDoc?: boolean;
+    isAssignmentDoc?: boolean;
+    isSignatureDoc?: boolean;
+    isConsultDoc?: boolean;
+    statusIdisAssignmentDoc?: string;
+    signNameExportCVC04?: string;
+    signRankExportCVC04?: string;
+    signUserIdExportCVC04?: string;
+    statusRefuseNswDoc?: string;
+    statusRequestEditNswDoc?: string;
+    statusReceiveNswDoc?: string;
+    statusLicensingNswDoc?: string;
+    statusEditLicenseNswDoc?: string;
+    statusRetrieveLicenseNswDoc?: string;
+    statusRefuseDoc?: string;
+    statusGiveBackDoc?: string;
+    statusAcceptDoc?: string;
+    statusApproveDoc?: string;
+    statusAssignmentDoc?: string;
+    statusSignatureDoc?: string;
+    statusConsultDoc?: string;
+    statusPrepareLicenseDoc?: string;
+    statusViewLicenseDoc?: string;
+    statusIdRefuseNswDoc?: string;
+    statusIdRequestEditNswDoc?: string;
+    statusIdReceiveNswDoc?: string;
+    statusIdLicensingNswDoc?: string;
+    statusIdEditLicenseNswDoc?: string;
+    statusIdRetrieveLicenseNswDoc?: string;
+    statusIdRefuseDoc?: string;
+    statusIdGiveBackDoc?: string;
+    statusIdAcceptDoc?: string;
+    statusIdApproveDoc?: string;
+    statusIdAssignmentDoc?: string;
+    statusIdSignatureDoc?: string;
+    statusIdConsultDoc?: string;
+    statusIdPrepareLicenseDoc?: string;
+    statusIdViewLicenseDoc?: string;
+    signDeligateExportCVC04?: string;
+    sttStepGiveBackDoc?: number;
+    deadlineTime?: number;
+    defaultUser?: IUserModel;
+    createdDate?: string;
+    createdName?: string;
+    modifiedDate?: string;
+    modifiedName?: string;
+    isDeleted?: boolean;
+    deletedDate?: any;
+    deletedName?: any;
+    isActivated?: boolean;
+    created?: any;
+    modified?: any;
+    deleted?: any;
+    process?: IProcessesModel;
+    userInSteps?: IUserModel[];
+    userGroup?: IUserGroupModel;
+    quyens?: any;
+    isHasBranching?: boolean;
+    branchDocPass?: IStepInProcessModel[];
+    branchDocFail?: IStepInProcessModel[];
+    isConfirmPayMentNswDoc?: boolean;
+    sttStepApproveAppraiseDoc?:number;
+    statusIdConfirmPayMentNswDoc?: string;
+    allowDraftingDocCodes?: string;
+    statusDraftingDoc?: string;
+    statusIdDraftingDoc?: string;
+    isAppraiseDoc?: boolean;
+    statusAppraiseDocPass?: string;
+    statusIdAppraiseDocPass?: string;
+    statusAppraiseDocFail?: string;
+    statusIdAppraiseDocFail?: string;
+    statusRejectPaymentNswDoc?: string;
+    statusIdRejectPaymentNswDoc?: string;
+    statusSendResultNswDoc?: string;
+    statusIdSendResultNswDoc?: string;
+    isRemedyRequestNswDoc?:boolean,
+    statusRemedyRequestNswDoc?:string,
+    statusIdRemedyRequestNswDoc?:string,
+    statusEditAsRemedyNswDoc?:string,
+    statusIdEditAsRemedyNswDoc?:string
+}

@@ -1,0 +1,625 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="ADMIN (generated)" id="1754992331969-95">
+<dropForeignKeyConstraint baseTableName="payment_infor" constraintName="FK6clhqnk97l4p1qh9fek4h2mml"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-96">
+<dropForeignKeyConstraint baseTableName="ward" constraintName="FK9eetr1usw9r684sbag6hb8bbh"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-97">
+<dropForeignKeyConstraint baseTableName="jhi_user" constraintName="FKbwx2n8p2y1ow1ewe064jqwmu6"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-98">
+<dropForeignKeyConstraint baseTableName="document_result" constraintName="FKdn4u3r6d7dei0um1arlcwqcy9"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-99">
+<dropForeignKeyConstraint baseTableName="jhi_user" constraintName="FKesjh4wbevfomwqc0k0glf9aym"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-100">
+<dropForeignKeyConstraint baseTableName="invoice" constraintName="FKndhhjaxmbcos9o54gnh2gqt6o"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-3">
+<createTable tableName="bank_infomation">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="bank_infomationPK"/>
+</column>
+<column name="amount_re_payables" type="OID"/>
+<column name="bank_account_name" type="VARCHAR(255)"/>
+<column name="bank_account_number" type="VARCHAR(255)"/>
+<column name="bank_name" type="VARCHAR(255)"/>
+<column name="currency_code" type="VARCHAR(10)"/>
+<column name="currency_name" type="VARCHAR(255)"/>
+<column name="file_name" type="VARCHAR(255)"/>
+<column name="id_in_file_server" type="UUID"/>
+<column name="payment_code" type="VARCHAR(255)"/>
+<column name="payment_name" type="VARCHAR(255)"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-4">
+<createTable tableName="config_binding_template">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="config_binding_templatePK"/>
+</column>
+<column name="config_binding_license_type" type="VARCHAR(255)"/>
+<column name="data_link" type="VARCHAR(8888)"/>
+<column name="symbol" type="VARCHAR(255)"/>
+<column name="template_code" type="VARCHAR(50)"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-5">
+<createTable tableName="document_payment_history">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="document_payment_historyPK"/>
+</column>
+<column name="action_name" type="VARCHAR(255)"/>
+<column name="action_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="extension" type="VARCHAR(50)"/>
+<column name="file_name" type="VARCHAR(255)"/>
+<column name="id_in_file_server" type="UUID"/>
+<column name="is_nsw" type="BOOLEAN"/>
+<column name="reason" type="VARCHAR(500)"/>
+<column name="document_payment_info_id" type="UUID"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-6">
+<createTable tableName="document_payment_info">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="document_payment_infoPK"/>
+</column>
+<column name="amount_re_payables" type="OID"/>
+<column name="bank_account_name" type="VARCHAR(255)"/>
+<column name="bank_account_number" type="VARCHAR(255)"/>
+<column name="bank_name" type="VARCHAR(255)"/>
+<column name="code" type="VARCHAR(255)"/>
+<column name="company_info" type="VARCHAR(255)"/>
+<column name="complete_payment_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="currency_code" type="VARCHAR(10)"/>
+<column name="currency_name" type="VARCHAR(255)"/>
+<column name="extension" type="VARCHAR(50)"/>
+<column name="file_name" type="VARCHAR(255)"/>
+<column name="id_in_file_server" type="UUID"/>
+<column name="is_paid" type="BOOLEAN"/>
+<column name="nsw_code" type="VARCHAR(255)"/>
+<column name="payment_code" type="VARCHAR(255)"/>
+<column name="payment_name" type="VARCHAR(255)"/>
+<column name="request_payment_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="document_id" type="UUID"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-7">
+<createTable tableName="document_queue">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="document_queuePK"/>
+</column>
+<column name="create_at" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="document_id" type="UUID"/>
+<column name="error_message" type="VARCHAR(255)"/>
+<column name="nsw_code" type="VARCHAR(255)"/>
+<column name="priority" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="retry_count" type="INTEGER"/>
+<column name="status" type="SMALLINT"/>
+<column name="update_at" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-8">
+<createTable tableName="support_document">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="support_documentPK"/>
+</column>
+<column name="code" type="VARCHAR(255)"/>
+<column name="created_date" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="created_name" type="VARCHAR(255)"/>
+<column name="extension" type="VARCHAR(255)"/>
+<column name="file_name" type="VARCHAR(255)"/>
+<column name="html_content" type="OID"/>
+<column name="id_in_file_server" type="UUID"/>
+<column name="is_main_support_doc" type="BOOLEAN"/>
+<column name="link" type="VARCHAR(255)"/>
+<column name="modified_date" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="modified_name" type="VARCHAR(255)"/>
+<column name="name" type="VARCHAR(255)"/>
+<column name="reason_edit" type="VARCHAR(500)"/>
+<column name="template_code" type="VARCHAR(50)"/>
+<column name="template_name" type="VARCHAR(255)"/>
+<column name="value" type="OID"/>
+<column name="created_id" type="UUID"/>
+<column name="document_id" type="UUID"/>
+<column name="modified_id" type="UUID"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-9">
+<createTable tableName="support_document_sign">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="support_document_signPK"/>
+</column>
+<column name="is_sign" type="BOOLEAN"/>
+<column name="sign_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="support_document_id" type="UUID"/>
+<column name="user_id" type="UUID"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-10">
+<createTable tableName="template_support_document">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="template_support_documentPK"/>
+</column>
+<column name="code" type="VARCHAR(50)"/>
+<column name="document_type_code" type="VARCHAR(255)"/>
+<column name="document_type_name" type="VARCHAR(255)"/>
+<column name="file_code" type="VARCHAR(255)"/>
+<column name="file_name" type="VARCHAR(255)"/>
+<column name="is_activated" type="BOOLEAN"/>
+<column name="is_fill_in" type="BOOLEAN"/>
+<column name="link" type="VARCHAR(255)"/>
+<column name="name" type="VARCHAR(255)"/>
+<column name="stt" type="INTEGER"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-11">
+<createTable tableName="user_document_shared">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="user_document_sharedPK"/>
+</column>
+<column name="document_code" type="VARCHAR(255)"/>
+<column name="document_nsw_code" type="VARCHAR(255)"/>
+<column name="share_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="user_code" type="VARCHAR(255)"/>
+<column name="user_full_name" type="VARCHAR(255)"/>
+<column name="document_id" type="UUID"/>
+<column name="user_id" type="UUID"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-12">
+<addColumn tableName="step_doc">
+<column name="allow_drafting_doc_codes" type="varchar(500)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-13">
+<addColumn tableName="step_in_process">
+<column name="allow_drafting_doc_codes" type="varchar(500)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-14">
+<addColumn tableName="document_type">
+<column name="bank_info_id" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-15">
+<addColumn tableName="document">
+<column name="created_date" type="timestamp(6)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-16">
+<addColumn tableName="ward">
+<column name="district_code" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-17">
+<addColumn tableName="ward">
+<column name="district_id" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-18">
+<addColumn tableName="step_doc">
+<column name="is_appraise_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-19">
+<addColumn tableName="step_in_process">
+<column name="is_appraise_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-20">
+<addColumn tableName="step_doc">
+<column name="is_approve_appraise_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-21">
+<addColumn tableName="step_in_process">
+<column name="is_approve_appraise_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-22">
+<addColumn tableName="step_doc">
+<column name="is_confirm_payment_nsw_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-23">
+<addColumn tableName="step_in_process">
+<column name="is_confirm_payment_nsw_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-24">
+<addColumn tableName="step_doc">
+<column name="is_delegate_processer" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-25">
+<addColumn tableName="step_in_process">
+<column name="is_delegate_processer" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-26">
+<addColumn tableName="document">
+<column name="is_doc_pass" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-27">
+<addColumn tableName="step_doc">
+<column name="is_doc_pass" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-28">
+<addColumn tableName="step_in_process">
+<column name="is_doc_pass" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-29">
+<addColumn tableName="step_doc">
+<column name="is_drafting_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-30">
+<addColumn tableName="step_in_process">
+<column name="is_drafting_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-31">
+<addColumn tableName="step_doc">
+<column name="is_has_branching" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-32">
+<addColumn tableName="step_in_process">
+<column name="is_has_branching" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-33">
+<addColumn tableName="step_doc">
+<column name="is_send_result_nsw_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-34">
+<addColumn tableName="step_in_process">
+<column name="is_send_result_nsw_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-35">
+<addColumn tableName="step_doc">
+<column name="is_share_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-36">
+<addColumn tableName="step_in_process">
+<column name="is_share_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-37">
+<addColumn tableName="document_01">
+<column name="production_address" type="varchar(500)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-38">
+<addColumn tableName="document_04">
+<column name="production_address" type="varchar(500)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-39">
+<addColumn tableName="document_09">
+<column name="production_address" type="varchar(500)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-40">
+<addColumn tableName="process">
+<column name="recieve_paid_info_nsw_status_id" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-41">
+<addColumn tableName="process_doc">
+<column name="recieve_paid_info_nsw_status_id" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-42">
+<addColumn tableName="step_doc">
+<column name="root_step_id" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-43">
+<addColumn tableName="step_in_process">
+<column name="root_step_id" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-44">
+<addColumn tableName="step_doc">
+<column name="status_appraise_doc_fail" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-45">
+<addColumn tableName="step_in_process">
+<column name="status_appraise_doc_fail" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-46">
+<addColumn tableName="step_doc">
+<column name="status_appraise_doc_pass" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-47">
+<addColumn tableName="step_in_process">
+<column name="status_appraise_doc_pass" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-48">
+<addColumn tableName="step_doc">
+<column name="status_approve_appraise_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-49">
+<addColumn tableName="step_in_process">
+<column name="status_approve_appraise_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-50">
+<addColumn tableName="step_doc">
+<column name="status_confirm_payment_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-51">
+<addColumn tableName="step_in_process">
+<column name="status_confirm_payment_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-52">
+<addColumn tableName="step_doc">
+<column name="status_drafting_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-53">
+<addColumn tableName="step_in_process">
+<column name="status_drafting_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-54">
+<addColumn tableName="step_doc">
+<column name="status_id_appraise_doc_fail" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-55">
+<addColumn tableName="step_in_process">
+<column name="status_id_appraise_doc_fail" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-56">
+<addColumn tableName="step_doc">
+<column name="status_id_appraise_doc_pass" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-57">
+<addColumn tableName="step_in_process">
+<column name="status_id_appraise_doc_pass" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-58">
+<addColumn tableName="step_doc">
+<column name="status_id_approve_appraise_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-59">
+<addColumn tableName="step_in_process">
+<column name="status_id_approve_appraise_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-60">
+<addColumn tableName="step_doc">
+<column name="status_id_confirm_payment_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-61">
+<addColumn tableName="step_in_process">
+<column name="status_id_confirm_payment_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-62">
+<addColumn tableName="step_doc">
+<column name="status_id_drafting_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-63">
+<addColumn tableName="step_in_process">
+<column name="status_id_drafting_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-64">
+<addColumn tableName="step_doc">
+<column name="status_id_reject_payment_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-65">
+<addColumn tableName="step_in_process">
+<column name="status_id_reject_payment_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-66">
+<addColumn tableName="step_doc">
+<column name="status_id_send_result_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-67">
+<addColumn tableName="step_in_process">
+<column name="status_id_send_result_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-68">
+<addColumn tableName="step_doc">
+<column name="status_id_share_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-69">
+<addColumn tableName="step_in_process">
+<column name="status_id_share_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-70">
+<addColumn tableName="step_doc">
+<column name="status_reject_payment_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-71">
+<addColumn tableName="step_in_process">
+<column name="status_reject_payment_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-72">
+<addColumn tableName="step_doc">
+<column name="status_send_result_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-73">
+<addColumn tableName="step_in_process">
+<column name="status_send_result_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-74">
+<addColumn tableName="step_doc">
+<column name="status_share_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-75">
+<addColumn tableName="step_in_process">
+<column name="status_share_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-76">
+<addColumn tableName="step_doc">
+<column name="stt_return_step_after_edit_nsw_doc" type="integer"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-77">
+<addColumn tableName="step_in_process">
+<column name="stt_return_step_after_edit_nsw_doc" type="integer"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-78">
+<addColumn tableName="step_doc">
+<column name="stt_step_approve_appraise_doc" type="integer"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-79">
+<addColumn tableName="step_in_process">
+<column name="stt_step_approve_appraise_doc" type="integer"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-80">
+<addUniqueConstraint columnNames="document_id" constraintName="UC_DOCUMENT_PAYMENT_INFODOCUMENT_ID_COL" tableName="document_payment_info"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-81">
+<addUniqueConstraint columnNames="bank_info_id" constraintName="UC_DOCUMENT_TYPEBANK_INFO_ID_COL" tableName="document_type"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-82">
+<addForeignKeyConstraint baseColumnNames="user_id" baseTableName="user_document_shared" constraintName="FK5ve6o9c7rug9co95nbf6mexcr" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-83">
+<addForeignKeyConstraint baseColumnNames="recieve_paid_info_nsw_status_id" baseTableName="process_doc" constraintName="FKc966axmpso6uf6wcshojrohx7" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-84">
+<addForeignKeyConstraint baseColumnNames="bank_info_id" baseTableName="document_type" constraintName="FKdaa7d0e88hnmrhehffmfhiw6g" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="bank_infomation" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-85">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_payment_info" constraintName="FKfu5o6wlvmgpwoj2owm7yv834g" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-86">
+<addForeignKeyConstraint baseColumnNames="document_payment_info_id" baseTableName="document_payment_history" constraintName="FKgv44t3ltxebyn7dgjyeiri0ys" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document_payment_info" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-87">
+<addForeignKeyConstraint baseColumnNames="created_id" baseTableName="support_document" constraintName="FKidsuumqb7o0bnna703espg5vr" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-88">
+<addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="support_document" constraintName="FKil2fq6g7p3ddl9wd3phc2qju" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-89">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="user_document_shared" constraintName="FKlxlhtc8nxd2dwxmp2s9h72e6x" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-90">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="support_document" constraintName="FKmbsbrn98pm5nmklq9vjhv9ss8" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-91">
+<addForeignKeyConstraint baseColumnNames="support_document_id" baseTableName="support_document_sign" constraintName="FKoh176aubogipxgamrtcfo6gk8" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="support_document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-92">
+<addForeignKeyConstraint baseColumnNames="user_id" baseTableName="support_document_sign" constraintName="FKp348f3xu3om29g24j0jlwtv5r" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-93">
+<addForeignKeyConstraint baseColumnNames="district_id" baseTableName="ward" constraintName="FKslko72wj5nauqvsgefqkvwpsb" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="district" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-94">
+<addForeignKeyConstraint baseColumnNames="recieve_paid_info_nsw_status_id" baseTableName="process" constraintName="FKsmjx34ord8abgbkkxqqgxpvgy" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-101">
+<dropTable tableName="document_result"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-102">
+<dropTable tableName="file_storage"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-103">
+<dropTable tableName="invoice"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-104">
+<dropTable tableName="payment_infor"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-105">
+<dropTable tableName="sync_dvc_history"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-106">
+<dropColumn columnName="company_address" tableName="jhi_user"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-107">
+<dropColumn columnName="company_code" tableName="jhi_user"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-108">
+<dropColumn columnName="company_email" tableName="jhi_user"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-109">
+<dropColumn columnName="company_fax" tableName="jhi_user"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-110">
+<dropColumn columnName="company_name" tableName="jhi_user"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-111">
+<dropColumn columnName="company_name_symbol" tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-112">
+<dropColumn columnName="company_phone_number" tableName="jhi_user"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-113">
+<dropColumn columnName="province_code" tableName="ward"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-114">
+<dropColumn columnName="province_id" tableName="jhi_user"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-115">
+<dropColumn columnName="province_id" tableName="ward"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-116">
+<dropColumn columnName="sign_date" tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-117">
+<dropColumn columnName="sign_place" tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-118">
+<dropColumn columnName="signer" tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-119">
+<dropColumn columnName="signer_position" tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-120">
+<dropColumn columnName="tax_code" tableName="jhi_user"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-121">
+<dropColumn columnName="ward_id" tableName="jhi_user"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-1">
+<modifyDataType columnName="document_type_name" newDataType="varchar(500)" tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1754992331969-2">
+<modifyDataType columnName="name" newDataType="varchar(800)" tableName="document_attachment_type"/>
+</changeSet>
+</databaseChangeLog>

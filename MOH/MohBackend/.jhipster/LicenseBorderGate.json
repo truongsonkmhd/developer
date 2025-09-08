@@ -1,0 +1,45 @@
+{
+  "annotations": {
+    "changelogDate": "20240527064736"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "danh sách cửa khẩu trên giấy phép",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "documentation": "số thứ tự (1,2,3,...) trên giấy phép",
+      "fieldName": "stt",
+      "fieldType": "Integer"
+    },
+    {
+      "documentation": "tên cửa khẩu",
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã cửa khẩu",
+      "fieldName": "code",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "LicenseBorderGate",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "license",
+      "otherEntityRelationshipName": "borderGateList",
+      "relationshipName": "licenses",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

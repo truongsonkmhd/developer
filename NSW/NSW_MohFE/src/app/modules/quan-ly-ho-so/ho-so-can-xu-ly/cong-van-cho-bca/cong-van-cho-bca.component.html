@@ -1,0 +1,39 @@
+<div class="w-full">
+    <div class="flex justify-end">
+        <button mat-icon-button (click)="closePopup()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <div class="w-full flex justify-center text-lg" id="contentPrint">
+        <app-temp-cong-van-bca
+            [document]="document"
+            [dataSource]="dataSource"
+            [borderGates]="borderGates"
+            [customFormalitys]="customFormalitys"
+            [signName]="signName"
+            [deligateName]="deligateName"
+            [rankName]="rankName"
+        ></app-temp-cong-van-bca>
+    </div>
+    <div class="flex justify-end gap-4 mt-4">
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="btnExportCv()"
+            class="rounded"
+        >
+            <span class="px-4"> {{ "print" | transloco | capitalize }} </span>
+        </button>
+
+        <button
+            mat-flat-button
+            color="warn"
+            (click)="closePopup()"
+            class="rounded"
+        >
+            <span class="px-4">
+                {{ "close" | transloco | capitalize }}
+            </span>
+        </button>
+    </div>
+</div>

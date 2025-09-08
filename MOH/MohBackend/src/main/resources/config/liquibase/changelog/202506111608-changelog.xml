@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd"
+    objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1749632866182-1" author="ADMIN">
+        <createTable tableName="document_01">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_01"/>
+            </column>
+            <column name="company_mail" type="VARCHAR(255)"/>
+            <column name="company_phone" type="VARCHAR(255)"/>
+            <column name="cert_attp_number" type="VARCHAR(255)"/>
+            <column name="cert_attp_issued_by" type="VARCHAR(255)"/>
+            <column name="cert_attp_issued_date" type="DATETIME"/>
+            <column name="product_name" type="VARCHAR(255)"/>
+            <column name="ingredients" type="oid"/>
+            <column name="quality_indicators" type="oid"/>
+            <column name="product_expiry_date" type="VARCHAR(255)"/>
+            <column name="package_info" type="VARCHAR(500)"/>
+            <column name="production_address" type="VARCHAR(500)"/>
+            <column name="document_id" type="UUID"/>
+            <column name="document_attachment_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1749632866182-2" author="ADMIN">
+        <createTable tableName="document_04">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_04"/>
+            </column>
+            <column name="production_address" type="VARCHAR(500)"/>
+            <column name="document_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1749632866182-3" author="ADMIN">
+        <createTable tableName="support_document">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_support_document"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="html_content" type="oid"/>
+            <column name="value" type="oid"/>
+            <column name="file_base_64_content" type="oid"/>
+            <column name="id_in_file_server" type="UUID"/>
+            <column name="link" type="VARCHAR(255)"/>
+            <column name="is_main_support_doc" type="BOOLEAN"/>
+            <column name="reason_edit" type="VARCHAR(500)"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1749632866182-4" author="ADMIN">
+        <createTable tableName="support_document_sign">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_support_document_sign"/>
+            </column>
+            <column name="is_sign" type="BOOLEAN"/>
+            <column name="sign_time" type="DATETIME"/>
+            <column name="support_document_id" type="UUID"/>
+            <column name="user_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1749632866182-5" author="ADMIN">
+        <addColumn tableName="step_doc">
+            <column name="allow_drafting_doc_codes" type="VARCHAR(500)"/>
+            <column name="is_appraise_doc" type="BOOLEAN"/>
+            <column name="is_confirm_pay_ment_nsw_doc" type="BOOLEAN"/>
+            <column name="is_drafting_doc" type="BOOLEAN"/>
+            <column name="status_appraise_doc_fail" type="VARCHAR(255)"/>
+            <column name="status_appraise_doc_pass" type="VARCHAR(255)"/>
+            <column name="status_confirm_pay_ment_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_drafting_doc" type="VARCHAR(255)"/>
+            <column name="status_id_appraise_doc_fail" type="UUID"/>
+            <column name="status_id_appraise_doc_pass" type="UUID"/>
+            <column name="status_id_confirm_pay_ment_nsw_doc" type="UUID"/>
+            <column name="status_id_drafting_doc" type="UUID"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="1749632866182-6" author="ADMIN">
+        <addColumn tableName="step_in_process">
+            <column name="allow_drafting_doc_codes" type="VARCHAR(500)"/>
+            <column name="is_appraise_doc" type="BOOLEAN"/>
+            <column name="is_confirm_pay_ment_nsw_doc" type="BOOLEAN"/>
+            <column name="is_drafting_doc" type="BOOLEAN"/>
+            <column name="status_appraise_doc_fail" type="VARCHAR(255)"/>
+            <column name="status_appraise_doc_pass" type="VARCHAR(255)"/>
+            <column name="status_confirm_pay_ment_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_drafting_doc" type="VARCHAR(255)"/>
+            <column name="status_id_appraise_doc_fail" type="UUID"/>
+            <column name="status_id_appraise_doc_pass" type="UUID"/>
+            <column name="status_id_confirm_pay_ment_nsw_doc" type="UUID"/>
+            <column name="status_id_drafting_doc" type="UUID"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="1749632866182-7" author="ADMIN">
+        <addColumn tableName="document">
+            <column name="company_code" type="VARCHAR(255)"/>
+            <column name="is_doc_pass" type="BOOLEAN"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="1749632866182-31" author="ADMIN">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_01"
+                                 constraintName="FK_DOCUMENT_01_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1749632866182-32" author="ADMIN">
+        <addForeignKeyConstraint baseColumnNames="document_attachment_id" baseTableName="document_01"
+                                 constraintName="FK_DOCUMENT_01_ON_DOCUMENTATTACHMENT" referencedColumnNames="id"
+                                 referencedTableName="document_attachment"/>
+    </changeSet>
+    <changeSet id="1749632866182-33" author="ADMIN">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_04"
+                                 constraintName="FK_DOCUMENT_04_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1749632866182-34" author="ADMIN">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="support_document"
+                                 constraintName="FK_SUPPORT_DOCUMENT_ON_CREATED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1749632866182-35" author="ADMIN">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="support_document"
+                                 constraintName="FK_SUPPORT_DOCUMENT_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1749632866182-36" author="ADMIN">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="support_document"
+                                 constraintName="FK_SUPPORT_DOCUMENT_ON_MODIFIED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1749632866182-37" author="ADMIN">
+        <addForeignKeyConstraint baseColumnNames="support_document_id" baseTableName="support_document_sign"
+                                 constraintName="FK_SUPPORT_DOCUMENT_SIGN_ON_SUPPORTDOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="support_document"/>
+    </changeSet>
+    <changeSet id="1749632866182-38" author="ADMIN">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="support_document_sign"
+                                 constraintName="FK_SUPPORT_DOCUMENT_SIGN_ON_USER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1749632866182-41" author="ADMIN">
+        <dropColumn columnName="is_start_switch" tableName="step_in_process"/>
+
+        <dropColumn columnName="step_in_process_id" tableName="step_in_process"/>
+    </changeSet>
+
+</databaseChangeLog>

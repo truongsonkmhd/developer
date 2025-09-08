@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041330"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "trạng thái hồ sơ NSW",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "documentation": "tên trạng thái NSW",
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã trạng thái NSW",
+      "fieldName": "code",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "NswStatus",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

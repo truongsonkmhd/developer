@@ -1,0 +1,73 @@
+<div class="w-full">
+    <div class="flex">
+        <div class="w-full text-center font-bold custom-text-size">
+            {{ title | capitalize }}
+        </div>
+        <button mat-icon-button (click)="closePopup()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <div class="px-4">
+        <form [formGroup]="paymentForm">
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label class="text-black">
+                    {{ "tenThanhToan" | transloco | capitalize }}
+                </mat-label>
+                <input type="text" matInput formControlName="name" [maxLength]="255" />
+                <mat-error *ngIf="paymentForm.get('name').hasError('required')">
+                    {{ "required" | transloco | capitalize }}
+                </mat-error>
+                <mat-error *ngIf="paymentForm.get('name').hasError('maxlength')">
+                    {{ "maxLength255" | transloco | capitalize }}
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label class="text-black">
+                    {{ "maThanhToan" | transloco | capitalize }}
+                </mat-label>
+                <input type="text" matInput formControlName="code" [maxLength]="50" />
+                <mat-error *ngIf="paymentForm.get('code').hasError('required')">
+                    {{ "required" | transloco | capitalize }}
+                </mat-error>
+                <mat-error *ngIf="paymentForm.get('code').hasError('maxlength')">
+                    {{ "maxLength50" | transloco | capitalize }}
+                </mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label class="text-black">
+                    {{ "soTien" | transloco | capitalize }}
+                </mat-label>
+                <input type="number" matInput formControlName="amount" [maxLength]="100" />
+                <span matSuffix>VNĐ</span>
+                <mat-error *ngIf="paymentForm.get('amount').hasError('required')">
+                    {{ "required" | transloco | capitalize }}
+                </mat-error>
+                <mat-error *ngIf="paymentForm.get('amount').hasError('pattern')">
+                    {{ "Không đúng định dạng" | transloco | capitalize }}
+                </mat-error>
+            </mat-form-field>
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label class="text-black">
+                    {{ "ghiChu" | transloco | capitalize }}
+                </mat-label>
+                <textarea formControlName="description" matInput></textarea>
+            </mat-form-field>
+        </form>
+    </div>
+
+    <div class="flex justify-end gap-4 mt-4">
+        <button mat-flat-button color="primary" (click)="savePayment()" class="rounded">
+            {{ "save" | transloco | capitalize }}
+        </button>
+        <button mat-flat-button color="warn" (click)="closePopup()" class="rounded">
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>
+<div class="w-full h-full absolute top-0 left-0 flex justify-center items-center bg-[#fefefe] opacity-30 z-10"
+    *ngIf="isLoading">
+    <mat-spinner></mat-spinner>
+</div>

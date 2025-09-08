@@ -1,0 +1,170 @@
+[
+  {
+    "name": "Từ Chối",
+    "code": "REFUSE"
+  },
+  {
+    "name": "Trả Lại",
+    "code": "GIVEBACK"
+  },
+  {
+    "name": "Đồng Ý",
+    "code": "ACCEPT"
+  },
+  {
+    "name": "Phân Công",
+    "code": "ASSIGNMENT"
+  },
+  {
+    "name": "Ký Số",
+    "code": "SIGNATURE"
+  },
+  {
+    "name": "Thẩm Định Hồ Sơ",
+    "code": "APPRAISE_DOC"
+  },
+  {
+    "name": "Xin Ý Kiến",
+    "code": "CONSULT"
+  },
+  {
+    "name": "Yêu Cầu Điều Chỉnh Giấy Phép",
+    "code": "REQUEST_EDIT_LICENSE_NSW_DOC"
+  },
+  {
+    "name": "Yêu Cầu Thu Hồi Giấy Phép",
+    "code": "REQUEST_RETRIEVE_LICENSE_NSW_DOC"
+  },
+  {
+    "name": "Xác Nhận Đã Thanh Toán",
+    "code": "ACCEPT_PAYMENT_RESULT_NSW_DOC"
+  },
+  {
+    "name": " Đề Nghị Doanh Nghiệp Kiểm Tra Lại Thanh Toán",
+    "code": "REFUSE_PAYMENT_RESULT_NSW_DOC"
+  },
+  {
+    "code": "SPECIALIST_EVALUATED",
+    "name": "Chuyên viên đã thẩm xét hồ sơ"
+  },
+  {
+    "code": "DRAFTED_APPOINTMENT_RETURN_RESULT",
+    "name": "Đã soạn phiếu hẹn lại ngày trả kết quả"
+  },
+  {
+    "code": "RELEASE_REQUEST_FOR_MODIFICATION",
+    "name": "Phát hành công văn yêu cầu sửa đổi bổ sung"
+  },
+  {
+    "code": "DRAFTED_UNSTATISFIED_DOCUMENT",
+    "name": "Đã soạn công văn hồ sơ không đạt"
+  },
+  {
+    "code": "WAIT_FOR_PAYMENT_APPROVAL",
+    "name": "Chờ xác nhận thanh toán"
+  },
+  {
+    "code": "DEPUTY_EVALUATED",
+    "name": "Phó trưởng phòng đã thẩm xét hồ sơ"
+  },
+  {
+    "code": "REQUEST_TO_RE-EVALUATE",
+    "name": "Yêu cầu thẩm xét lại"
+  },
+  {
+    "code": "APPROVED_RESCHEDULING_RETURNED_APPOINTMENT",
+    "name": "Đã duyệt phiếu hẹn lại ngày trả kết quả"
+  },
+  {
+    "code": "RETURN",
+    "name": "Bộ phận thu phí trả lại hồ sơ"
+  },
+  {
+    "code": "REQUEST_EDIT_LICENSE_NSW_DOC",
+    "name": "Yêu Cầu Điều Chỉnh Giấy Phép"
+  },
+  {
+    "code": "SIGNED_RESCHEDULING_RETURN_DOCUMENT",
+    "name": "Đã ký phiếu hẹn lại ngày trả kết quả"
+  },
+  {
+    "code": "APPROVED_UNSATISFIED_DOCUMENT",
+    "name": "Đã duyệt công văn hồ sơ không đạt"
+  },
+  {
+    "code": "WAITING_FOR_APPROVE",
+    "name": "Chờ tiếp nhận"
+  },
+  {
+    "code": "RESCHEDULING_RETURN_APPOINTMENT",
+    "name": "Hẹn lại ngày trả kết quả"
+  },
+  {
+    "code": "WAITING_FOR_ASSIGNMENT",
+    "name": "Chờ Phân Công"
+  },
+  {
+    "code": "WAITING_FOR_EVALUATION",
+    "name": "Chờ thẩm xét hồ sơ"
+  },
+  {
+    "code": "CONSULT",
+    "name": "Xin Ý Kiến"
+  },
+  {
+    "code": "WAITING_FOR_PAYMENT",
+    "name": "Chờ nộp phí"
+  },
+  {
+    "code": "PAYMENT_REQUEST",
+    "name": "Yêu cầu nộp phí"
+  },
+  {
+    "code": "RESULT_RETURNED",
+    "name": "Đã trả kết quả"
+  },
+  {
+    "code": "HEAD_EVALUATED",
+    "name": "Trường phòng đã thẩm xét hồ sơ"
+  },
+  {
+    "code": "REQUEST_MODIFICATION",
+    "name": "Yêu cầu sửa đổi bổ sung"
+  },
+  {
+    "code": "SIGNED_UNSATISFIED_DOCUMENT",
+    "name": "Đã ký công văn hồ sơ không đạt"
+  },
+  {
+    "code": "ACCEPTED_SCHEDULING_RETURN_APPOINTMENT",
+    "name": "Tiếp nhận, hẹn trả kết quả"
+  },
+  {
+    "code": "GIVEBACK",
+    "name": "Trả Lại"
+  },
+  {
+    "code": "REQUEST_RETRIEVE_LICENSE_NSW_DOC",
+    "name": "Yêu Cầu Thu Hồi Giấy Phép"
+  },
+  {
+    "code": "ACCEPT",
+    "name": "Đồng Ý"
+  },
+  {
+    "code": "REFUSE",
+    "name": "Từ chối tiếp nhận giải quyết hồ sơ"
+  },
+  {
+    "code": "ASSIGNMENT",
+    "name": "Phân Công"
+  },
+  {
+    "code": "SIGNATURE",
+    "name": "Ký Số"
+  },
+  {
+    "code": "PENDING_DOCUMENT_CORRECTION",
+    "name": "Chờ khắc phục"
+  }
+]

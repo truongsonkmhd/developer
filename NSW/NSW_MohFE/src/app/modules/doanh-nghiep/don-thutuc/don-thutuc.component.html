@@ -1,0 +1,496 @@
+<div class="w-full px-4">
+    <div class="w-full bg-card rounded-lg pb-4 mt-4">
+        <div class="text-center text-3xl font-bold pt-2">
+            {{ "danhSachHoSo" | transloco | capitalize }}
+        </div>
+        <div class="w-full pt-2 flex gap-4 px-4">
+            <mat-form-field class="w-full fuse-mat-dense">
+                <input type="text" [formControl]="searchControl" matInput [readonly]="isNangCao"
+                    [placeholder]="'search' | transloco | capitalize" [maxlength]="255" (keyup.enter)="btnSearch()" />
+                <mat-icon matPrefix>search</mat-icon>
+            </mat-form-field>
+            <button mat-flat-button color="primary" class="rounded" (click)="btnSearch()" [disabled]="isNangCao">
+                <span class="px-2">
+                    {{ "search" | transloco | capitalize }}
+                </span>
+            </button>
+            <button mat-flat-button color="primary" class="rounded" (click)="isNangCao = !isNangCao">
+                {{ "nangCao" | transloco | capitalize }}
+            </button>
+        </div>
+        <div class="w-full rounded-lg" [hidden]="!isNangCao">
+            <div class="flex justify-between items-center bg-zinc-200">
+                <div class="p-1">
+                    <span class="whitespace-nowrap text-lg font-bold ml-2">
+                        {{ "timKiemHoSo" | transloco | capitalize }}
+                    </span>
+                </div>
+                <div class="w-full flex justify-end">
+                    <button color="primary" mat-icon-button (click)="isNangCao = !isNangCao">
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </div>
+            </div>
+            <form action="" [formGroup]="searchForm" class="mt-2">
+                <div class="flex gap-4">
+                    <div class="w-full flex justify-between px-8">
+                        <div class="w-2/3 text-black">
+                            {{ "maHoSo" | transloco | capitalize }}
+                        </div>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <input type="text" matInput formControlName="nswCode" [maxlength]="250" [placeholder]="
+                                    'maHoSo' | transloco | capitalize
+                                " />
+                        </mat-form-field>
+                    </div>
+                    <div class="w-full flex justify-between px-8">
+                        <div class="w-2/3 text-black">
+                            {{ "nswCode" | transloco | capitalize }}
+                        </div>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <input type="text" matInput formControlName="loaiThuTuc" [maxlength]="250" [placeholder]="
+                                    'nswCode' | transloco | capitalize
+                                " />
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="w-full flex justify-between px-8">
+                        <div class="w-2/3 text-black">
+                            {{ "status" | transloco | capitalize }}
+                        </div>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <input type="text" matInput formControlName="stepStatusName" [maxlength]="250"
+                                [placeholder]="
+                                    'status' | transloco | capitalize
+                                " />
+                        </mat-form-field>
+                    </div>
+                    <div class="w-full flex justify-between px-8">
+                        <div class="w-2/3 text-black">
+                            {{ "tenThuTuc" | transloco | capitalize }}
+                        </div>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <input type="text" matInput formControlName="tenThuTuc" [maxlength]="250" [placeholder]="
+                                    'tenThuTuc' | transloco | capitalize
+                                " />
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="w-full flex justify-between px-8">
+                        <div class="w-2/3 text-black">
+                            {{ "tenDoanhNghiep" | transloco | capitalize }}
+                        </div>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <input type="text" matInput formControlName="companyName" [maxlength]="250" [placeholder]="
+                                    'inputThongTinDoanhNghiep'
+                                        | transloco
+                                        | capitalize
+                                " />
+                        </mat-form-field>
+                    </div>
+                    <div class="w-full flex justify-between px-8">
+                        <div class="w-2/3 text-black">
+                            {{ "address" | transloco | capitalize }}
+                        </div>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <input type="text" matInput formControlName="address" [maxlength]="250" [placeholder]="
+                                    'nhapDiaChiDoanhNghiep'
+                                        | transloco
+                                        | capitalize
+                                " />
+                        </mat-form-field>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="w-full flex justify-between px-8">
+                        <div class="w-2/3 text-black">
+                            {{ "ngayTiepNhan" | transloco | capitalize }}:
+                            {{ "tuNgay" | transloco | capitalize }}
+                        </div>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <input matInput [matDatepicker]="receiveTime" formControlName="receiveTime"
+                                [placeholder]="'dd/mm/yyyy'" (focus)="receiveTime.open()" (click)="receiveTime.open()"
+                                readonly />
+                            <mat-datepicker-toggle matIconSuffix [for]="receiveTime"></mat-datepicker-toggle>
+                            <mat-datepicker #receiveTime></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                    <div class="w-full flex justify-between px-8">
+                        <div class="w-2/3 text-black">
+                            {{ "denNgay" | transloco | capitalize }}
+                        </div>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <input matInput [matDatepicker]="receiveTime_End" formControlName="receiveTime_End"
+                                [placeholder]="'dd/mm/yyyy'" (focus)="receiveTime_End.open()"
+                                (click)="receiveTime_End.open()" readonly />
+                            <mat-datepicker-toggle matIconSuffix [for]="receiveTime_End"></mat-datepicker-toggle>
+                            <mat-datepicker #receiveTime_End></mat-datepicker>
+                        </mat-form-field>
+                    </div>
+                </div>
+                <!-- <div class="flex gap-4">
+                    <div class="w-full flex justify-between px-8">
+                        <div class="w-2/3 text-black">
+                            {{ "ngayHetHan" | transloco | capitalize }}
+                        </div>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <input
+                                type="text"
+                                matInput
+                                formControlName="processDeadlineTime"
+                            />
+                        </mat-form-field>
+                    </div>
+                    <div class="w-full flex justify-between px-8">
+                        <div class="w-2/3 text-black">
+                            {{ "maVanBan" | transloco | capitalize }}
+                        </div>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <input
+                                type="text"
+                                matInput
+                                formControlName="code"
+                                [maxlength]="250"
+                            />
+                        </mat-form-field>
+                    </div>
+                </div> -->
+            </form>
+            <div class="flex justify-center gap-4 mb-2">
+                <button mat-flat-button color="primary" (click)="btnSearch()" class="rounded">
+                    {{ "search" | transloco | capitalize }}
+                </button>
+                <button mat-flat-button color="primary" class="rounded" (click)="btnClear()">
+                    {{ "reset" | transloco | capitalize }}
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="w-full mt-4 bg-card rounded-lg">
+        <div class="bg-pink-400"></div>
+        <div
+            class="bg-zinc-200 p-1 py-2 mt-2 rounded-t-lg flex flex-col sm:flex-row md:flex-row justify-between items-center">
+            <span class="whitespace-nowrap text-lg font-bold ml-2">
+                {{ "danhSachHoSoCo" | transloco | capitalize }} {{ lengthHoso }}
+                {{ "banGhi" | transloco }}
+            </span>
+            <div class="flex items-center space-x-4">
+                <p class="custom-text flex items-center">
+                    <span class="bg-[#FFF9C0] w-4 h-4 inline-block"></span>
+                    <span class="ml-2">Sắp đến ngày trả kết quả</span>
+                    <span class="bg-[#ff6361] w-4 h-4 inline-block text-white ml-4"></span>
+                    <span class="ml-2">Quá hạn trả kết quả</span>
+                </p>
+                <button mat-flat-button color="primary" class="rounded" [matMenuTriggerFor]="menu">
+                    {{ "addNew" | transloco | capitalize }}
+                </button>
+            </div>
+        </div>
+
+        <mat-menu #menu="matMenu">
+            <button mat-menu-item class="rounded" (click)="navigateToThuTuc(loaiThuTuc.THUTUC1)">
+                {{ "productAnnouncementIn" | transloco | capitalize }}
+            </button>
+            <button mat-menu-item class="rounded" (click)="navigateToThuTuc(loaiThuTuc.THUTUC9)">
+                {{ "productAnnouncementOut" | transloco | capitalize }}
+            </button>
+            <button mat-menu-item class="rounded" (click)="navigateToThuTuc(loaiThuTuc.THUTUC4)">
+                {{ "foodSafetyCertificateAdd" | transloco | capitalize }}
+            </button>
+            <button mat-menu-item class="rounded" (click)="navigateToThuTuc(loaiThuTuc.QUANGCAO)">
+                {{ "dangKyQuangCao" | transloco | capitalize }}
+            </button>
+            <!-- Add thêm nếu cần -->
+        </mat-menu>
+
+        <div class="p-4 overflow-auto">
+            <!-- màn cẩn xử lý table  -->
+            <table mat-table [dataSource]="hoSos" class="overflow-auto">
+                <ng-container matColumnDef="stt">
+                    <th mat-header-cell *matHeaderCellDef
+                        class="md:max-w-[5vw] text-center border border-collapse text-black">
+                        {{ "stt" | transloco | capitalize }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="text-center border-collapse text-black"
+                        [ngClass]="{
+                            'border': !isNearDeadline(element) && !isOverdue(
+                                element
+                            ),
+                            'bg-[#F1F2F4] dark:text-black': !isNearDeadline(element) && !isOverdue(element) && i % 2 == 0,
+                            'bg-[#FFF9C0] border-none':
+                                isNearDeadline(element),
+                            'bg-[#ff6361] border-none': isOverdue(
+                                element
+                            ),
+                           
+                        }">
+                        {{ element.stt }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="maThuTuc">
+                    <th mat-header-cell *matHeaderCellDef class="border border-collapse text-black text-center">
+                        {{ "nswCode" | transloco | capitalize }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="border-collapse text-black" [ngClass]="{
+                            'border': !isNearDeadline(element) && !isOverdue(
+                                element
+                            ),
+                            'bg-[#F1F2F4] dark:text-black': !isNearDeadline(element) && !isOverdue(element) && i % 2 == 0,
+                            'bg-[#FFF9C0] border-none':
+                                isNearDeadline(element),
+                            'bg-[#ff6361] border-none': isOverdue(
+                                element
+                            ),
+                        }">
+                        {{ element.loaiThuTuc | transloco | capitalize }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="tenThuTuc">
+                    <th mat-header-cell *matHeaderCellDef class="border border-collapse text-black text-center">
+                        {{ "tenThuTuc" | transloco | capitalize }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="border-collapse text-black" [ngClass]="{
+                            'border': !isNearDeadline(element) && !isOverdue(
+                                element
+                            ),
+                            'bg-[#F1F2F4] dark:text-black': !isNearDeadline(element) && !isOverdue(element) && i % 2 == 0,
+                            'bg-[#FFF9C0] border-none':
+                                isNearDeadline(element),
+                            'bg-[#ff6361] border-none': isOverdue(
+                                element
+                            ),
+                        }">
+                        {{ element.tenThuTuc | transloco | capitalize }}
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="nswCode">
+                    <th mat-header-cell *matHeaderCellDef class="border border-collapse text-black text-center">
+                        {{ "maHoSo" | transloco | capitalize }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="border-collapse text-black" [ngClass]="{
+                            'border': !isNearDeadline(element) && !isOverdue(
+                                element
+                            ),
+                            'bg-[#F1F2F4] dark:text-black': !isNearDeadline(element) && !isOverdue(element) && i % 2 == 0,
+                            'bg-[#FFF9C0] border-none':
+                                isNearDeadline(element),
+                            'bg-[#ff6361] border-none': isOverdue(
+                                element
+                            ),
+                        }">
+                        {{ element.nswCode }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="companyName">
+                    <th mat-header-cell *matHeaderCellDef class="border border-collapse text-black text-center">
+                        {{ "thongTinDoanhNghiep" | transloco | capitalize }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="border-collapse text-black" [ngClass]="{
+                            'border': !isNearDeadline(element) && !isOverdue(
+                                element
+                            ),
+                            'bg-[#F1F2F4] dark:text-black': !isNearDeadline(element) && !isOverdue(element) && i % 2 == 0,
+                            'bg-[#FFF9C0] border-none':
+                                isNearDeadline(element),
+                            'bg-[#ff6361] border-none': isOverdue(
+                                element
+                            ),
+                        }">
+                        <div class="">
+                            {{ element.companyName }}
+                        </div>
+                    </td>
+                </ng-container>
+                <!-- <ng-container matColumnDef="loaiThuTuc">
+                    <th mat-header-cell *matHeaderCellDef class="border border-collapse text-black text-center">
+                        {{ "loaiThuTuc" | transloco }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="border-collapse text-black" [ngClass]="{
+                            'border': !isNearDeadline(element) && !isOverdue(
+                                element
+                            ),
+                            'bg-[#F1F2F4] dark:text-black': !isNearDeadline(element) && !isOverdue(element) && i % 2 == 0,
+                            'bg-[#FFF9C0] border-none':
+                                isNearDeadline(element),
+                            'bg-[#ff6361] border-none': isOverdue(
+                                element
+                            ),
+                        }">
+                        {{ element.loaiThuTuc }}
+                    </td>
+                </ng-container> -->
+                <ng-container matColumnDef="ngayNop">
+                    <th mat-header-cell *matHeaderCellDef class="border border-collapse text-black text-center">
+                        {{ "ngayNop" | transloco | capitalize }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="border-collapse text-black" [ngClass]="{
+                            'border': !isNearDeadline(element) && !isOverdue(
+                                element
+                            ),
+                            'bg-[#F1F2F4] dark:text-black': !isNearDeadline(element) && !isOverdue(element) && i % 2 == 0,
+                            'bg-[#FFF9C0] border-none':
+                                isNearDeadline(element),
+                            'bg-[#ff6361] border-none': isOverdue(
+                                element
+                            ),
+                        }">
+                        {{
+                        element.lastModifiedTime | date : "dd/MM/yyyy HH:mm"
+                        }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="ngayTra">
+                    <th mat-header-cell *matHeaderCellDef class="border border-collapse text-black text-center">
+                        {{ "hanTraKetQua" | transloco | capitalize }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="border-collapse text-black" [ngClass]="{
+                            'border': !isNearDeadline(element) && !isOverdue(
+                                element
+                            ),
+                            'bg-[#F1F2F4] dark:text-black': !isNearDeadline(element) && !isOverdue(element) && i % 2 == 0,
+                            'bg-[#FFF9C0] border-none':
+                                isNearDeadline(element),
+                            'bg-[#ff6361] border-none': isOverdue(
+                                element
+                            ),
+                        }">
+                        {{
+                        element.processDeadlineTime
+                        | date : "dd/MM/yyyy HH:mm"
+                        }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="stepStatusName">
+                    <th mat-header-cell *matHeaderCellDef class="border border-collapse text-black text-center">
+                        {{ "statusName" | transloco }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="border-collapse text-black" [ngClass]="{
+                            'border': !isNearDeadline(element) && !isOverdue(
+                                element
+                            ),
+                            'bg-[#F1F2F4] dark:text-black': !isNearDeadline(element) && !isOverdue(element) && i % 2 == 0,
+                            'bg-[#FFF9C0] border-none':
+                                isNearDeadline(element),
+                            'bg-[#ff6361] border-none': isOverdue(
+                                element
+                            ),
+                        }">
+                        {{ element.status?.name }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="ketQua">
+                    <th mat-header-cell *matHeaderCellDef class="border border-collapse text-black text-center">
+                        {{ "result" | transloco | capitalize }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="border-collapse text-black" [ngClass]="{
+                            'border': !isNearDeadline(element) && !isOverdue(
+                                element
+                            ),
+                            'bg-[#F1F2F4] dark:text-black': !isNearDeadline(element) && !isOverdue(element) && i % 2 == 0,
+                            'bg-[#FFF9C0] border-none':
+                                isNearDeadline(element),
+                            'bg-[#ff6361] border-none': isOverdue(
+                                element
+                            ),
+                        }">
+                        <div class="flex">
+                            <button mat-icoxcn-button [matTooltip]="'result' | transloco | capitalize"
+                                (click)="clickXemKetQua(element)">
+                                <mat-icon> folder_shared</mat-icon>
+                            </button>
+                        </div>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="thaoTac">
+                    <th mat-header-cell *matHeaderCellDef class="border border-collapse text-black text-center">
+                        {{ "thaoTac" | transloco | capitalize }}
+                    </th>
+                    <td mat-cell *matCellDef="let element; let i = index" class="border-collapse text-black" [ngClass]="{
+                            'border': !isNearDeadline(element) && !isOverdue(
+                                element
+                            ),
+                            'bg-[#F1F2F4] dark:text-black': !isNearDeadline(element) && !isOverdue(element) && i % 2 == 0,
+                            'bg-[#FFF9C0] border-none':
+                                isNearDeadline(element),
+                            'bg-[#ff6361] border-none': isOverdue(
+                                element
+                            ),
+                        }">
+                        <div class="flex">
+                            <button mat-icon-button [matMenuTriggerFor]="actionsMenu" aria-label="Actions menu">
+                                <mat-icon>more_vert</mat-icon>
+                            </button>
+                            <mat-menu #actionsMenu="matMenu">
+                                <button mat-icon-button (click)="btnOpenLichSu(element)" [matTooltip]="
+                                        'lichSu' | transloco | capitalize
+                                    ">
+                                    <mat-icon svgIcon="heroicons_outline:document-text"></mat-icon>
+                                </button>
+                                <button mat-icon-button (click)="clickToViewHoSo(element, 'isInfo')" [matTooltip]="
+                                        'view' | transloco | capitalize
+                                    ">
+                                    <mat-icon svgIcon="feather:eye"></mat-icon>
+                                </button>
+                                <button mat-icon-button (click)="clickToXuLyHoSo(element)"
+                                    *ngIf="element?.status?.code != 'REFUSE'" [matTooltip]="
+                                        'thanhToan' | transloco | capitalize
+                                    ">
+                                    <mat-icon> payment</mat-icon>
+                                </button>
+                                <button mat-icon-button (click)="
+                                        clickToDuplicate(element, pageEvent)
+                                    " [matTooltip]="
+                                        'taoBanSao' | transloco | capitalize
+                                    ">
+                                    <mat-icon> content_copy</mat-icon>
+                                </button>
+                                <button mat-icon-button color="warn" (click)="clickToDelete(element)" *ngIf="
+                                        !element?.signDate && !element?.status
+                                    " [matTooltip]="
+                                        'xoaHoSo' | transloco | capitalize
+                                    ">
+                                    <mat-icon> delete</mat-icon>
+                                </button>
+                                <button mat-icon-button (click)="clickToViewHoSo(element, 'isRemedy')"
+                                    *ngIf="element?.status?.code === 'PENDING_DOCUMENT_CORRECTION'"
+                                    [matTooltip]="'xemYeuCauKhacPhuc' | transloco | capitalize">
+                                    <mat-icon svgIcon="heroicons_outline:wrench-screwdriver"></mat-icon>
+                                </button>
+
+                                <button mat-icon-button (click)="clickToViewHoSo(element, 'isSupplement')"
+                                    *ngIf="element?.status?.code === 'REQUEST_EDIT_NSW_DOC'"
+                                    [matTooltip]="'xemYeuCauBoSung' | transloco | capitalize">
+                                    <mat-icon svgIcon="heroicons_outline:plus-circle"></mat-icon>
+                                </button>
+                                <h1> {{element?.status?.statusCode}} </h1>
+                            </mat-menu>
+                        </div>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+                <tr class="mat-row" *matNoDataRow>
+                    <td class="mat-cell text-[18.67px] text-center custom-no-data font-['Times_New_Roman',serif]"
+                        colspan="5">
+                        {{ 'noData' | transloco | capitalize }}
+                    </td>
+                </tr>
+            </table>
+
+            <mat-paginator [showFirstLastButtons]="true" [length]="lengthHoso" [pageSize]="10" [pageSizeOptions]="[10]"
+                [hidePageSize]="true" [pageIndex]="pageIndex" (page)="onPageChange($event)"
+                [showFirstLastButtons]="true">
+            </mat-paginator>
+        </div>
+    </div>
+</div>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,983 @@
+<div class="w-full bg-card flex flex-auto flex-col sm:justify-center">
+    <div class="flex gap-2" *ngIf="!isHoSoDeXuat">
+        <div class="border-b-2 border-b-primary">
+            <button mat-flat-button class="rounded text-primary" (click)="btnViewThongTinHoSo()">
+                {{ "thongTinHoSo" | transloco | capitalize }}
+            </button>
+        </div>
+        <button mat-flat-button class="rounded" (click)="btnViewPhieuTrinh()">
+            {{ "phieuTrinh" | transloco | capitalize }} ({{ slPhieuTrinh }})
+        </button>
+    </div>
+    <div class="flex text-lg w-full flex-col relative" [ngClass]="{ 'z-9 opacity-20': viewDetailTienChat }">
+        <div class="bg-card z-10 w-full flex flex-initial justify-between items-center px-2 sticky top-0">
+            <button mat-icon-button (click)="backPage()">
+                <mat-icon svgIcon="heroicons_solid:chevron-left"></mat-icon>
+            </button>
+            <div class="flex my-2 w-full justify-end gap-1 sm:gap-4 md:gap-4 overflow-auto">
+
+                <!-- <button
+                    mat-flat-button
+                    class="rounded text-primary text-xl hover:bg-primary hover:text-white"
+                    (click)="btnXuLy({
+                    key: 'isExportCVC04',
+                    value: 'In công văn',
+                    action_key: 'UPDATE_RESULT_C04',
+                    color: 'primary',
+                })
+            "
+                >
+                    <span class="px-2 ml-2"> Dev In công văn </span>
+                </button> -->
+                <!-- <button
+                    mat-flat-button
+                    class="rounded text-primary text-xl hover:bg-primary hover:text-white"
+                    (click)="btnXuLy({
+                    key: 'APPROVE',
+                    value: 'phê duyệt',
+                    action_key: 'APPROVE',
+                    color: 'primary',
+                })
+            "
+                >
+                    <span class="px-2 ml-2"> Dev phê duyệt điều chỉnh giấy phép </span>
+                </button> -->
+                <ng-container *ngIf="document?.nswStatusCode != trangThaiHoSo.DARUTHOSO">
+                    <ng-container *ngIf="document?.isLicensed">
+                        <!-- <button
+                            mat-flat-button
+                            class="rounded text-primary text-xl hover:bg-primary hover:text-white"
+                            (click)="
+                                btnXuLy({
+                                    key: 'isViewLicenseDoc',
+                                    value: 'Xem giấy phép',
+                                    action_key: 'XEM_GIAY_PHEP',
+                                    color: 'primary',
+                                })
+                            "
+                        >
+                            <mat-icon svgIcon="feather:eye"></mat-icon>
+                            <span class="px-2 ml-2">
+                                {{ "xemGiayPhep" | transloco | capitalize }}
+                            </span>
+                        </button> -->
+                        <button mat-flat-button *ngIf="
+                                urlFromQuery != pageDir.CANXULY &&
+                                urlFromQuery != pageDir.THEODOI &&
+                                perrmissionEditRetrieve.isEditLicense
+                            " class="rounded text-primary text-xl hover:bg-primary hover:text-white" (click)="
+                                btnXuLy({
+                                    value: 'Điều chỉnh',
+                                    action_key: actionCode.DIEUCHINHGIAYPHEP
+                                })
+                            ">
+                            <mat-icon svgIcon="feather:edit"></mat-icon>
+                            <span class="px-2 ml-2">
+                                {{ "dieuChinh" | transloco | capitalize }}
+                            </span>
+                        </button>
+                        <button *ngIf="
+                                urlFromQuery != pageDir.CANXULY &&
+                                urlFromQuery != pageDir.THEODOI &&
+                                perrmissionEditRetrieve.isRetrieveLicense
+                            " mat-flat-button class="rounded text-primary text-xl hover:bg-primary hover:text-white"
+                            (click)="
+                                btnXuLy({
+                                    value: 'Thu hồi',
+                                    action_key: actionCode.THUHOIGIAYPHEP
+                                })
+                            ">
+                            <mat-icon svgIcon="feather:repeat"></mat-icon>
+                            <div class="px-2 ml-2">
+                                {{ "retrieve" | transloco | capitalize }}
+                            </div>
+                        </button>
+                    </ng-container>
+                    <ng-container *ngIf="
+                            urlFromQuery != pageDir.DACAPGIAYPHEP &&
+                            urlFromQuery != pageDir.THEODOI
+                        ">
+                        <ng-container *ngFor="let item of roles">
+                            <div *ngIf="
+                                    item.isShow &&
+                                    currentStepRole &&
+                                    currentStepRole[item.key]
+                                ">
+                                <button mat-flat-button class="rounded text-xl px-2 py-2 hover:text-white"
+                                    (click)="btnXuLy(item)" [class.text-primary]="
+                                        item.color == 'primary'
+                                    " [class.text-warn]="item.color == 'warn'" [class.hover:bg-primary]="
+                                        item.color == 'primary'
+                                    " [class.hover:bg-warn]="item.color == 'warn'">
+                                    <mat-icon *ngIf="item.icon" [svgIcon]="item.icon"></mat-icon>
+                                    <span class="px-2 ml-2">
+                                        {{ item.value }}
+                                    </span>
+                                </button>
+                            </div>
+                        </ng-container>
+                    </ng-container>
+                    <ng-container *ngIf="
+                            urlFromQuery == pageDir.THEODOI && recallOrGiveBack
+                        ">
+                        <button mat-flat-button class="rounded text-primary text-xl hover:bg-primary hover:text-white"
+                            (click)="btnXuLyRecallOrGiveBack()">
+                            <mat-icon [svgIcon]="
+                                    recallOrGiveBack === 'GIVE_BACK_REQUEST'
+                                        ? 'feather:edit'
+                                        : 'feather:repeat'
+                                "></mat-icon>
+                            <div class="px-2 ml-2">
+                                {{
+                                recallOrGiveBack === "GIVE_BACK_REQUEST"
+                                ? ("guiPhieuTrinh"
+                                | transloco
+                                | capitalize)
+                                : ("thuHoi" | transloco | capitalize)
+                                }}
+                            </div>
+                        </button>
+                    </ng-container>
+                </ng-container>
+
+                <button mat-flat-button color="primary" *ngIf="isHoSoDeXuat" (click)="btnShowRequestEdit()">
+                    {{ "danhSachDeXuat" | transloco | capitalize }}
+                </button>
+
+                <button mat-flat-button (click)="backPage()"
+                    class="rounded text-warn text-xl hover:text-white hover:bg-warn px-2">
+                    <mat-icon svgIcon="feather:x"></mat-icon>
+
+                    <span class="px-2 ml-2">
+                        {{ "close" | transloco | capitalize }}
+                    </span>
+                </button>
+            </div>
+        </div>
+        <!-- <div class="h-screen w-full bg-green-100"></div> -->
+
+        <div class="flex flex-col md:flex-row sm:flex-row sm:gap-2 md:gap-4 justify-center p-4">
+            <div class="w-full flex overflow-auto justify-center">
+                <div class="mt-2 w-[21cm] min-h-[29.7cm] pt-[2cm] pb-[2cm] pl-[3cm] pr-[1.5cm] border font-[14pt]"
+                    style="font-family: 'Times New Roman', Times, serif">
+                    <table class="w-fulll">
+                        <tr>
+                            <td [width]="'30%'" class="align-top text-center">
+                                <div class="font-bold text-center uppercase text-lg w-full">
+                                    {{ document?.companyName }}
+                                </div>
+                                <div class="flex justify-center">
+                                    <div class="w-1/2 border-b mt-4 mb-2 border-black"></div>
+                                </div>
+                                <div class="text-center flex gap-2 justify-center">
+                                    {{ "so" | transloco }}:
+                                    {{ document?.nswCode }}
+                                </div>
+                            </td>
+                            <td [width]="'70%'" class="align-top">
+                                <div [align]="'center'">
+                                    <div class="w-full font-bold uppercase text-xl">
+                                        {{ "CHXHCNVN" | transloco }}
+                                    </div>
+                                    <div class="w-full font-bold">
+                                        {{ "DL-TD-HP" | transloco }}
+                                    </div>
+                                    <div class="flex justify-center">
+                                        <div class="flex justify-center w-2/5 border-b border-black mt-4 mb-2"></div>
+                                    </div>
+                                    <div class="w-full justify-end flex italic" style="font-size: 14px">
+                                        {{ document?.provinceName }},
+                                        {{ "ngay" | transloco }}
+                                        {{
+                                        document?.receiveTime | date : "dd"
+                                        }}
+                                        {{ "thang" | transloco }}
+                                        {{
+                                        document?.receiveTime | date : "MM"
+                                        }}
+                                        {{ "nam" | transloco }}
+                                        {{
+                                        document?.receiveTime
+                                        | date : "yyyy"
+                                        }}
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="w-full text-center font-bold text-xl mt-[0.5cm] mb-2">
+                        <div class="uppercase leading-6">
+                            {{ "vanBanDeNghi" | transloco }}
+                        </div>
+                        <div class="leading-6">
+                            {{
+                            "Cấp Giấy phép " +
+                            (document?.hinhThuc == "NhapKhau"
+                            ? "nhập khẩu"
+                            : "xuất khẩu") +
+                            " tiền chất công nghiệp"
+                            }}
+                            <!-- {{ document?.documentTypeName }} -->
+                        </div>
+                    </div>
+                    <div class="flex justify-center gap-2 leading-6 mt-[0.5cm]" style="font-size: 16px">
+                        {{ "kinhGui" | transloco }}:
+                        <div>
+                            {{ "cucHoaChat" | transloco }} -
+                            {{ "BCT" | transloco }}
+                        </div>
+                    </div>
+                    <div class="w-full mt-[0.5cm]">
+                        <div class="leading-6 indent-4">
+                            {{ "tenCaNhanToChuc" | transloco }}:
+                            {{ document?.companyName }}
+                        </div>
+                        <div class="grid grid-cols-6 leading-6 indent-4">
+                            <div class="col-span-6 flex">
+                                {{ "diaChiTruSoChinhTai" | transloco }}:
+                                {{ document?.address }}
+                            </div>
+                            <div class="col-span-3 flex">
+                                {{ "dienThoai" | transloco }}:
+                                {{ document?.companyPhoneNumber }}
+                            </div>
+                            <div class="col-span-3 flex">
+                                {{ "fax" | transloco }}:
+                                {{ document?.companyFax }}
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-6 leading-6 indent-4">
+                            <div class="col-span-6 flex">
+                                {{ "diaDiemSanXuatKinhDoanh" | transloco }}:
+                                {{ document?.productionAddress }}
+                            </div>
+                            <div class="col-span-3 flex">
+                                {{ "dienThoai" | transloco }}:
+                                {{ document?.productionPhoneNumber }}
+                            </div>
+                            <div class="col-span-3 flex">
+                                {{ "fax" | transloco }}:
+                                {{ document?.productionFax }}
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="pl-4">
+                                {{ "loaiHinhDoanhNghiep" | transloco }}:
+                            </div>
+                            <div class="flex pl-2">
+                                <span class="text-left">
+                                    {{ "sanXuat" | transloco }}
+                                </span>
+                                <mat-icon class="text-xs" *ngIf="
+                                        document?.loaiHinh == loaiHinh.SANXUAT
+                                    ">
+                                    check_box
+                                </mat-icon>
+                                <mat-icon class="text-xs" *ngIf="
+                                        document?.loaiHinh != loaiHinh.SANXUAT
+                                    ">
+                                    check_box_outline_blank
+                                </mat-icon>
+                            </div>
+                            <div class="flex">
+                                <span class="text-left">
+                                    {{ "kinhDoanh" | transloco }}
+                                </span>
+                                <mat-icon class="text-xs" *ngIf="
+                                        document?.loaiHinh == loaiHinh.KINHDOANH
+                                    ">
+                                    check_box
+                                </mat-icon>
+                                <mat-icon class="text-xs" *ngIf="
+                                        document?.loaiHinh != loaiHinh.KINHDOANH
+                                    ">
+                                    check_box_outline_blank
+                                </mat-icon>
+                            </div>
+                            <div class="flex">
+                                <span class="text-left">
+                                    {{ "suDung" | transloco }}
+                                </span>
+                                <mat-icon class="text-xs" *ngIf="
+                                        document?.loaiHinh == loaiHinh.SUDUNG
+                                    ">
+                                    check_box
+                                </mat-icon>
+                                <mat-icon class="text-xs" *ngIf="
+                                        document?.loaiHinh != loaiHinh.SUDUNG
+                                    ">
+                                    check_box_outline_blank
+                                </mat-icon>
+                            </div>
+                            <div class="flex">
+                                <span class="text-left">
+                                    {{ "sanXuatVaKinhDoanh" | transloco }}
+                                </span>
+                                <mat-icon class="text-xs" *ngIf="
+                                        document?.loaiHinh ==
+                                        loaiHinh.SANXUATVAKINHDOANH
+                                    ">
+                                    check_box
+                                </mat-icon>
+                                <mat-icon class="text-xs" *ngIf="
+                                        document?.loaiHinh !=
+                                        loaiHinh.SANXUATVAKINHDOANH
+                                    ">
+                                    check_box_outline_blank
+                                </mat-icon>
+                            </div>
+                        </div>
+                        <div class="w-full leading-6 indent-4">
+                            {{ "giayChungNhanDangKySo" | transloco }}:
+                            {{ document?.certBussinessRegistryNumber }}
+                            {{ "do" | transloco }}
+                            {{ document?.certBussinessRegistryIssuedBy }}
+                            {{ "cap" | transloco }}
+                            {{ "ngay" | transloco }}
+                            {{
+                            document?.certBussinessRegistryIssuedDate
+                            | date : "dd"
+                            }}
+                            {{ "thang" | transloco }}
+                            {{
+                            document?.certBussinessRegistryIssuedDate
+                            | date : "MM"
+                            }}
+                            {{ "nam" | transloco }}
+                            {{
+                            document?.certBussinessRegistryIssuedDate
+                            | date : "yyyy"
+                            }}
+                        </div>
+                        <div class="leading-6 indent-4">
+                            <span class="w-full" *ngIf="document?.hinhThuc == 'NhapKhau'">
+                                {{
+                                "deNghiCucHoaChatCapGiayPhepNhapKhau"
+                                | transloco
+                                }},
+                            </span>
+                            <span class="w-full" *ngIf="document?.hinhThuc == 'XuatKhau'">
+                                {{
+                                "deNghiCucHoaChatCapGiayPhepXuatKhau"
+                                | transloco
+                                }},
+                            </span>
+                            <!-- <span
+                                *ngIf="
+                                    document?.loaiGiayToMuaBan ==
+                                    loaiGiayTo.HOPDONG
+                                "
+                            >
+                                {{ "hopDongSo" | transloco }}
+                                {{ document?.contractNumber }}
+                                {{ "ngay" | transloco }}
+                                {{ document?.contractSignedDate | date : "dd" }}
+                                {{ "thang" | transloco }}
+                                {{ document?.contractSignedDate | date : "MM" }}
+                                {{ "nam" | transloco }}
+                                {{
+                                    document?.contractSignedDate | date : "yyyy"
+                                }}
+                                {{ "kyVoi" | transloco }}
+                                {{ document?.contractCompanyName }}
+                            </span>
+                            <span
+                                *ngIf="
+                                    document?.loaiGiayToMuaBan !=
+                                    loaiGiayTo.HOPDONG
+                                "
+                            >
+                                {{ document?.loaiGiayToMuaBan }}
+                                {{ "ngay" | transloco }}
+                                {{ document?.contractSignedDate | date : "dd" }}
+                                {{ "thang" | transloco }}
+                                {{ document?.contractSignedDate | date : "MM" }}
+                                {{ "nam" | transloco }}
+                                {{
+                                    document?.contractSignedDate | date : "yyyy"
+                                }}
+                                của
+                                {{ document?.contractNumber }}
+                            </span> -->
+                            {{ "noiDungCuThe" | transloco }}:
+                        </div>
+                        <div class="w-full my-2">
+                            <div class="flex justify-end">
+                                <span class="text-primary italic cursor-pointer" (click)="clickToViewDetailTienChat()">
+                                    {{
+                                    "xemChiTietHangHoa"
+                                    | transloco
+                                    | capitalize
+                                    }}
+                                </span>
+                            </div>
+                            <table class="text-base">
+                                <thead>
+                                    <tr class="border border-collapse border-b-0">
+                                        <th class="border border-collapse border-b-0">
+                                            {{ "stt" | transloco }}
+                                        </th>
+                                        <th class="border border-collapse border-t-0">
+                                            {{ "casCode" | transloco }}
+                                        </th>
+                                        <th class="border border-collapse border-t-0">
+                                            {{ "tenTienChat" | transloco }}
+                                        </th>
+                                        <th class="border border-collapse border-b-0">
+                                            {{ "traceName" | transloco }}
+                                        </th>
+                                        <!-- <th
+                                            colspan="4"
+                                            class="border border-collapse"
+                                        >
+                                            <p>
+                                                Thông tin hóa chất/ tên thành
+                                                phần
+                                            </p>
+                                        </th> -->
+                                        <th class="border border-collapse border-t-0">
+                                            {{ "formulaChemical" | transloco }}
+                                        </th>
+                                        <th class="border border-collapse border-t-0">
+                                            {{ "concentration" | transloco }}
+                                        </th>
+                                        <th class="border border-collapse border-b-0">
+                                            {{ "quantity" | transloco }}
+                                        </th>
+                                        <th class="border border-collapse border-b-0">
+                                            {{ "quantityUnitName" | transloco }}
+                                        </th>
+                                        <th class="border border-collapse border-b-0">
+                                            {{ "describe" | transloco }}
+                                        </th>
+                                        <th class="border border-collapse border-b-0">
+                                            {{ "companyNameTable" | transloco }}
+                                            {{ (document?.hinhThuc == "NhapKhau" ? "XuatKhau" : "NhapKhau") | transloco
+                                            }}
+                                            {{ "nuocNgoai" | transloco }}
+                                        </th>
+                                        <th class="border border-collapse border-b-0">
+                                            {{
+                                            "nationality"
+                                            | transloco
+                                            | capitalize
+                                            }}
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let element of dataSource" class="border border-collapse">
+                                        <td class="border border-collapse p-1 text-center">
+                                            {{ element.stt }}
+                                        </td>
+                                        <td class="border border-collapse p-1 text-center">
+                                            {{ element.casCode }}
+                                        </td>
+                                        <td class="border border-collapse p-1">
+                                            {{ element.englishName }}
+                                        </td>
+                                        <td class="border border-collapse p-1">
+                                            {{ element.traceName }}
+                                        </td>
+                                        <td class="border border-collapse p-1 text-center">
+                                            <ng-container *ngIf="
+                                                    element.formulaChemical
+                                                        .length >= 13;
+                                                    else fullText
+                                                ">
+                                                <span [matTooltip]="
+                                                        element.formulaChemical
+                                                    ">
+                                                    {{
+                                                    element.formulaChemical.slice(
+                                                    0,
+                                                    10
+                                                    )
+                                                    }}...
+                                                </span>
+                                            </ng-container>
+                                            <ng-template #fullText>
+                                                {{ element.formulaChemical }}
+                                            </ng-template>
+                                        </td>
+                                        <td class="border border-collapse p-1 text-center">
+                                            {{ element.concentration }}
+                                        </td>
+                                        <td class="border border-collapse p-1 text-center">
+                                            {{ element.quantity }}
+                                        </td>
+                                        <td class="border border-collapse p-1 text-center">
+                                            {{ element.quantityUnitName }}
+                                        </td>
+                                        <td class="border border-collapse p-1">
+                                            <!-- {{ element.describe }} -->
+                                            <ng-container *ngIf="
+                                                    element.describe.length >=
+                                                        30;
+                                                    else fullTextDescribe
+                                                ">
+                                                <span [matTooltip]="
+                                                        element.describe
+                                                    ">
+                                                    {{
+                                                    element.describe.slice(
+                                                    0,
+                                                    27
+                                                    )
+                                                    }}...
+                                                </span>
+                                            </ng-container>
+                                            <ng-template #fullTextDescribe>
+                                                {{ element.describe }}
+                                            </ng-template>
+                                        </td>
+                                        <td class="border border-collapse p-1 text-center">
+                                            {{ element.contractCompanyName }}
+                                        </td>
+                                        <td class="border border-collapse p-1">
+                                            {{ element.originCountryName }}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="w-full indent-4">
+                            <div class="leading-6">
+                                {{ "mucDichXuatNhapKhau" | transloco }}
+                                {{ document?.hinhThuc | transloco }}
+                                {{ "neuCuTheMucDich" | transloco }}:
+                                {{ document?.purpose }};
+                            </div>
+                            <div class="leading-6">
+                                {{ "tenCuaKhau" | transloco }}:
+                                <span *ngFor="
+                                        let item of borderGates;
+                                        let i = index
+                                    ">
+                                    {{ item?.name
+                                    }}<span *ngIf="
+                                            i >= 0 && i < borderGates.length - 1
+                                        ">,</span> </span>;
+                            </div>
+                            <div class="leading-6">
+                                {{ "noiLamThuTuc" | transloco }}:
+                                <span *ngFor="
+                                        let item of customFormalitys;
+                                        let i = index
+                                    ">
+                                    {{ item?.name
+                                    }}<span *ngIf="
+                                            i >= 0 &&
+                                            i < customFormalitys.length - 1
+                                        ">,</span> </span>;
+                            </div>
+                            <div class="leading-6">
+                                {{ "phuongTienVaDieuKien" | transloco }}:
+                                <span *ngFor="let item of vehicles; let i = index">
+                                    {{ item?.name
+                                    }}<span *ngIf="
+                                            i >= 0 && i < vehicles.length - 1
+                                        ">,</span> </span>;
+                            </div>
+                            <div class="leading-6">
+                                {{ "thoiGianVaSoLan" | transloco
+                                }}{{ document?.hinhThuc | transloco }}:
+                                <span *ngIf="document?.imExportNumberOfTimes">
+                                    {{ "tuNgay" | transloco }}
+                                    {{
+                                    document?.imExportStartDate
+                                    | date : "dd/MM/yyyy"
+                                    }}
+                                    {{ "denNgay" | transloco }}
+                                    {{
+                                    document?.imExportEndDate
+                                    | date : "dd/MM/yyyy"
+                                    }}
+                                    {{ "soLanThucHien" | transloco }}
+                                    {{ document?.imExportNumberOfTimes }}
+                                    {{ "lan" | transloco }}. </span><span *ngIf="!document?.imExportNumberOfTimes">
+                                    {{
+                                    "theoYeuCauCuaCty"
+                                    | transloco
+                                    | capitalize
+                                    }}</span>
+                            </div>
+                            <div class="leading-6 text-justify">
+                                {{ document?.companyName }}
+                                {{ "xinCamDoan" | transloco }}
+                                <div id="term" class="inline" [innerHTML]="document?.termsContent"></div>
+                                , {{ "neuViPham" | transloco }}
+                                {{ document?.companyName }}
+                                {{ "chiuTrachNhiem" | transloco }}
+                            </div>
+                            <div class="leading-6">
+                                {{ document?.companyName }}
+                                {{ "hoSoDinhKem" | transloco }}:
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12 mt-8">
+                            <div class="col-span-6"></div>
+                            <div class="col-span-6 flex justify-center text-center">
+                                <div class="mb-14">
+                                    <div class="uppercase font-bold leading-6">
+                                        {{ "daiDienToChucCaNhan" | transloco }}
+                                    </div>
+                                    <div class="leading-6">
+                                        {{ "kyTenDongDau" | transloco }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-12">
+                            <div class="col-span-6"></div>
+                            <div class="col-span-6 flex justify-center text-center">
+                                <b>{{ document?.representativeName }}</b>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-l w-full sm:w-full md:w-1/3">
+                <div class="top-0 flex flex-col gap-2 pt-2 right-0 sm:flex-col md:flex-row"
+                    *ngIf="document?.nswStatusCode != trangThaiHoSo.DARUTHOSO">
+                    <div class="flex gap-2" *ngIf="
+                            document?.isNswRequestEdit ||
+                            document?.isNswWithdraw
+                        ">
+                        <button mat-flat-button color="primary" (click)="btnXuLyDieuChinh()" *ngIf="
+                                document?.isNswRequestEdit &&
+                                urlFromQuery == pageDir.CANXULY
+                            " class="rounded">
+                            {{ "xuLyYeuCauSua" | transloco | capitalize }}
+                        </button>
+
+                        <button mat-flat-button color="primary" (click)="btnXuLyRut()" *ngIf="
+                                document?.isNswWithdraw &&
+                                urlFromQuery == pageDir.CANXULY
+                            " class="rounded">
+                            {{ "xuLyYeuCauRutHoSo" | transloco | capitalize }}
+                        </button>
+                    </div>
+
+                    <!-- <button mat-flat-button color="primary" *ngIf="isHoSoDeXuat" (click)="btnShowRequestEdit()">
+                        Danh sách đề xuất
+                    </button> -->
+                </div>
+                <div class="flex flex-col md:flex-row">
+                    <div class="w-full flex justify-center p-4 cursor-pointer text-xl"
+                        [ngClass]="{ 'bg-[#F1F2F4] font-bold': showQuyTrinh }" (click)="clickToShowQuyTrinh()">
+                        {{ "quyTrinh" | transloco | capitalize }}
+                    </div>
+                    <div class="w-full flex justify-center p-4 cursor-pointer text-xl"
+                        [ngClass]="{ 'bg-[#F1F2F4] font-bold': showAttachment }" (click)="btnShowAttachment()">
+                        {{ "attachment" | transloco | capitalize }}
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row">
+                    <div *ngIf="showQuyTrinh" class="w-full">
+                        <ng-container *ngFor="let step of stepDocs">
+                            <div class="m-4 p-2 border-b rounded-xl bg-[#F4f4f4]" [ngClass]="{
+                                    'text-green-500':
+                                        currentStepRole?.sttInProcess ==
+                                        step.sttInProcess
+                                }">
+                                <div class="text-xl">
+                                    {{ "buoc" | transloco | capitalize }}
+                                    {{ step.sttInProcess }}.
+                                    <b>{{ step.name }}</b>
+                                </div>
+                                <div *ngIf="step.isProcessing">
+                                    <span *ngFor="
+                                            let item of step.userInStepDocs;
+                                            let i = index
+                                        ">{{ item.fullName
+                                        }}<span *ngIf="
+                                                i >= 0 &&
+                                                i <
+                                                    step.userInStepDocs.length -
+                                                        1
+                                            ">,
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <div *ngIf="showAttachment" class="w-full">
+                        <div class="w-full">
+                            <!-- <div class="flex justify-end">
+                                <button
+                                    mat-icon-button
+                                    (click)="showAttachment = !showAttachment"
+                                >
+                                    <mat-icon>close</mat-icon>
+                                </button>
+                            </div> -->
+                            <div class="w-full max-h-[80vh]">
+                                <table mat-table [dataSource]="datasourceAttachment">
+                                    <ng-container matColumnDef="stt">
+                                        <th mat-header-cell *matHeaderCellDef>
+                                            {{ "stt" | transloco | capitalize }}
+                                        </th>
+                                        <td mat-cell *matCellDef="
+                                                let element;
+                                                let i = index
+                                            " [ngClass]="{
+                                                'bg-[#F1F2F4] dark:text-black':
+                                                    i % 2 == 0
+                                            }">
+                                            {{ element.stt }}
+                                        </td>
+                                    </ng-container>
+
+                                    <ng-container matColumnDef="attachmentType">
+                                        <th mat-header-cell *matHeaderCellDef>
+                                            {{
+                                            "loaiTaiLieu"
+                                            | transloco
+                                            | capitalize
+                                            }}
+                                        </th>
+                                        <td mat-cell *matCellDef="
+                                                let element;
+                                                let i = index
+                                            " [ngClass]="{
+                                                'bg-[#F1F2F4] dark:text-black':
+                                                    i % 2 == 0
+                                            }">
+                                            {{ element.docAttachmentTypeName }}
+                                        </td>
+                                    </ng-container>
+                                    <ng-container matColumnDef="name">
+                                        <th mat-header-cell *matHeaderCellDef>
+                                            {{
+                                            "tenFile"
+                                            | transloco
+                                            | capitalize
+                                            }}
+                                        </th>
+                                        <td mat-cell *matCellDef="
+                                                let element;
+                                                let i = index
+                                            " [ngClass]="{
+                                                'bg-[#F1F2F4] dark:text-black':
+                                                    i % 2 == 0
+                                            }">
+                                            <span class="cursor-pointer hover:text-primary">
+                                                {{ element.fileName }}
+                                            </span>
+                                        </td>
+                                    </ng-container>
+                                    <ng-container matColumnDef="action">
+                                        <th mat-header-cell *matHeaderCellDef>
+                                            {{
+                                            "action"
+                                            | transloco
+                                            | capitalize
+                                            }}
+                                        </th>
+                                        <td mat-cell *matCellDef="
+                                                let element;
+                                                let i = index
+                                            " [ngClass]="{
+                                                'bg-[#F1F2F4] dark:text-black':
+                                                    i % 2 == 0
+                                            }">
+                                            <button *ngIf="
+                                                    element?.extension === 'pdf'
+                                                " [matTooltip]="
+                                                    'view'
+                                                        | transloco
+                                                        | capitalize
+                                                " (click)="
+                                                    clickToPreviewFile(element)
+                                                ">
+                                                <mat-icon svgIcon="feather:eye"></mat-icon>
+                                            </button>
+                                            <button [matTooltip]="
+                                                    'taiVe'
+                                                        | transloco
+                                                        | capitalize
+                                                " (click)="
+                                                    clickToDowload(element)
+                                                ">
+                                                <mat-icon svgIcon="feather:download"></mat-icon>
+                                            </button>
+                                        </td>
+                                    </ng-container>
+                                    <tr mat-header-row *matHeaderRowDef="
+                                            displayColumnAttachment
+                                        "></tr>
+                                    <tr mat-row *matRowDef="
+                                            let row;
+                                            columns: displayColumnAttachment
+                                        "></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div [hidden]="!viewDetailTienChat" class="top-[15%] fixed left-[20%] bg-card shadow-sm border z-10"
+        id="detailTienChat">
+        <div class="flex w-full">
+            <div class="w-full text-center font-bold text-2xl pt-4">
+                {{ "thongTinTienChat" | transloco | capitalize }}
+            </div>
+            <div class="flex justify-end">
+                <button mat-icon-button (click)="viewDetailTienChat = !viewDetailTienChat">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+        </div>
+
+        <div class="w-[75vw] max-h-[60vh] overflow-auto py-4 px-6 text-lg"
+            style="font-family: 'Times New Roman', Times, serif">
+            <table class="w-full">
+                <thead>
+                    <tr class="border border-collapse border-b-0">
+                        <th class="border border-collapse border-b-0">
+                            {{ "stt" | transloco }}
+                        </th>
+                        <th class="border border-collapse border-t-0">
+                            {{ "casCode" | transloco }}
+                        </th>
+                        <th class="border border-collapse border-t-0">
+                            {{ "tenTienChat" | transloco }}
+                        </th>
+                        <th class="border border-collapse border-b-0">
+                            {{ "traceName" | transloco }}
+                        </th>
+
+                        <th class="border border-collapse border-t-0">
+                            {{ "formulaChemical" | transloco }}
+                        </th>
+                        <th class="border border-collapse border-t-0">
+                            {{ "concentration" | transloco }}
+                        </th>
+                        <th class="border border-collapse border-b-0">
+                            {{ "quantity" | transloco }}
+                        </th>
+                        <th class="border border-collapse border-b-0">
+                            {{ "quantityUnitName" | transloco }}
+                        </th>
+                        <th class="border border-collapse border-b-0">
+                            {{ "describe" | transloco }}
+                        </th>
+                        <th class="border border-collapse border-b-0">
+                            {{ "companyNameTable" | transloco }}
+                            {{ (document?.hinhThuc == "NhapKhau" ? "XuatKhau" : "NhapKhau") | transloco }}
+                            {{ "nuocNgoai" | transloco }}
+                        </th>
+                        <th class="border border-collapse border-b-0">
+                            {{ "nationality" | transloco | capitalize }}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let element of dataSource" class="border border-collapse">
+                        <td class="border border-collapse p-1 text-center">
+                            {{ element.stt }}
+                        </td>
+                        <td class="border border-collapse p-1 text-center">
+                            {{ element.casCode }}
+                        </td>
+                        <td class="border border-collapse p-1">
+                            {{ element.englishName }}
+                        </td>
+                        <td class="border border-collapse p-1">
+                            {{ element.traceName }}
+                        </td>
+                        <td class="border border-collapse p-1 text-center">
+                            {{ element.formulaChemical }}
+                        </td>
+                        <td class="border border-collapse p-1 text-center">
+                            {{ element.concentration }}
+                        </td>
+                        <td class="border border-collapse p-1 text-center">
+                            {{ element.quantity }}
+                        </td>
+                        <td class="border border-collapse p-1 text-center">
+                            {{ element.quantityUnitName }}
+                        </td>
+                        <td class="border border-collapse p-1">
+                            <span class="whitespace-pre-wrap">
+                                {{ element.describe }}
+                            </span>
+                        </td>
+                        <td class="border border-collapse p-1 text-center">
+                            {{ element.contractCompanyName }}
+                        </td>
+                        <td class="border border-collapse p-1">
+                            {{ element.originCountryName }}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-2 flex justify-end p-4">
+            <button mat-flat-button color="warn" class="rounded" (click)="viewDetailTienChat = !viewDetailTienChat">
+                {{ "close" | transloco | capitalize }}
+            </button>
+        </div>
+    </div>
+    <!-- <div *ngIf="showLichSu" class="border-l w-full md:w-2/3 pr-2">
+        <div class="w-full">
+            <div class="flex justify-end">
+                <button mat-icon-button (click)="showLichSu = !showLichSu">
+                    <mat-icon>close</mat-icon>
+                </button>
+            </div>
+            <div class="w-full max-h-[80vh]">
+                <table mat-table [dataSource]="datasourceHis">
+                    <ng-container matColumnDef="stt">
+                        <th mat-header-cell *matHeaderCellDef>
+                            {{ "stt" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{ element.stt }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="title">
+                        <th mat-header-cell *matHeaderCellDef>
+                            {{ "action" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{ element.title }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="lydo">
+                        <th mat-header-cell *matHeaderCellDef>
+                            {{ "reason" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{ element.content }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="ngayxuly">
+                        <th mat-header-cell *matHeaderCellDef>
+                            {{ "ngayXuLy" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element">
+                            {{
+                                element.processingTime
+                                    | date : "dd/MM/yyyy HH:mm"
+                            }}
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayColumnHis"></tr>
+                    <tr
+                        mat-row
+                        *matRowDef="let row; columns: displayColumnHis"
+                    ></tr>
+                </table>
+            </div>
+        </div>
+    </div> -->
+</div>

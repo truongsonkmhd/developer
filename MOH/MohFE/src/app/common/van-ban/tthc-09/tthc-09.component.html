@@ -1,0 +1,274 @@
+<div class="relative">
+    <div [ngClass]="['rubber', getStampClass()]">
+        <span [ngSwitch]="isDocPass">
+            <span *ngSwitchCase="null" class="stamp-text">{{ "chuaThamDinh" | transloco }}</span>
+            <span *ngSwitchCase="true" class="stamp-text">{{ "thamDinhDat" | transloco }}</span>
+            <span *ngSwitchCase="false" class="stamp-text">{{ "thamDinhKhongDat" | transloco }}</span>
+        </span>
+    </div>
+    <div class="mt-2 w-[21cm] min-h-[29.7cm] pt-[2cm] pb-[2cm] pl-[3cm] pr-[1.5cm] border font-[14pt]"
+        style="font-family: 'Times New Roman', Times, serif">
+        <table style="width: 100% !important; font-family: 'Times New Roman', Times, serif !important;"
+            class="w-fulll text-center">
+            <tr>
+                <!-- <td [width]="'30%'" class="align-top text-center">
+                <div class="font-bold text-center uppercase text-lg w-full">
+                    {{ document?.companyName }}
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-1/2 border-b mt-4 mb-2 border-black"></div>
+                </div>
+                <div class="text-center flex gap-2 justify-center">
+                    {{ "so" | transloco }}:
+                    {{ document?.nswCode }}
+                </div>
+            </td> -->
+                <td [width]="'100%'" class="align-top">
+                    <div [align]="'center'">
+                        <div class="w-full  font-bold uppercase text-xl">
+                            {{ "CHXHCNVN" | transloco }}
+                        </div>
+                        <div class="w-full font-bold">
+                            {{ "DL-TD-HP" | transloco }}
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="flex justify-center w-2/5 border-b border-black mt-4 mb-2"></div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <div class="w-full text-center font-bold text-xl mt-[0.5cm] mb-2">
+            <div class="uppercase leading-6">
+                {{ "banCongBoSanPham" | transloco }}
+            </div>
+        </div>
+        <div class="flex justify-center gap-2 leading-6" style="font-size: 16px;">
+            {{ "so" | transloco }}: {{dataSource?.detailData?.productAnnouncementNumber}}
+        </div>
+        <div class="w-full mt-[0.5cm]">
+            <div class=" font-bold text-xl mt-[0.1cm]  mb-[0.1cm]">
+                I. {{ "thongTinVeToChucCaNhanCongBoSanPham" | transloco }}
+            </div>
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    {{ "tenToChucCaNhan" | transloco }}: {{dataSource?.documentDTO?.companyName}}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "tinhThanhPho" | transloco }}: {{dataSource?.documentDTO?.provinceName}}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "phuongXa" | transloco }}: {{dataSource?.documentDTO?.wardName}}
+                </div>
+                <div class="col-span-6 flex">
+                    {{ "diaChi" | transloco }}: {{dataSource?.documentDTO?.address}}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "soDienThoai" | transloco }}: {{dataSource?.documentDTO?.companyPhoneNumber}}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "fax" | transloco }}: {{dataSource?.documentDTO?.companyFax}}
+                </div>
+            </div>
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    {{ "Email" | transloco }}: {{dataSource?.documentDTO?.companyEmail}}
+                </div>
+                <div class="col-span-6 flex">
+                    {{ "maSoDoanhNghiep" | transloco }}: {{dataSource?.documentDTO?.companyCode}}
+                </div>
+                <div class="col-span-6 flex">
+                    {{ "soGiayChungNhanCoSo" | transloco }}: {{dataSource?.detailData?.certATTPNumber}}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "ngayCap" | transloco }}: {{
+                    dataSource?.detailData?.certATTPIssuedDate
+                    | date : "dd/MM/yyyy HH:mm"
+                    }}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "noiCap" | transloco }}: {{dataSource?.detailData?.certATTPIssuedBy}}
+                </div>
+            </div>
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    (đối với cơ sở thuộc đối tượng phải cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm theo
+                    quy
+                    định)
+                </div>
+            </div>
+            <div class=" font-bold text-xl  mt-[0.1cm] mb-[0.1cm]">
+                II. {{ "thongTinVeSanPham" | transloco }}
+            </div>
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    1. {{ "tenSanPham" | transloco }}: {{dataSource?.detailData?.productName}}
+                </div>
+                <div class="col-span-6 flex">
+                    2. {{ "thanhPhan" | transloco }}: {{dataSource?.detailData?.ingredients}}
+                </div>
+                <div class="col-span-6 flex">
+                    3. {{ "chiTieuChatLuong" | transloco }}
+                </div>
+                <div class="col-span-6 mt-3">
+                    <table class="w-full custom-border-table" mat-table
+                        [dataSource]="dataSource?.detailData?.qualityIndicators">
+                        <ng-container matColumnDef="stt">
+                            <th style="font-family: 'Times New Roman', Times, serif !important; font-size: 14px !important;"
+                                mat-header-cell *matHeaderCellDef>STT</th>
+                            <td style="font-family: 'Times New Roman', Times, serif !important; font-size: 14px !important;"
+                                mat-cell *matCellDef="let doc">{{ doc.stt }}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="tenChiTieu">
+                            <th style="font-family: 'Times New Roman', Times, serif !important; font-size: 14px !important;"
+                                mat-header-cell *matHeaderCellDef>Tên chỉ tiêu</th>
+                            <td style="font-family: 'Times New Roman', Times, serif !important; font-size: 14px !important;"
+                                mat-cell *matCellDef="let doc">{{ doc.name }}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="donViTinh">
+                            <th style="font-family: 'Times New Roman', Times, serif !important; font-size: 14px !important;"
+                                mat-header-cell *matHeaderCellDef>Đơn vị tính</th>
+                            <td style="font-family: 'Times New Roman', Times, serif !important; font-size: 14px !important;"
+                                mat-cell *matCellDef="let doc">{{ doc.unit }}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="mucCongBo">
+                            <th style="font-family: 'Times New Roman', Times, serif !important; font-size: 14px !important;"
+                                mat-header-cell *matHeaderCellDef>Mức công bố</th>
+                            <td style="font-family: 'Times New Roman', Times, serif !important; font-size: 14px !important;"
+                                mat-cell *matCellDef="let doc">{{ doc.declaredValue }}</td>
+                        </ng-container>
+                        <tr style="font-family: 'Times New Roman', Times, serif !important; font-size: 14px !important;"
+                            mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                        <tr style="font-family: 'Times New Roman', Times, serif !important; font-size: 14px !important;"
+                            mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                    </table>
+                </div>
+                <div class="col-span-6 flex">
+                    4. {{ "thoiHanSuDungSanPham" | transloco }}: {{dataSource?.detailData?.productExpiryDate}}
+                </div>
+                <div class="col-span-6 flex">
+                    5. {{ "quyCachDongGoiChatLuongBaoBi" | transloco }}: {{dataSource?.detailData?.packageInfo}}
+                </div>
+                <div class="col-span-6 flex">
+                    6. {{ "tenVaDiaChiCsxs" | transloco }}: {{dataSource?.detailData?.productionAddress}}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "tinhThanhPho" | transloco }}: {{dataSource?.documentDTO?.productionProvinceName}}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "phuongXa" | transloco }}: {{dataSource?.documentDTO?.productionWardName}}
+                </div>
+            </div>
+            <div class="  mt-[0.1cm] mb-[0.1cm]">
+                <span class="font-bold text-xl">III. {{ "mauNhanSanPham" | transloco }}</span> <span><i>(đính kèm mẫu
+                        nhãn sản phẩm hoặc mẫu nhãn sản phẩm dự kiến)</i></span>
+
+                <div class="grid grid-cols-6 ">
+                    <div class="col-span-6 flex">
+                        <ng-container *ngIf="isPreviewable(attachemtnFirst?.extension); else cannotPreview">
+                            <span (click)="clickToPreviewFile(attachemtnFirst)"
+                                class="ms-2 text-primary italic cursor-pointer">
+                                {{ attachemtnFirst?.fileName | transloco | capitalize }}
+                            </span>
+                        </ng-container>
+                        <ng-template #cannotPreview>
+                            <span class="ms-2 italic text-gray-500">
+                                {{ attachemtnFirst?.fileName | transloco | capitalize }}
+                            </span>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+            <div class=" font-bold text-xl  mt-[0.1cm] mb-[0.1cm]">
+                IV. {{ "yeuCauVeAnToanThucPham" | transloco }}
+            </div>
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    Tổ chức, cá nhân sản xuất, kinh doanh thực phẩm đạt yêu cầu an toàn thực phẩm theo:
+                </div>
+            </div>
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex" *ngIf="dataSource?.detailData?.nationalTechnicalRegulations">
+                    - Quy chuẩn kỹ thuật Quốc gia số: {{ dataSource.detailData.nationalTechnicalRegulations }}
+                </div>
+
+                <div class="col-span-6 flex" *ngIf="dataSource?.detailData?.circularsOfMinistriesAndBranches">
+                    - Thông tư của các Bộ, Ngành: {{ dataSource.detailData.circularsOfMinistriesAndBranches }}
+                </div>
+
+                <div class="col-span-6 flex" *ngIf="dataSource?.detailData?.localTechnicalStandards">
+                    - Quy chuẩn kỹ thuật địa phương: {{ dataSource.detailData.localTechnicalStandards }}
+                </div>
+            </div>
+            <!-- <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    - Thông tư của các bộ, ngành: {{dataSource?.detailData?.circularsOfMinistriesAndBranches}}
+                </div>
+            </div>
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    - Quy chuẩn kỹ thuật địa phương: {{dataSource?.detailData?.localTechnicalStandards}}
+                </div>
+            </div> -->
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    - Tiêu chuẩn Quốc gia (trong trường hợp chưa có các quy chuẩn kỹ thuật quốc gia, Thông tư của các
+                    Bộ ngành, Quy chuẩn kỹ thuật địa phương): {{dataSource?.detailData?.nationalStandard}}
+                </div>
+            </div>
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    - Tiêu chuẩn của Ủy ban tiêu chuẩn thực phẩm quốc tế (Codex), Tiêu chuẩn khu vực, Tiêu chuẩn nước
+                    ngoài
+                    (trong trường hợp chưa có quy chuẩn kỹ thuật quốc gia, Thông tư của các bộ ngành, Quy chuẩn kỹ thuật
+                    địa
+                    phương, Tiêu chuẩn quốc gia): {{dataSource?.detailData?.internationalStandards}}
+                </div>
+            </div>
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    - Tiêu chuẩn nhà sản xuất đính kèm (trong trường hợp chưa có quy chuẩn kỹ thuật quốc gia, Thông tư
+                    của
+                    các bộ ngành, Quy chuẩn kỹ thuật địa phương, Tiêu chuẩn quốc gia, Tiêu chuẩn của Ủy ban tiêu chuẩn
+                    thực
+                    phẩm quốc tế (Codex), Tiêu chuẩn khu vực, Tiêu chuẩn nước ngoài):
+                    {{dataSource?.detailData?.manufacturerStandards}}
+                </div>
+            </div>
+            <div class="grid grid-cols-6 mt-2">
+                <div class="col-span-6 flex">
+                    Chúng tôi xin cam kết thực hiện đầy đủ các quy định của pháp luật về an toàn thực phẩm và hoàn toàn
+                    chịu
+                    trách nhiệm về tính pháp lý của hồ sơ công bố và chất lượng, an toàn thực phẩm đối với sản phẩm đã
+                    công
+                    bố và chỉ đưa sản phẩm vào sản xuất, kinh doanh khi đã được cấp Giấy tiếp nhận đăng ký bản công bố
+                    sản
+                    phẩm.
+                </div>
+            </div>
+            <div class="mt-5" style="width: 100%;; display: flex; align-items: center; justify-content: space-between;">
+                <div></div>
+                <div>
+                    <div class="flex justify-center text-center italic">{{dataSource?.documentDTO?.signPlace}}, ngày {{
+                        dataSource?.documentDTO?.signDate
+                        | date : "dd"
+                        }} tháng {{
+                        dataSource?.documentDTO?.signDate
+                        | date : "MM"
+                        }} năm {{
+                        dataSource?.documentDTO?.signDate
+                        | date : "yyyy"
+                        }}</div>
+                    <div class="flex justify-center text-center">
+                        <b>ĐẠI DIỆN TỔ CHỨC, CÁ NHÂN</b>
+                    </div>
+                    <div class="flex justify-center text-center">(Ký tên, đóng dấu)</div>
+                    <div class="flex justify-center text-center" style="flex-direction: column;">
+                        <b>{{ dataSource?.documentDTO?.signerPosition }}</b>
+                        <b>{{ dataSource?.documentDTO?.signer }}</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

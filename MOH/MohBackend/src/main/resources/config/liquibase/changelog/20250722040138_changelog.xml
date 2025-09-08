@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="ADMIN (generated)" id="1753156928516-1">
+<addColumn tableName="bank_infomation">
+<column name="amount_re_payables" type="oid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753156928516-2">
+<addColumn tableName="document_payment_info">
+<column name="amount_re_payables" type="oid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753156928516-3">
+<addColumn tableName="document_03">
+<column name="document_id" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753156928516-4">
+<addColumn tableName="document_09">
+<column name="document_id" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753156928516-5">
+<addUniqueConstraint columnNames="document_id" constraintName="UC_DOCUMENT_03DOCUMENT_ID_COL" tableName="document_03"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753156928516-6">
+<addUniqueConstraint columnNames="document_id" constraintName="UC_DOCUMENT_09DOCUMENT_ID_COL" tableName="document_09"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753156928516-7">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_03" constraintName="FK8b0hk6t18n615ke1sxyj08opj" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753156928516-8">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_09" constraintName="FKhv2vx59ks7gmro6tiqdf7hmse" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753156928516-9">
+<dropTable tableName="jhi_date_time_wrapper"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753156928516-10">
+<dropColumn columnName="amount_re_payable" tableName="bank_infomation"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753156928516-11">
+<dropColumn columnName="amount_re_payable" tableName="document_payment_info"/>
+</changeSet>
+</databaseChangeLog>

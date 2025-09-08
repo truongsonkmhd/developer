@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity DocumentType.
+    -->
+    <changeSet id="20240524041315-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="created_id"
+                                 baseTableName="document_type"
+                                 constraintName="fk_document_type__created_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="jhi_user"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="modified_id"
+                                 baseTableName="document_type"
+                                 constraintName="fk_document_type__modified_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="jhi_user"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="deleted_id"
+                                 baseTableName="document_type"
+                                 constraintName="fk_document_type__deleted_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="jhi_user"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="process_id"
+                                 baseTableName="document_type"
+                                 constraintName="fk_document_type__process_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="process"
+                                 />
+    </changeSet>
+</databaseChangeLog>

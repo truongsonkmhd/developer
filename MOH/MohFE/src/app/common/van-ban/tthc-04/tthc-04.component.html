@@ -1,0 +1,117 @@
+<div class="relative">
+    <div [ngClass]="['rubber', getStampClass()]">
+        <span [ngSwitch]="isDocPass">
+            <span *ngSwitchCase="null" class="stamp-text">{{ "chuaThamDinh" | transloco }}</span>
+            <span *ngSwitchCase="true" class="stamp-text">{{ "thamDinhDat" | transloco }}</span>
+            <span *ngSwitchCase="false" class="stamp-text">{{ "thamDinhKhongDat" | transloco }}</span>
+        </span>
+    </div>
+    <div class="mt-2 w-[21cm] min-h-[29.7cm] pt-[2cm] pb-[2cm] pl-[3cm] pr-[1.5cm] border font-[14pt]"
+        style="font-family: 'Times New Roman', Times, serif">
+        <table style="width: 100% !important;" class="custom-table w-fulll text-center">
+            <tr>
+                <!-- <td [width]="'30%'" class="align-top text-center">
+                <div class="font-bold text-center uppercase text-lg w-full">
+                    {{ document?.companyName }}
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-1/2 border-b mt-4 mb-2 border-black"></div>
+                </div>
+                <div class="text-center flex gap-2 justify-center">
+                    {{ "so" | transloco }}:
+                    {{ document?.nswCode }}
+                </div>
+            </td> -->
+                <td [width]="'100%'" class="align-top">
+                    <div [align]="'center'">
+                        <div class="w-full  font-bold uppercase text-xl">
+                            {{ "CHXHCNVN" | transloco }}
+                        </div>
+                        <div class="w-full font-bold">
+                            {{ "DL-TD-HP" | transloco }}
+                        </div>
+                        <div class="flex justify-center">
+                            <div class="flex justify-center w-2/5 border-b border-black mt-4 mb-2"></div>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <div class="w-full text-center font-bold text-xl mt-[0.5cm] mb-2">
+            <div class="uppercase leading-6">
+                ĐƠN ĐỀ NGHỊ
+            </div>
+        </div>
+        <div class="w-full text-center font-bold text-xl mt-[0.5cm] mb-2">
+            <div class="leading-6">
+                Cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm đạt yêu cầu Thực hành sản xuất tốt (GMP) thực
+                phẩm
+                bảo vệ sức khỏe
+            </div>
+        </div>
+        <div class="flex justify-center gap-2 leading-6" style="font-size: 16px;">
+            {{ "kinhGui" | transloco }}: <span class="font-bold">Cục An Toàn Thực Phẩm</span>
+        </div>
+        <div class="w-full mt-[0.5cm]">
+            <div class=" font-bold text-xl mt-[0.1cm]  mb-[0.1cm]">
+                I. {{ "thongTinVeToChucCaNhanCongBoSanPham" | transloco }}
+            </div>
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    {{ "tenToChucCaNhan" | transloco }}: {{dataSource?.documentDTO?.companyName}}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "tinhThanhPho" | transloco }}: {{dataSource?.documentDTO?.provinceName}}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "phuongXa" | transloco }}: {{dataSource?.documentDTO?.wardName}}
+                </div>
+                <div class="col-span-6 flex">
+                    {{ "diaChi" | transloco }}: {{dataSource?.documentDTO?.address}}
+                </div>
+                <div class="col-span-6 flex">
+                    {{ "maSoDoanhNghiep" | transloco }}: {{dataSource?.documentDTO?.companyCode}}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "tinhThanhPho" | transloco }}: {{dataSource?.documentDTO?.productionProvinceName}}
+                </div>
+                <div class="col-span-3 flex">
+                    {{ "phuongXa" | transloco }}: {{dataSource?.documentDTO?.productionWardName}}
+                </div>
+                <div class="col-span-6 flex">
+                    {{ "Tên, địa chỉ cơ sở sản xuất" | transloco }}: {{dataSource?.detailData?.productionAddress}}
+                </div>
+            </div>
+            <div class="grid grid-cols-6 ">
+                <div class="col-span-6 flex">
+                    Đề nghị được cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm đạt yêu cầu Thực hành sản xuất
+                    tốt
+                    (GMP) thực phẩm bảo vệ sức khỏe.
+                </div>
+            </div>
+            <div class="mt-5" style="width: 100%;; display: flex; align-items: center; justify-content: space-between;">
+                <div></div>
+                <div>
+                    <div class="flex justify-center text-center italic">{{dataSource?.documentDTO?.signPlace}}, ngày {{
+                        dataSource?.documentDTO?.signDate
+                        | date : "dd"
+                        }} tháng {{
+                        dataSource?.documentDTO?.signDate
+                        | date : "MM"
+                        }} năm {{
+                        dataSource?.documentDTO?.signDate
+                        | date : "yyyy"
+                        }}</div>
+                    <div class="flex justify-center text-center">
+                        <b>ĐẠI DIỆN TỔ CHỨC, CÁ NHÂN</b>
+                    </div>
+                    <div class="flex justify-center text-center">(Ký tên, đóng dấu)</div>
+                    <div class="flex justify-center text-center" style="flex-direction: column;">
+                        <b>{{ dataSource?.documentDTO?.signerPosition }}</b>
+                        <b>{{ dataSource?.documentDTO?.signer }}</b>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

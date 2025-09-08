@@ -1,0 +1,63 @@
+<div class="w-[450px] p-6">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-lg font-bold">{{ "signature" | transloco | capitalize }}</h2>
+    <button mat-icon-button (click)="closePopup()" matTooltip="Đóng">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Spinner hiển thị trong lúc chờ API -->
+  <div *ngIf="isLoading" class="flex justify-center items-center my-8">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+
+  <!-- Toàn bộ nội dung form, sẽ ẩn đi khi đang load -->
+  <div *ngIf="!isLoading">
+    <!-- Upload & Preview -->
+    <div class="flex flex-col items-center mb-4">
+      <button mat-stroked-button color="primary" (click)="fileInput.click()">
+        <mat-icon class="mr-1">upload</mat-icon> {{ "upload" | transloco | capitalize }}
+      </button>
+      <input #fileInput type="file" accept="image/*" hidden (change)="onFileSelected($event)" />
+
+      <div *ngIf="signatureImg" class="relative mt-4 border rounded shadow p-2 w-full flex justify-center">
+        <img [src]="signatureImg" alt="Signature Preview" class="max-h-56 object-contain" />
+        <button mat-icon-button color="warn"
+                (click)="removeAttachFile()"
+                class="absolute top-1 right-1 bg-white rounded-full shadow">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- MỚI: Thêm 2 trường thông tin không cho sửa -->
+    <mat-form-field appearance="outline" class="w-full mb-4">
+      <mat-label>{{ "signerTitle" | transloco | capitalize }}</mat-label>
+      <input matInput [formControl]="signerPosition" required/>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-full mb-4">
+      <mat-label>{{ "signerName" | transloco | capitalize }}</mat-label>
+      <input matInput [formControl]="signer" required/>
+    </mat-form-field>
+    <!-- KẾT THÚC PHẦN MỚI -->
+
+
+    <!-- Input Tên chữ ký (có thể sửa) -->
+    <mat-form-field appearance="outline" class="w-full mb-4">
+      <mat-label>{{ "signatureName" | transloco | capitalize }}</mat-label>
+      <input matInput [formControl]="name" required />
+    </mat-form-field>
+
+    <!-- Footer -->
+    <div class="flex justify-end gap-2">
+      <button mat-flat-button color="warn" (click)="closePopup()">
+        {{ "close" | transloco | capitalize }}
+      </button>
+      <button mat-flat-button color="primary" (click)="saveOrUpdate()" [disabled]="disableButton">
+        {{ "save" | transloco | capitalize }}
+      </button>
+    </div>
+  </div>
+</div>

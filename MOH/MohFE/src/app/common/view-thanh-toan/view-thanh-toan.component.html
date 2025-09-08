@@ -1,0 +1,56 @@
+<div class="w-full">
+    <div class="flex mb-2" *ngIf="isShowClose">
+        <div class="text-center mb-4 w-full">
+            <div class="font-bold text-xl">
+                {{ data?.fileName }}
+            </div>
+            <div>
+                {{ data?.docAttachmentTypeName }}
+            </div>
+        </div>
+        <button mat-icon-button (click)="closePopup()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <div class="w-full" *ngIf="fileType === 'pdf' && urlLicense">
+        <ngx-extended-pdf-viewer
+            [src]="urlLicense"
+            [height]="'100%'"
+            [showHandToolButton]="false"
+            [showPresentationModeButton]="false"
+            [showOpenFileButton]="false"
+            [imageResourcesPath]="false"
+            [showStampEditor]="false"
+            [showFreeFloatingBar]="false"
+            [contentEditable]="false"
+            [showDrawEditor]="false"
+            [showTextEditor]="false"
+            [showHighlightEditor]="false"
+            [showSecondaryToolbarButton]="false"
+        >
+        </ngx-extended-pdf-viewer>
+    </div>
+    <div class="w-full" *ngIf="fileType === 'pdf' && base64Data && !urlLicense">
+        <ngx-extended-pdf-viewer
+            [filenameForDownload]="fileName"
+            [base64Src]="base64Data"
+            [height]="'100%'"
+            [showHandToolButton]="false"
+            [showPresentationModeButton]="false"
+            [showUnverifiedSignatures]="true"
+            [showOpenFileButton]="false"
+            [imageResourcesPath]="false"
+            [showStampEditor]="false"
+            [showFreeFloatingBar]="false"
+            [contentEditable]="false"
+            [showDrawEditor]="false"
+            [showTextEditor]="false"
+            [showHighlightEditor]="false"
+            [showSecondaryToolbarButton]="false"
+        >
+        </ngx-extended-pdf-viewer>
+    </div>
+    <div class="w-full flex justify-center" *ngIf="fileType === 'image'">
+        <img [src]="urlLicense || base64Data" alt="Image Preview" class="max-w-full max-h-[80vh] object-contain" />
+    </div>
+</div>

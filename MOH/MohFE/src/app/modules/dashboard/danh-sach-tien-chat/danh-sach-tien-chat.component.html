@@ -1,0 +1,628 @@
+<div class="rounded bg-[#f1f5f9] dark:bg-black">
+    <form action="" [formGroup]="searchForm">
+        <div class="grid grid-cols-4 sm:grid-cols-12 md:grid-cols-12">
+            <div
+                class="col-span-11 grid grid-cols-4 sm:grid-cols-8 md:grid-cols-12 gap-2"
+            >
+                <div class="col-span-2">
+                    <!-- <mat-form-field
+                        class="fuse-mat-dense w-full -my-1"
+                        floatLabel="always"
+                    >
+                        <mat-label>
+                            {{ "casCode" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            [maxLength]="255"
+                            formControlName="casCode"
+                            [placeholder]="'casCode' | transloco | capitalize"
+                            (keydown.enter)="btnSearch($event)"
+                        />
+                    </mat-form-field> -->
+                    <mat-form-field
+                        class="fuse-mat-dense w-full -my-1"
+                        floatLabel="always"
+                    >
+                        <mat-label>{{
+                            "casCode" | transloco | capitalize
+                        }}</mat-label>
+                        <mat-select
+                            formControlName="drugPrecursorIds"
+                            [placeholder]="'casCode' | transloco | capitalize"
+                            multiple
+                        >
+                            <mat-form-field class="w-full fuse-mat-dense -my-2">
+                                <input
+                                    matInput
+                                    [placeholder]="
+                                        'timKiemMaCAS' | transloco | capitalize
+                                    "
+                                    [formControl]="searchCtrl"
+                                    class="w-full"
+                                />
+                            </mat-form-field>
+                            <mat-option
+                                *ngFor="let tienChat of filteredTienChats"
+                                [value]="tienChat.casCode"
+                            >
+                                {{ tienChat.casCode }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+                <div class="col-span-2">
+                    <mat-form-field
+                        class="fuse-mat-dense w-full -my-1"
+                        floatLabel="always"
+                    >
+                        <mat-label>
+                            {{ "tenKhoaHoc" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            type="text"
+                            class="truncate"
+                            matInput
+                            [maxLength]="255"
+                            formControlName="iupacName"
+                            [placeholder]="
+                                'tenKhoaHoc' | transloco | capitalize
+                            "
+                            (keydown.enter)="btnSearch($event)"
+                        />
+                    </mat-form-field>
+                </div>
+                <div class="col-span-2">
+                    <mat-form-field
+                        class="fuse-mat-dense w-full -my-1"
+                        floatLabel="always"
+                    >
+                        <mat-label>
+                            {{ "tenTiengAnh" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            type="text"
+                            class="truncate"
+                            matInput
+                            [maxLength]="255"
+                            formControlName="englishName"
+                            [placeholder]="
+                                'tenTiengAnh' | transloco | capitalize
+                            "
+                            (keydown.enter)="btnSearch($event)"
+                        />
+                    </mat-form-field>
+                </div>
+                <div class="col-span-2">
+                    <mat-form-field
+                        class="fuse-mat-dense w-full -my-1"
+                        floatLabel="always"
+                    >
+                        <mat-label>
+                            {{ "tenTiengViet" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            type="text"
+                            class="truncate"
+                            matInput
+                            [maxLength]="255"
+                            formControlName="vietNameseName"
+                            [placeholder]="
+                                'tenTiengViet' | transloco | capitalize
+                            "
+                            (keydown.enter)="btnSearch($event)"
+                        />
+                    </mat-form-field>
+                </div>
+                <div
+                    class="col-span-2 grid grid-cols-6 gap-2 items-center -my-1"
+                >
+                    <mat-form-field
+                        class="col-span-3 fuse-mat-dense w-full"
+                        floatLabel="always"
+                    >
+                        <mat-label>
+                            {{ "hamLuong" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            type="number"
+                            class="truncate"
+                            matInput
+                            [maxLength]="255"
+                            formControlName="concentrationFrom"
+                            [placeholder]="'from' | transloco | capitalize"
+                            (keydown.enter)="btnSearch($event)"
+                            (keypress)="allowOnlyNumbers($event)"
+                        />
+                    </mat-form-field>
+
+                    <mat-form-field
+                        class="col-span-3 fuse-mat-dense w-full"
+                        floatLabel="always"
+                    >
+                        <mat-label> </mat-label>
+                        <input
+                            type="number"
+                            class="truncate"
+                            matInput
+                            [maxLength]="255"
+                            formControlName="concentrationTo"
+                            [placeholder]="'to' | transloco | capitalize"
+                            (keydown.enter)="btnSearch($event)"
+                            (keypress)="allowOnlyNumbers($event)"
+                        />
+                    </mat-form-field>
+                </div>
+
+                <!-- <mat-form-field
+                    class="w-full fuse-mat-dense col-span-2"
+                    floatLabel="always"
+                >
+                    <mat-label>{{
+                        "quocGiaNKXK" | transloco | capitalize
+                    }}</mat-label>
+                    <input
+                        class="truncate"
+                        matInput
+                        [placeholder]="'luaChon' | transloco | capitalize"
+                        (keyup)="
+                            filterValue(
+                                'originCountry',
+                                'filterOriginCountry',
+                                $event.target.value,
+                                'name'
+                            )
+                        "
+                        (blur)="bluroriginCountry()"
+                        [formControl]="originCountryCtrl"
+                        [matAutocomplete]="originCountryAuto"
+                        (keydown.enter)="
+                            $event.stopPropagation(); btnSearch($event)
+                        "
+                    />
+                    <mat-autocomplete #originCountryAuto="matAutocomplete">
+                        <mat-option
+                            *ngFor="let origin of filterOriginCountry"
+                            [value]="origin.name"
+                            (click)="clickSelectOriginCountry(origin)"
+                        >
+                            {{ origin.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <button
+                        mat-icon-button
+                        matSuffix
+                        (click)="clearOriginCountry()"
+                    >
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field> -->
+                <div class="col-span-2">
+                    <mat-form-field
+                        class="w-full fuse-mat-dense -my-1"
+                        floatLabel="always"
+                    >
+                        <mat-label>{{
+                            "quocGiaNKXK" | transloco | capitalize
+                        }}</mat-label>
+
+                        <input
+                            type="text"
+                            matInput
+                            [placeholder]="'luaChon' | transloco | capitalize"
+                            (keyup)="
+                                filterValue(
+                                    'originCountry',
+                                    'filterOriginCountry',
+                                    $event.target.value,
+                                    'name'
+                                )
+                            "
+                            (keydown.enter)="onEnterSearch($event)"
+                            [formControl]="originCountryCtrl"
+                            [matAutocomplete]="originCountryAuto"
+                            class="w-full border-none rounded-md pl-2 placeholder-gray-500 pr-10 truncate dark:bg-black"
+                        />
+                        <mat-autocomplete
+                            #originAuto
+                            #originCountryAuto="matAutocomplete"
+                        >
+                            <mat-option
+                                *ngFor="let origin of filterOriginCountry"
+                                [value]="origin.name"
+                                (click)="clickSelectOriginCountry(origin)"
+                            >
+                                {{ origin.name }}
+                            </mat-option>
+                        </mat-autocomplete>
+                        <button
+                            mat-icon-button
+                            matSuffix
+                            (click)="clearOriginCountry()"
+                            class="absolute top-1/2 right-2 transform -translate-y-1/2"
+                        >
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="col-span-1 mt-6 pl-4">
+                <button
+                    mat-flat-button
+                    color="primary"
+                    (click)="btnSearch($event)"
+                    class="rounded w-full"
+                >
+                    {{ "search" | transloco | capitalize }}
+                </button>
+            </div>
+        </div>
+        <div class="grid grid-cols-4 sm:grid-cols-8 md:grid-cols-12">
+            <div
+                class="col-span-11 grid grid-cols-4 sm:grid-cols-8 md:grid-cols-12 gap-2"
+            >
+                <mat-form-field
+                    class="col-span-2 fuse-mat-dense w-full"
+                    floatLabel="always"
+                >
+                    <mat-label>
+                        {{ "tenCongTyXNK" | transloco | capitalize }}
+                    </mat-label>
+                    <input
+                        type="text"
+                        class="truncate"
+                        matInput
+                        [maxLength]="255"
+                        formControlName="contractCompanyName"
+                        [placeholder]="'nhapThongTin' | transloco | capitalize"
+                        (keydown.enter)="btnSearch($event)"
+                    />
+                </mat-form-field>
+
+                <div class="col-span-4 grid grid-cols-6 gap-2 items-center">
+                    <mat-form-field
+                        class="col-span-3 fuse-mat-dense w-full"
+                        floatLabel="always"
+                    >
+                        <mat-label>
+                            {{ "capPhep" | transloco | capitalize }}:
+                            {{ "tuNgay" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            matInput
+                            [matDatepicker]="startDate"
+                            [placeholder]="'tuNgay' | transloco | capitalize"
+                            formControlName="licenseIssuedDate"
+                            (keydown.enter)="btnSearch($event)"
+                            (blur)="
+                                blurDate(
+                                    $event,
+                                    'searchForm',
+                                    'licenseIssuedDate',
+                                    'arrStringFormat'
+                                )
+                            "
+                        />
+                        <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="startDate"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #startDate></mat-datepicker>
+                    </mat-form-field>
+
+                    <mat-form-field
+                        class="col-span-3 fuse-mat-dense w-full"
+                        floatLabel="always"
+                    >
+                        <mat-label>
+                            {{ "denNgay" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            matInput
+                            [matDatepicker]="endDate"
+                            [placeholder]="'denNgay' | transloco | capitalize"
+                            formControlName="licenseIssuedDate_End"
+                            (keydown.enter)="btnSearch($event)"
+                            (blur)="
+                                blurDate(
+                                    $event,
+                                    'searchForm',
+                                    'licenseIssuedDate_End',
+                                    'arrStringFormat'
+                                )
+                            "
+                        />
+                        <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="endDate"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #endDate></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <mat-form-field
+                    class="w-full fuse-mat-dense col-span-2"
+                    floatLabel="always"
+                >
+                    <mat-label>
+                        {{ "province" | transloco | capitalize }}
+                    </mat-label>
+
+                    <input
+                        type="text"
+                        matInput
+                        [placeholder]="'luaChon' | transloco | capitalize"
+                        (keyup)="
+                            filterValue(
+                                'provinces',
+                                'filterProvinces',
+                                $event.target.value,
+                                'name'
+                            )
+                        "
+                        (keydown.enter)="onEnterSearch($event)"
+                        (blur)="blurProvince()"
+                        [formControl]="provinceCtrl"
+                        [matAutocomplete]="provinceAutoComplete"
+                        class="w-full border-none rounded-md pl-2 placeholder-gray-500 pr-10 truncate dark:bg-black"
+                    />
+                    <mat-autocomplete
+                        #provinceAuto
+                        #provinceAutoComplete="matAutocomplete"
+                    >
+                        <mat-option
+                            *ngFor="let province of filterProvinces"
+                            [value]="province.name"
+                            (click)="clickSelectProvince(province)"
+                        >
+                            {{ province.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <button
+                        mat-icon-button
+                        matSuffix
+                        (click)="clearProvince()"
+                        class="absolute top-1/2 right-2 transform -translate-y-1/2"
+                    >
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+                <mat-form-field
+                    class="w-full fuse-mat-dense col-span-2"
+                    floatLabel="always"
+                >
+                    <mat-label>
+                        {{ "district" | transloco | capitalize }}
+                    </mat-label>
+
+                    <input
+                        type="text"
+                        matInput
+                        [placeholder]="'luaChon' | transloco | capitalize"
+                        (keyup)="
+                            filterValue(
+                                'districts',
+                                'filterDistricts',
+                                $event.target.value,
+                                'name'
+                            )
+                        "
+                        (keydown.enter)="onEnterSearch($event)"
+                        (blur)="blurDistrict()"
+                        [formControl]="districtCtrl"
+                        [matAutocomplete]="districtAutoComplete"
+                        class="w-full border-none rounded-md pl-2 placeholder-gray-500 pr-10 truncate dark:bg-black"
+                    />
+                    <mat-autocomplete
+                        #districtAuto
+                        #districtAutoComplete="matAutocomplete"
+                    >
+                        <mat-option
+                            *ngFor="let district of filterDistricts"
+                            [value]="district.name"
+                            (click)="clickSelectDistrict(district)"
+                        >
+                            {{ district.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <button
+                        mat-icon-button
+                        matSuffix
+                        (click)="clearDistrict()"
+                        class="absolute top-1/2 right-2 transform -translate-y-1/2"
+                    >
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+                <mat-form-field
+                    class="w-full fuse-mat-dense col-span-2"
+                    floatLabel="always"
+                >
+                    <mat-label>
+                        {{ "ward" | transloco | capitalize }}
+                    </mat-label>
+                    <input
+                        type="text"
+                        matInput
+                        [placeholder]="'luaChon' | transloco | capitalize"
+                        (keyup)="
+                            filterValue(
+                                'wards',
+                                'filterWards',
+                                $event.target.value,
+                                'name'
+                            )
+                        "
+                        (blur)="blurWard()"
+                        (keydown.enter)="onEnterSearch($event)"
+                        [formControl]="wardCtrl"
+                        [matAutocomplete]="wardAutoComplete"
+                        class="w-full border-none rounded-md pl-2 placeholder-gray-500 pr-10 truncate dark:bg-black"
+                    />
+                    <mat-autocomplete
+                        #wardAuto
+                        #wardAutoComplete="matAutocomplete"
+                    >
+                        <mat-option
+                            *ngFor="let ward of filterWards"
+                            [value]="ward.name"
+                            (click)="clickSelectWard(ward)"
+                        >
+                            {{ ward.name }}
+                        </mat-option>
+                    </mat-autocomplete>
+                    <button
+                        mat-icon-button
+                        matSuffix
+                        (click)="clearWard()"
+                        class="absolute top-1/2 right-2 transform -translate-y-1/2"
+                    >
+                        <mat-icon>close</mat-icon>
+                    </button>
+                </mat-form-field>
+            </div>
+            <div class="col-span-1 mt-6 pl-4">
+                <button
+                    mat-flat-button
+                    (click)="clickToExportExcel()"
+                    color="primary"
+                    class="rounded w-full"
+                >
+                    {{ "exportExcel" | transloco | capitalize }}
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+<div
+    class="overflow-auto border border-gray-300 rounded-3xl bg-[#f1f5f9] shadow-md mt-4 dark:bg-black"
+>
+    <table mat-table [dataSource]="tienChats" class="rounded">
+        <ng-container matColumnDef="stt">
+            <th mat-header-cell *matHeaderCellDef>
+                {{ "stt" | transloco | capitalize }}
+            </th>
+            <td mat-cell *matCellDef="let element; let i = index">
+                {{ i + 1 }}
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="casCode">
+            <th mat-header-cell *matHeaderCellDef>
+                {{ "casCode" | transloco | capitalize }}
+            </th>
+            <td mat-cell *matCellDef="let element">
+                {{ element?.casCode }}
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="tenKhoaHoc">
+            <th mat-header-cell *matHeaderCellDef>
+                {{ "tenKhoaHoc" | transloco | capitalize }}
+            </th>
+            <td mat-cell *matCellDef="let element">
+                {{ element?.iupacName }}
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="tenTiengAnh">
+            <th mat-header-cell *matHeaderCellDef>
+                {{ "tenTiengAnh" | transloco | capitalize }}
+            </th>
+            <td mat-cell *matCellDef="let element">
+                {{ element?.englishName }}
+            </td>
+        </ng-container>
+
+        <ng-container matColumnDef="tenTiengViet">
+            <th mat-header-cell *matHeaderCellDef>
+                {{ "tenTiengViet" | transloco | capitalize }}
+            </th>
+            <td mat-cell *matCellDef="let element">
+                {{ element?.vietNameseName }}
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="formulaChemical">
+            <th mat-header-cell *matHeaderCellDef>
+                {{ "formulaChemical" | transloco | capitalize }}
+            </th>
+            <td mat-cell *matCellDef="let element">
+                {{ element?.formulaChemical }}
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="importInfo">
+            <th mat-header-cell *matHeaderCellDef>
+                {{ "importInfo" | transloco | capitalize }}
+            </th>
+            <td mat-cell *matCellDef="let element">
+                <div class="grid grid-cols-1" *ngIf="element?.importInfo">
+                    <div class="col-span-1 flex">
+                        {{
+                            element?.importInfo?.quantityUnitName_KGM
+                                | capitalize
+                        }}:
+                        {{ element?.importInfo?.quantity_KGM }}
+                    </div>
+                    <div class="col-span-1 flex">
+                        {{
+                            element?.importInfo?.quantityUnitName_LTR
+                                | capitalize
+                        }}:
+                        {{ element?.importInfo?.quantity_LTR }}
+                    </div>
+                </div>
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="exportInfo">
+            <th mat-header-cell *matHeaderCellDef>
+                {{ "exportInfo" | transloco | capitalize }}
+            </th>
+            <td mat-cell *matCellDef="let element">
+                <div class="grid grid-cols-1" *ngIf="element?.exportInfo">
+                    <div class="col-span-1 flex">
+                        {{
+                            element?.exportInfo?.quantityUnitName_KGM
+                                | capitalize
+                        }}:
+                        {{ element?.exportInfo?.quantity_KGM }}
+                    </div>
+                    <div class="col-span-1 flex">
+                        {{
+                            element?.exportInfo?.quantityUnitName_LTR
+                                | capitalize
+                        }}:
+                        {{ element?.exportInfo?.quantity_LTR }}
+                    </div>
+                </div>
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="thaotac">
+            <th mat-header-cell *matHeaderCellDef>
+                {{ "thaotac" | transloco | capitalize }}
+            </th>
+            <td mat-cell *matCellDef="let element">
+                <div>
+                    <button
+                        mat-icon-button
+                        [matTooltip]="'view' | transloco | capitalize"
+                        (click)="clickToDetailTienChat(element)"
+                    >
+                        <mat-icon svgIcon="feather:eye"></mat-icon>
+                    </button>
+                </div>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayComlumn"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayComlumn"></tr>
+    </table>
+    <mat-paginator
+[showFirstLastButtons]="true"
+        [length]="lengthTC"
+        [pageSize]="10"
+        [pageSizeOptions]="[10]"
+        (page)="getDataPaging($event)"
+        [hidePageSize]="true"
+    >
+    </mat-paginator>
+</div>

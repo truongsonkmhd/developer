@@ -1,0 +1,32 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041329"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "trạng thái hồ sơ",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "documentation": "tên trạng thái",
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã trạng thái",
+      "fieldName": "code",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "Status",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

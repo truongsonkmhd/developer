@@ -1,0 +1,164 @@
+<div class="w-full overflow-auto h-[90vh]">
+    <div class="w-full" *ngIf="isEdit; else viewDoc">
+        <div class="sticky top-0">
+            <div class="flex gap-2" *ngIf="!isCreate">
+                <div class="px-8 bg-white rounded cursor-pointer py-2" [ngClass]="{
+                        ' text-primary border-b-2 border-b-primary ':
+                            currentView === 'info'
+                    }" (click)="currentView = 'info'">
+                    {{ "thongTinHoSo" | transloco | capitalize }}
+                </div>
+                <div class="px-8 bg-white rounded cursor-pointer py-2" [ngClass]="{
+                        ' text-primary border-b-2 border-b-primary':
+                            currentView === 'result'
+                    }" (click)="currentView = 'result'; clickToLoadResult()">
+                    {{ "resultProcess" | transloco | capitalize }}
+                </div>
+                <div class="px-8 bg-white rounded cursor-pointer py-2" [ngClass]="{
+                        ' text-primary border-b-2 border-b-primary':
+                            currentView === 'supplement'
+                    }" (click)="
+                        currentView = 'supplement'; clickToLoadSupplementReq()
+                    ">
+                    {{ "supplementReq" | transloco | capitalize }}
+                </div>
+                <div class="px-8 bg-white rounded cursor-pointer py-2" [ngClass]="{
+                        ' text-primary border-b-2 border-b-primary':
+                            currentView === 'remedy'
+                    }" (click)="
+                        currentView = 'remedy'; clickToLoadRemedyReq()
+                    ">
+                    {{ "remedyReq" | transloco | capitalize }}
+                </div>
+            </div>
+            <div class="flex my-4 items-center">
+                <mat-icon (click)="goBack()"
+                    class="px-6 py-2 font-medium rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed hover:cursor-pointer">arrow_back_ios</mat-icon>
+            </div>
+        </div>
+
+        <div [ngSwitch]="currentView">
+            <div class="flex justify-center" *ngSwitchCase="'info'">
+                <div class="w-[60%] rounded-lg font-['Times_New_Roman',serif]">
+                    <div class="bg-card pt-[1.5cm] pb-[3cm]">
+                        <div class="align-center">
+                            <div class="text-center uppercase font-bold text-base">
+                                <p class="text-2xl">
+                                    {{ "CHXHCNVN" | transloco | capitalize }}
+                                </p>
+                                <span class="normal-case text-xl font-semibold">
+                                    {{ "DL-TD-HP" | transloco }}
+                                </span>
+                            </div>
+                            <div class="text-center italic text-sm mb-4">
+                                -----------------------
+                            </div>
+                            <div class="text-center text-2xl font-bold mt-6 mb-6">
+                                BẢN CÔNG BỐ SẢN PHẨM<br />
+                            </div>
+                        </div>
+                        <app-cong-bo-san-pham [day]="day" [month]="month" [year]="year" [documents]="documents"
+                            [editItem]="editItem" (dataEventSend)="receiveDataSend($event)"
+                            (dataEventSave)="receiveDataSave($event)"></app-cong-bo-san-pham>
+                    </div>
+                </div>
+            </div>
+
+            <app-ket-qua *ngSwitchCase="'result'" [isPopup]="true" #childRef
+                [documentId]="editItem?.document?.id"></app-ket-qua>
+
+            <app-yeu-cau-bo-sung *ngSwitchCase="'supplement'" #childRef2 [isPopup]="true"
+                [documentId]="editItem?.document?.id"></app-yeu-cau-bo-sung>
+
+            <app-yeu-cau-khac-phuc *ngSwitchCase="'remedy'" #childRef3 [isPopup]="true"
+                [documentId]="editItem?.document?.id" [nswCode]="editItem?.document?.nswCode"
+                [statusCode]="editItem?.document?.status?.code"></app-yeu-cau-khac-phuc>
+        </div>
+
+        <!-- <ng-template #resultProcess class="w-full">
+            <app-ket-qua
+                #childRef
+                [isPopup]="true"
+                [documentId]="editItem?.document?.id"
+            ></app-ket-qua>
+        </ng-template> -->
+    </div>
+    <ng-template #viewDoc>
+        <div class="sticky top-0">
+            <div class="flex gap-2">
+                <div class="px-8 bg-white rounded cursor-pointer py-2" [ngClass]="{
+                        ' text-primary border-b-2 border-b-primary ':
+                            currentView === 'info'
+                    }" (click)="currentView = 'info'">
+                    {{ "thongTinHoSo" | transloco | capitalize }}
+                </div>
+                <div class="px-8 bg-white rounded cursor-pointer py-2" [ngClass]="{
+                        ' text-primary border-b-2 border-b-primary':
+                            currentView === 'result'
+                    }" (click)="currentView = 'result'; clickToLoadResult()">
+                    {{ "resultProcess" | transloco | capitalize }}
+                </div>
+                <div class="px-8 bg-white rounded cursor-pointer py-2" [ngClass]="{
+                        ' text-primary border-b-2 border-b-primary':
+                            currentView === 'supplement'
+                    }" (click)="
+                        currentView = 'supplement'; clickToLoadSupplementReq()
+                    ">
+                    {{ "supplementReq" | transloco | capitalize }}
+                </div>
+                <div class="px-8 bg-white rounded cursor-pointer py-2" [ngClass]="{
+                        ' text-primary border-b-2 border-b-primary':
+                            currentView === 'remedy'
+                    }" (click)="
+                        currentView = 'remedy'; clickToLoadRemedyReq()
+                    ">
+                    {{ "remedyReq" | transloco | capitalize }}
+                </div>
+            </div>
+            <div class="flex justify-between gap-4">
+                <button mat-icon-button (click)="goBack()">
+                    <mat-icon
+                        class="px-6 py-2 font-medium rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed hover:cursor-pointer">arrow_back_ios</mat-icon>
+                </button>
+                <div class="mx-4 flex gap-4">
+                    <button class="rounded" mat-flat-button color="primary"
+                        *ngIf="editItem?.document?.status?.code != 'REFUSE'" (click)="isEdit = true">
+                        {{ "edit" | transloco | capitalize }}
+                    </button>
+                    <button color="warn" (click)="goBack()" mat-flat-button class="rounded">
+                        {{ "close" | transloco | capitalize }}
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- <div *ngIf="!isViewResult; else resultProcess">
+            <app-view-cong-bo-san-pham
+                [editItem]="editItem"
+                [documents]="documents"
+                [displayedColumns]="displayedColumns"
+            ></app-view-cong-bo-san-pham>
+        </div>
+        <ng-template #resultProcess class="w-full">
+            <app-ket-qua
+                #childRef
+                [isPopup]="true"
+                [documentId]="editItem?.document?.id"
+            ></app-ket-qua>
+        </ng-template> -->
+
+        <ng-container [ngSwitch]="currentView">
+            <app-view-cong-bo-san-pham *ngSwitchCase="'info'" [editItem]="editItem" [documents]="documents"
+                [displayedColumns]="displayedColumns">
+            </app-view-cong-bo-san-pham>
+            <app-ket-qua *ngSwitchCase="'result'" #childRef [isPopup]="true" [documentId]="editItem?.document?.id">
+            </app-ket-qua>
+
+            <app-yeu-cau-bo-sung *ngSwitchCase="'supplement'" #childRef2 [documentId]="editItem?.document?.id">
+            </app-yeu-cau-bo-sung>
+
+            <app-yeu-cau-khac-phuc *ngSwitchCase="'remedy'" #childRef3 [isPopup]="true"
+                [documentId]="editItem?.document?.id" [nswCode]="editItem?.document?.nswCode"
+                [statusCode]="editItem?.document?.status?.code"></app-yeu-cau-khac-phuc>
+        </ng-container>
+    </ng-template>
+</div>

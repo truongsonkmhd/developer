@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="ADMIN (generated)" id="1753066326723-7">
+<dropForeignKeyConstraint baseTableName="invoice" constraintName="FKlfg15ua84dxsm8u47mnd7e0bc"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-1">
+<createTable tableName="document_detail_attachments">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="document_detail_attachmentsPK"/>
+</column>
+<column name="extension" type="VARCHAR(255)"/>
+<column name="file_name" type="VARCHAR(255)"/>
+<column name="id_in_file_server" type="UUID"/>
+<column name="owner_id" type="BIGINT"/>
+<column name="owner_type" type="VARCHAR(255)"/>
+<column name="stt" type="INTEGER"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-2">
+<createTable tableName="payment_infor">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="payment_inforPK"/>
+</column>
+<column name="bank_account_name" type="VARCHAR(255)"/>
+<column name="bank_account_number" type="VARCHAR(255)"/>
+<column name="bank_name" type="VARCHAR(255)"/>
+<column name="file_name" type="VARCHAR(255)"/>
+<column name="id_in_file_server" type="UUID"/>
+<column name="document_id" type="UUID"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-3">
+<addColumn tableName="document">
+<column name="company_name_symbol" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-4">
+<addColumn tableName="invoice">
+<column name="payment_infor_id" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-5">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="payment_infor" constraintName="FK6clhqnk97l4p1qh9fek4h2mml" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-6">
+<addForeignKeyConstraint baseColumnNames="payment_infor_id" baseTableName="invoice" constraintName="FKndhhjaxmbcos9o54gnh2gqt6o" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="payment_infor" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-8">
+<dropColumn columnName="bank_account_name" tableName="invoice"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-9">
+<dropColumn columnName="bank_account_number" tableName="invoice"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-10">
+<dropColumn columnName="bank_name" tableName="invoice"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-11">
+<dropColumn columnName="company_mail" tableName="document_01"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-12">
+<dropColumn columnName="company_mail" tableName="document_09"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-13">
+<dropColumn columnName="company_phone" tableName="document_01"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-14">
+<dropColumn columnName="company_phone" tableName="document_03"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-15">
+<dropColumn columnName="company_phone" tableName="document_09"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1753066326723-16">
+<dropColumn columnName="document_id" tableName="invoice"/>
+</changeSet>
+</databaseChangeLog>

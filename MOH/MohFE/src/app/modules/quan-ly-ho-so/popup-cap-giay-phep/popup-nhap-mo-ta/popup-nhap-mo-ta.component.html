@@ -1,0 +1,35 @@
+<div class="w-full">
+    <div class="text-center font-bold text-2xl">
+        {{ "moTa" | transloco | capitalize }}
+    </div>
+    <div class="mt-2">
+        <mat-form-field class="w-full fuse-mat-dense -mt-2">
+            <textarea
+                class="w-full"
+                name=""
+                id=""
+                matInput
+                [maxLength]="2000"
+                [formControl]="describe"
+            ></textarea>
+        </mat-form-field>
+    </div>
+    <div class="flex justify-end gap-4 mt-2">
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="btnSave()"
+            class="rounded"
+        >
+            {{ "save" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="warn"
+            (click)="closePopup()"
+            class="rounded"
+        >
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>

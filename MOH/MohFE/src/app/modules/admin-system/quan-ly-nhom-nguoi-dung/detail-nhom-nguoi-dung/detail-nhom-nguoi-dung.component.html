@@ -1,0 +1,350 @@
+<div class="w-full px-2">
+    <div class="flex">
+        <div class="w-full text-center">
+            <div *ngIf="!editMode">
+                <p class="py-4 text-xl font-bold text-center">
+                    {{ "thongTinNhomNguoiDung" | transloco | capitalize }}
+                </p>
+            </div>
+            <div *ngIf="editMode">
+                <p class="py-4 text-xl font-bold text-center">
+                    <span *ngIf="userGroup?.id; else themMoi">
+                        {{ "chinhSuaNhomNguoiDung" | transloco | capitalize }}
+                    </span>
+                    <ng-template #themMoi>
+                        <span>
+                            {{
+                                "themMoiNhomNguoiDung" | transloco | capitalize
+                            }}
+                        </span>
+                    </ng-template>
+                </p>
+            </div>
+        </div>
+        <button
+            mat-icon-button
+            (click)="closeDrawer()"
+            [matTooltip]="'Close'"
+            [routerLink]="['../']"
+        >
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <ng-container *ngIf="!editMode">
+        <div
+            class="relative flex flex-col flex-auto items-center p-6 pt-0 sm:p-12 sm:pt-0"
+        >
+            <div class="w-full">
+                <form action="" [formGroup]="userGroupForm">
+                    <div class="flex gap-2">
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <mat-label class="text-black">{{
+                                "userGroupCode" | transloco | capitalize
+                            }}</mat-label>
+                            <input
+                                type="text"
+                                matInput
+                                formControlName="code"
+                                readonly
+                            />
+                        </mat-form-field>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <mat-label class="text-black">{{
+                                "userGroupName" | transloco | capitalize
+                            }}</mat-label>
+                            <input
+                                type="text"
+                                matInput
+                                formControlName="name"
+                                readonly
+                            />
+                        </mat-form-field>
+                    </div>
+                    <!-- <mat-form-field class="w-full fuse-mat-dense">
+                        <mat-label class="text-black"> </mat-label>
+                        <mat-select multiple [value]="userGroup?.users">
+                            <mat-option
+                                disabled
+                                *ngFor="let user of userGroup?.users"
+                                [value]="user"
+                            >
+                                {{ user.fullName }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field> -->
+                </form>
+                <div class="overflow-auto w-full" *ngIf="users; else noUser">
+                    <p class="font-bold text-xl">
+                        {{ "nguoiTrongNhom" | transloco | capitalize }}
+                    </p>
+                    <table mat-table [dataSource]="users">
+                        <ng-container matColumnDef="stt">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "stt" | transloco | capitalize }}
+                            </th>
+                            <td mat-cell *matCellDef="let element">
+                                {{ element.stt }}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="fullName">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "fullName" | transloco | capitalize }}
+                            </th>
+                            <td mat-cell *matCellDef="let element">
+                                {{ element.fullName }}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="phoneNumber">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "phoneNumber" | transloco | capitalize }}
+                            </th>
+                            <td mat-cell *matCellDef="let element">
+                                {{ element.phoneNumber }}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="email">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "email" | transloco | capitalize }}
+                            </th>
+                            <td mat-cell *matCellDef="let element">
+                                {{ element.email }}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="thaotac">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "thaotac" | transloco | capitalize }}
+                            </th>
+                            <td
+                                mat-cell
+                                *matCellDef="let element; let i = index"
+                            >
+                                <!-- <button
+                                    mat-icon-button
+                                    color="warn"
+                                    (click)="clickToRemoveUser(i)"
+                                >
+                                    <mat-icon
+                                        svgIcon="heroicons_outline:trash"
+                                    ></mat-icon>
+                                </button> -->
+                            </td>
+                        </ng-container>
+                        <tr
+                            mat-header-row
+                            *matHeaderRowDef="displayColumn"
+                        ></tr>
+                        <tr
+                            mat-row
+                            *matRowDef="let row; columns: displayColumn"
+                        ></tr>
+                    </table>
+                </div>
+            </div>
+            <ng-template #noUser></ng-template>
+            <div class="flex items-center ml-auto mb-1 gap-2 mt-4">
+                <button
+                    mat-flat-button
+                    (click)="toggleEditMode()"
+                    color="primary"
+                    class="rounded"
+                >
+                    {{ "edit" | transloco | capitalize }}
+                </button>
+                <button
+                    mat-flat-button
+                    color="warn"
+                    [routerLink]="['../']"
+                    (click)="closeDrawer()"
+                    class="rounded"
+                >
+                    {{ "close" | transloco | capitalize }}
+                </button>
+            </div>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="editMode">
+        <div
+            class="relative flex flex-col flex-auto items-center p-6 pt-0 sm:p-12 sm:pt-0"
+        >
+            <div class="w-full">
+                <form class="mt-2" action="" [formGroup]="userGroupForm">
+                    <div class="flex gap-2">
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <mat-label class="text-black">{{
+                                "userGroupCode" | transloco | capitalize
+                            }}</mat-label>
+                            <input
+                                type="text"
+                                matInput
+                                formControlName="code"
+                                [maxlength]="255"
+                            />
+                        </mat-form-field>
+                        <mat-form-field class="w-full fuse-mat-dense">
+                            <mat-label class="text-black">{{
+                                "userGroupName" | transloco | capitalize
+                            }}</mat-label>
+                            <input
+                                type="text"
+                                matInput
+                                formControlName="name"
+                                [maxlength]="255"
+                            />
+                        </mat-form-field>
+                    </div>
+                    <!-- <mat-form-field class="w-full fuse-mat-dense">
+                        <mat-label class="text-black">
+                            {{ "user" | transloco | capitalize }}
+                        </mat-label>
+                        <mat-select multiple [(value)]="users">
+                            <mat-option
+                                *ngFor="let user of users"
+                                [value]="user"
+                            >
+                                {{ user.fullName }}
+                            </mat-option>
+                        </mat-select>
+                        <button
+                            #matShuffix
+                            mat-icon-button
+                            (click)="
+                                $event.stopPropagation();
+                                $event.preventDefault();
+                                clickChonUser()
+                            "
+                        >
+                            <mat-icon svgIcon="feather:user-plus"></mat-icon>
+                        </button>
+                    </mat-form-field> -->
+                </form>
+                <div class="overflow-auto w-full" *ngIf="users; else noUser">
+                    <!-- <p class="my-2 text-xl font-bold">
+                        {{ "nguoiTrongNhom" | transloco | capitalize }}
+                    </p> -->
+                    <button
+                        mat-flat-button
+                        color="primary"
+                        class="flex items-center"
+                        (click)="
+                            $event.stopPropagation();
+                            $event.preventDefault();
+                            clickChonUser()
+                        "
+                        class="rounded"
+                    >
+                        <mat-icon
+                            [svgIcon]="'heroicons_outline:plus'"
+                        ></mat-icon>
+                        <span class="ml-2">{{
+                            "addUser" | transloco | capitalize
+                        }}</span>
+                    </button>
+                    <table mat-table [dataSource]="users">
+                        <ng-container matColumnDef="stt">
+                            <th
+                                mat-header-cell
+                                *matHeaderCellDef
+                                class="max-w-10"
+                            >
+                                {{ "stt" | transloco | capitalize }}
+                            </th>
+                            <td
+                                mat-cell
+                                *matCellDef="let element"
+                                class="text-center"
+                            >
+                                {{ element.stt }}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="fullName">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "fullName" | transloco | capitalize }}
+                            </th>
+                            <td mat-cell *matCellDef="let element">
+                                {{ element.fullName }}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="phoneNumber">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "phoneNumber" | transloco | capitalize }}
+                            </th>
+                            <td mat-cell *matCellDef="let element">
+                                {{ element.phoneNumber }}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="email">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "email" | transloco | capitalize }}
+                            </th>
+                            <td mat-cell *matCellDef="let element">
+                                {{ element.email }}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="thaotac">
+                            <th
+                                mat-header-cell
+                                *matHeaderCellDef
+                                class="max-w-10"
+                            >
+                                {{ "thaoTac" | transloco | capitalize }}
+                            </th>
+                            <td
+                                mat-cell
+                                *matCellDef="let element; let i = index"
+                            >
+                                <button
+                                    mat-icon-button
+                                    color="warn"
+                                    (click)="clickToRemoveUser(i)"
+                                >
+                                    <mat-icon
+                                        svgIcon="heroicons_outline:trash"
+                                    ></mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+                        <tr
+                            mat-header-row
+                            *matHeaderRowDef="displayColumn"
+                        ></tr>
+                        <tr
+                            mat-row
+                            *matRowDef="let row; columns: displayColumn"
+                        ></tr>
+                    </table>
+                </div>
+            </div>
+            <div
+                class="flex w-full items-center mb-1 gap-2 justify-between mt-4"
+            >
+                <!-- <button
+                    mat-flat-button
+                    color="warn"
+                    *ngIf="userGroup?.id"
+                    (click)="clickToDelete(userGroup)"
+                >
+                    {{ "delete" | transloco | capitalize }}
+                </button> -->
+                <div class="ml-auto flex gap-2">
+                    <button
+                        mat-flat-button
+                        color="primary"
+                        (click)="btnSave()"
+                        class="rounded"
+                    >
+                        {{ "save" | transloco | capitalize }}
+                    </button>
+                    <button
+                        mat-flat-button
+                        color="warn"
+                        [routerLink]="['../']"
+                        (click)="closeDrawer()"
+                        class="rounded"
+                    >
+                        {{ "close" | transloco | capitalize }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="DuowngTora (generated)" id="1750071256351-1">
+        <addColumn tableName="template_support_document">
+            <column name="code" type="varchar(50)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750071256351-2">
+        <addColumn tableName="support_document">
+            <column name="file_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750071256351-3">
+        <addColumn tableName="template_support_document">
+            <column name="name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750071256351-4">
+        <addColumn tableName="support_document">
+            <column name="template_code" type="varchar(50)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750071256351-5">
+        <addColumn tableName="support_document">
+            <column name="template_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750071256351-6">
+        <dropColumn columnName="file_base_64_content" tableName="support_document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750071256351-7">
+        <dropSequence sequenceName="document_01_id_seq"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750071256351-8">
+        <dropSequence sequenceName="document_04_id_seq"/>
+    </changeSet>
+</databaseChangeLog>

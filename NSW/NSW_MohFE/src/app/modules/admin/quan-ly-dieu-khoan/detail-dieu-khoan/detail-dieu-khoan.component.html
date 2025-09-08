@@ -1,0 +1,130 @@
+<div class="w-full px-2">
+    <div class="flex">
+        <div class="w-full text-center">
+            <div *ngIf="!editMode">
+                <p class="py-4 text-xl font-bold text-center">
+                    {{ "thongTinDieuKhoan" | transloco | capitalize }}
+                </p>
+            </div>
+            <div *ngIf="editMode">
+                <p class="py-4 text-xl font-bold text-center">
+                    <span *ngIf="term?.id">
+                        {{ "chinhSuaDieuKhoan" | transloco | capitalize }}
+                    </span>
+                    <span *ngIf="!term?.id">
+                        {{ "themMoiDieuKhoan" | transloco | capitalize }}
+                    </span>
+                </p>
+            </div>
+        </div>
+        <button
+            mat-icon-button
+            (click)="closeDrawer()"
+            [matTooltip]="'Close'"
+            [routerLink]="['../']"
+        >
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <ng-container *ngIf="!editMode">
+        <div class="w-full">
+            <form action="" [formGroup]="termForm">
+                <div class="">
+                    <mat-form-field class="w-full fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "name" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="description"
+                            readonly
+                            [maxlength]="255"
+                        />
+                    </mat-form-field>
+                    <mat-label class="text-black">
+                        {{ "content" | transloco | capitalize }}
+                        <span class="text-red-600">*</span>
+                    </mat-label>
+                    <div
+                        class="w-full mt-2 max-h-[50vh] overflow-auto border p-4"
+                        [innerHTML]="term?.content"
+                    ></div>
+                </div>
+            </form>
+            <div class="flex justify-end gap-4 mt-4">
+                <button
+                    *ngIf="!term.syncNSWTime"
+                    mat-flat-button
+                    color="primary"
+                    class="rounded"
+                    (click)="toggleEditMode()"
+                >
+                    {{ "edit" | transloco | capitalize }}
+                </button>
+                <button
+                    mat-flat-button
+                    (click)="closeDrawer()"
+                    color="warn"
+                    [routerLink]="['../']"
+                    class="rounded"
+                >
+                    {{ "close" | transloco | capitalize }}
+                </button>
+            </div>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="editMode">
+        <div class="w-full">
+            <form action="" [formGroup]="termForm">
+                <div class="">
+                    <mat-form-field class="w-full fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "name" | transloco | capitalize
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="description"
+                            [readonly]="user?.id"
+                            [maxlength]="255"
+                        />
+                    </mat-form-field>
+                </div>
+            </form>
+            <mat-label class="text-black">
+                {{ "content" | transloco | capitalize }}
+                <span class="text-red-600">*</span>
+            </mat-label>
+            <!-- <st-editor [(ngModel)]="content" [config]="config"></st-editor> -->
+            <quill-editor
+                class="w-full"
+                [(ngModel)]="editorContent"
+                [modules]="quillModules"
+                #editQuill
+                (onEditorCreated)="onEditorCreated($event)"
+            ></quill-editor>
+        </div>
+        <div class="flex w-full items-center mb-1 gap-2 justify-between mt-4">
+            <div class="ml-auto flex gap-2">
+                <button
+                    mat-flat-button
+                    color="primary"
+                    (click)="btnSave()"
+                    class="rounded"
+                >
+                    {{ "save" | transloco | capitalize }}
+                </button>
+                <button
+                    mat-flat-button
+                    color="warn"
+                    class="rounded"
+                    (click)="closeDrawer()"
+                    [routerLink]="['../']"
+                >
+                    {{ "close" | transloco | capitalize }}
+                </button>
+            </div>
+        </div>
+    </ng-container>
+</div>

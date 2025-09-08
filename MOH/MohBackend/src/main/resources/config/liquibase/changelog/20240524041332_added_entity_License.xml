@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity License.
+    -->
+    <changeSet id="20240524041332-1" author="jhipster">
+        <createTable tableName="license" remarks="giấy phép">
+            <column name="id" type="${uuidType}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="code" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="version" type="integer" remarks="phiên bản giấy phép">
+                <constraints nullable="true" />
+            </column>
+            <column name="issued_date" type="${datetimeType}" remarks="ngày cấp">
+                <constraints nullable="true" />
+            </column>
+            <column name="issued_by_name" type="varchar(255)" remarks="tên cơ quan cấp">
+                <constraints nullable="true" />
+            </column>
+            <column name="governing_body_name" type="varchar(255)" remarks="tên cơ quan chủ quản">
+                <constraints nullable="true" />
+            </column>
+            <column name="sign_date" type="${datetimeType}" remarks="ngày ký">
+                <constraints nullable="true" />
+            </column>
+            <column name="sign_name" type="varchar(255)" remarks="tên người ký">
+                <constraints nullable="true" />
+            </column>
+            <column name="effective_date" type="${datetimeType}" remarks="ngày có hiệu lực">
+                <constraints nullable="true" />
+            </column>
+            <column name="expiry_date" type="${datetimeType}" remarks="ngày hết hiệu lực">
+                <constraints nullable="true" />
+            </column>
+            <column name="license_number" type="varchar(255)" remarks="số giấp phép">
+                <constraints nullable="true" />
+            </column>
+            <column name="license_file_name" type="varchar(255)" remarks="tên tệp tin giấy phép">
+                <constraints nullable="true" />
+            </column>
+            <column name="license_file_content" type="${clobType}" remarks="nội dung tệp tin giấy phép">
+                <constraints nullable="true" />
+            </column>
+            <column name="loai_hinh" type="varchar(255)" remarks="loại hình">
+                <constraints nullable="true" />
+            </column>
+            <column name="purpose" type="varchar(255)" remarks="mục đích">
+                <constraints nullable="true" />
+            </column>
+            <column name="transportation_info" type="varchar(255)" remarks="phương tiện và điều kiện vận chuyển">
+                <constraints nullable="true" />
+            </column>
+            <column name="im_export_start_date" type="${datetimeType}" remarks="thời gian bắt đầu xuất/nhập khẩu">
+                <constraints nullable="true" />
+            </column>
+            <column name="im_export_end_date" type="${datetimeType}" remarks="thời gian kết thúc xuất/nhập khẩu">
+                <constraints nullable="true" />
+            </column>
+            <column name="im_export_number_of_times" type="integer" remarks="số lần thực hiện">
+                <constraints nullable="true" />
+            </column>
+            <column name="im_export_date_and_number_of_times" type="varchar(255)" remarks="thời gian và số lần nhập khẩu">
+                <constraints nullable="true" />
+            </column>
+            <column name="hinh_thuc" type="varchar(255)" remarks="hình thức">
+                <constraints nullable="true" />
+            </column>
+            <column name="loai_ho_so" type="varchar(255)" remarks="loại hồ sơ">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_send_license" type="boolean" remarks="cờ đánh dấu giấy phép đã gửi đến NSW chưa">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_edit_license" type="boolean" remarks="cờ đánh dấu giấy đã điều chỉnh chưa">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_retrieve_license" type="boolean" remarks="cờ đánh dấu giấy phép đã thu hồi chưa">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_date" type="${datetimeType}" remarks="ngày soạn giấy phép">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_name" type="varchar(255)" remarks="tên người soạn giấy phép">
+                <constraints nullable="true" />
+            </column>
+            <column name="modified_date" type="${datetimeType}" remarks="thời gian sửa giấy phép lần gần nhất">
+                <constraints nullable="true" />
+            </column>
+            <column name="modified_name" type="varchar(255)" remarks="tên người gần nhất sửa giấy phép">
+                <constraints nullable="true" />
+            </column>
+            <column name="issued_by_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="created_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="modified_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="license" columnName="issued_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="license" columnName="sign_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="license" columnName="effective_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="license" columnName="expiry_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="license" columnName="im_export_start_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="license" columnName="im_export_end_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="license" columnName="created_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="license" columnName="modified_date" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20240524041332-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/license.csv"
+                  separator=";"
+                  tableName="license"
+                  usePreparedStatements="true">
+            <column name="id" type="${uuidType}"/>
+            <column name="name" type="string"/>
+            <column name="code" type="string"/>
+            <column name="version" type="numeric"/>
+            <column name="issued_date" type="date"/>
+            <column name="issued_by_name" type="string"/>
+            <column name="governing_body_name" type="string"/>
+            <column name="sign_date" type="date"/>
+            <column name="sign_name" type="string"/>
+            <column name="effective_date" type="date"/>
+            <column name="expiry_date" type="date"/>
+            <column name="license_number" type="string"/>
+            <column name="license_file_name" type="string"/>
+            <column name="license_file_content" type="clob"/>
+            <column name="loai_hinh" type="string"/>
+            <column name="purpose" type="string"/>
+            <column name="transportation_info" type="string"/>
+            <column name="im_export_start_date" type="date"/>
+            <column name="im_export_end_date" type="date"/>
+            <column name="im_export_number_of_times" type="numeric"/>
+            <column name="im_export_date_and_number_of_times" type="string"/>
+            <column name="hinh_thuc" type="string"/>
+            <column name="loai_ho_so" type="string"/>
+            <column name="is_send_license" type="boolean"/>
+            <column name="is_edit_license" type="boolean"/>
+            <column name="is_retrieve_license" type="boolean"/>
+            <column name="created_date" type="date"/>
+            <column name="created_name" type="string"/>
+            <column name="modified_date" type="date"/>
+            <column name="modified_name" type="string"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

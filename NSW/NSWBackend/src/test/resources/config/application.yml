@@ -1,0 +1,155 @@
+# ===================================================================
+# Spring Boot configuration.
+#
+# This configuration is used for unit/integration tests.
+#
+# More information on profiles: https://www.jhipster.tech/profiles/
+# More information on configuration properties: https://www.jhipster.tech/common-application-properties/
+# ===================================================================
+
+# ===================================================================
+# Standard Spring Boot properties.
+# Full reference is available at:
+# http://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html
+# ===================================================================
+
+spring:
+  application:
+    name: bctBackend
+  # Replace by 'prod, faker' to add the faker context and have sample data loaded in production
+  liquibase:
+    contexts: test
+  jackson:
+    serialization:
+      write-durations-as-timestamps: false
+  mail:
+    host: localhost
+  main:
+    allow-bean-definition-overriding: true
+  messages:
+    basename: i18n/messages
+  task:
+    execution:
+      thread-name-prefix: bct-backend-task-
+      pool:
+        core-size: 1
+        max-size: 50
+        queue-capacity: 10000
+    scheduling:
+      thread-name-prefix: bct-backend-scheduling-
+      pool:
+        size: 20
+  thymeleaf:
+    mode: HTML
+
+server:
+  port: 10344
+  address: localhost
+
+# ===================================================================
+# JHipster specific properties
+#
+# Full reference is available at: https://www.jhipster.tech/common-application-properties/
+# ===================================================================
+jhipster:
+  clientApp:
+    name: 'bctBackendApp'
+  mail:
+    from: bctBackend@localhost.com
+    base-url: http://127.0.0.1:8080
+  logging:
+    # To test json console appender
+    use-json-format: false
+    logstash:
+      enabled: false
+      host: localhost
+      port: 5000
+      ring-buffer-size: 512
+  security:
+    authentication:
+      jwt:
+        # This token must be encoded using Base64 (you can type `echo 'secret-key'|base64` on your command line)
+        base64-secret: ODFjYzVlMDQ2NDlhNjM2NDRiN2ZjYWRhNzlhY2ExODk2NzNiMWQzZmI1NDBiYzA2N2FhZWU4OGZjYTQyZjU1YjllY2YzNDQzNDg3MDkxYjhkMzc2YTcyNzhiMWY1OWRkYzUwN2FhNGQ4MjUxYzVjNGEzODU3MTA2MmU4MjcwODg=
+        # Token is valid 24 hours
+        token-validity-in-seconds: 86400
+        token-validity-in-seconds-for-remember-me: 86400
+
+# ===================================================================
+# Application specific properties
+# Add your own application properties here, see the ApplicationProperties class
+# to have type-safe configuration, like in the JHipsterProperties above
+#
+# More documentation is available at:
+# https://www.jhipster.tech/common-application-properties/
+# ===================================================================
+
+
+# application:
+management:
+  health:
+    mail:
+      enabled: false
+
+admin-user-default:
+  username: ADMIN
+  password: ADMIN
+  fullName: ADMIN
+  email: admin@moit.gov.vn
+  phone-number: 0987654321
+document-type-default:
+  import:
+    code: BCT0600004_NhapKhau
+    name: Cấp Giấy Phép Nhập Khẩu Tiền Chất Sử Dụng Trong Lĩnh Vực Công Nghiệp
+  export:
+    code: BCT0600004_XuatKhau
+    name: Cấp Giấy Phép Xuất Khẩu Tiền Chất Sử Dụng Trong Lĩnh Vực Công Nghiệp
+
+default-status:
+  default-nsw-status-data-file: 'wdata/defaultData/nswStatusDefault.json'
+  default-status-data-file: 'wdata/defaultData/StatusDefault.json'
+
+license-template:
+  nhap-khau: '/templates/giayPhepNhapKhau/Template_GiayPhepNhapKhau.docx'
+  xuat-khau: '/templates/giayPhepXuatKhau/Template_GiayPhepXuatKhau.docx'
+
+temp-folder-path: '.\temp\'
+
+security:
+  jwt:
+    refresh-token-validity-in-seconds: 2592000
+    refresh-token-validity-in-seconds-for-remember-me: 25920000
+  while-list-ip: >          # danh sách những IP có thể làm truy cập api mà không cần đăng nhập (mặc định đăng nhập với ADMIN: đang dùng cho WebService)
+    127.0.0.1,
+    192.168.100.14
+  internal-app-token: eyJhbGciOiJIUzI1NiJ9.eyJmdWxsTmFtZSI6IlNVUFBFUl9BRE1JTiIsImlkIjoiOGU2ODg2NGItNWM4Yi00MWQzLWJjOTgtNTljNmJlZmQyZGUzIiwic3ViIjoiU1VQUEVSX0FETUlOIiwiaWF0IjoxNzIxMTE3Mzk1LCJleHAiOjE3MjM3MDkzOTV9.EKEwjGuzNAvvch5QMfWyFkUohPFltqPx1RPNp98hNhc
+  # token dành cho các app nội bộ call đến (mặc định đăng nhập bằng ADMIN: đang dùng cho WebService)
+
+process-document:
+  day-word: >        # dánh sách ngày làm việc trong tuần
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday
+
+web-service-util:
+  call-api:
+    base-url: 'http://192.168.100.14:8095/api'
+    timeout: 88       # thời gian call api timeout của BctService (tính theo seconds)
+
+file-server-util:
+  call-api:
+    base-url: 'http://192.168.100.14:8081/api'
+
+mail-server-util:
+  call-api:
+    base-url: 'http://192.168.100.14:8102/api'
+
+executor:
+  thread-pool: 5      # số luồng chạy song song tối đa
+
+ad-authentication:
+  ldap:
+    url: ldap://192.168.100.253:389
+    user-dn: CN=Administrator,CN=Users,DC=2bs,DC=system,DC=vn
+    user-password: 123456aA@

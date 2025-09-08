@@ -1,0 +1,1868 @@
+/** danh mục thông tin doanh nghiệp */
+entity CompanyInfo {
+	id UUID,
+    /** mã số thuế */
+	taxCode String unique,
+    /** tên doanh nghiệp */
+    companyName String,
+    /** địa chỉ */
+    address String,
+    /** số điện thoại danh nghiệp */
+    companyPhoneNumber String,
+    /** fax doanh nghiệp */
+    companyFax String,
+    /** email doanh nghiệp */
+    companyEmail String,
+    /** mã tỉnh thành địa chỉ trụ sở chính */
+    provinceCode String,
+    /** tên tỉnh thành địa chỉ trụ sở chính */
+    provinceName String,
+    /** mã quận huyện địa chỉ trụ sở chính */
+    districtCode String,
+    /** tên quận huyện địa chỉ trụ sở chính */
+    districtName String,
+    /** mã phường xã địa chỉ trụ sở chính */
+    wardCode String,
+    /** tên phưỡng xã địa chỉ trụ sở chính */
+    wardName String,
+    /** tên người đại diện */
+    representativeName String,
+  	/** tên người liên hệ */
+    contactName String,
+    /** email người liên hệ */
+    contactEmail String,
+    /** số điện thoại người liên hệ */
+    contactPhoneNumber String,
+    /** số giấy chứng nhận đăng ký kinh doanh */
+    certBussinessRegistryNumber String,
+    /** nơi cấp giấy chứng nhận đăng ký kinh doanh */
+    certBussinessRegistryIssuedBy String,
+    /** ngày cấp giấy chứng nhận đăng ký kinh doanh */
+    certBussinessRegistryIssuedDate Instant,
+}
+
+
+/** thông tin user */
+entity User {
+	id UUID,
+    userName String unique,
+    password String,
+    fullName String,
+    email String,
+    phoneNumber String,
+    avatar String,
+    organizationName String,
+    organizationCode String,
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+	refreshToken String,
+	refreshTokenExpirationTime Instant,
+    userType UserTypeEnum,
+    /** thông tin user trên AD (dạng JSON) */
+    adUserInfo String maxlength(8888),
+}
+
+/** thông tin cấu hình chữ ký số */
+entity SignatureInformation {
+	id UUID,
+    name String,
+    code String,
+    /** chiều rộng của ảnh */
+    imageWidth Float,
+    /** chiều cao của ảnh */
+    imageHeight Float,
+    /** dữ liệu base64 của ảnh */
+    imageSignBase64 TextBlob,
+}
+
+/** chức vụ */
+entity Rank {
+	id UUID,
+    name String,
+    code String,
+    /** text quyền hạn ký (text ký thay) hiển thị thông tin khi ký thay, thừa lệnh, ... trong giấy phép */
+    textDeligateSign String,
+    /** text chức danh ký: hiển thị trong giấy phép khi ký */
+    textRankSign String,
+      
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+}
+
+/** nhóm người dùng */
+entity UserGroup {
+	id UUID,
+    name String,
+    code String,
+
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+}
+
+/** đơn vị */
+entity Organization {
+	id UUID,
+    name String,
+    code String,
+    /** id đơn vị cấp trên */
+    parentId UUID,
+
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+}
+
+/** quyền VD: chuyên viên, lãnh đạo, ... */
+entity Role {
+	id UUID
+    name String,
+  	code String
+
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+}
+
+/** bước quy trình mặc định */
+entity Step {
+	id UUID,
+    name String,
+    code String,
+
+	/** cờ kiểm tra bước có chức năng từ chối hồ sơ hay không (giao tiếp với NSW) */
+    @defaultValue(false) isRefuseNswDoc Boolean,
+    /** cờ kiểm tra bước có chức năng yêu cầu bổ sung thông tin hồ sơ hay không (giao tiếp với NSW) */
+    @defaultValue(false) isRequestEditNswDoc Boolean,
+    /** cờ kiểm tra bước có chức năng tiếp nhận hồ sơ hay không (giao tiếp với NSW) */
+    @defaultValue(false) isReceiveNswDoc Boolean,
+    /** cờ kiểm tra bước có chức năng cấp giấy phép hay không (giao tiếp với NSW) */
+    @defaultValue(false) isLicensingNswDoc Boolean,
+    /** cờ kiểm tra bước có chức năng chỉnh sửa giấy phép hay không (giao tiếp với NSW) */
+    @defaultValue(false) isEditLicenseNswDoc Boolean,
+    /** cờ kiểm tra bước có chức năng thu hồi giấy phép hay không (giao tiếp với NSW) */
+    @defaultValue(false) isRetrieveLicenseNswDoc Boolean,
+
+    /** cờ kiểm tra bước có chức năng từ chối hay không (nội bộ) */
+    @defaultValue(false) isRefuseDoc Boolean,
+    /** cờ kiểm tra bước có chức năng trả lại hay không (nội bộ) */
+    @defaultValue(false) isGiveBackDoc Boolean,
+    /** cờ kiểm tra bước có chức năng đồng ý hay không (nội bộ) */
+    @defaultValue(false) isAcceptDoc Boolean,
+    /** cờ kiểm tra bước có chức năng phân công hay không (nội bộ) */
+    @defaultValue(false) isAssignmentDoc Boolean,
+    /** cờ kiểm tra bước có chức năng ký số hay không (nội bộ) */
+	@defaultValue(false) isSignatureDoc Boolean,
+    /** cờ kiểm tra bước có chức năng xin ý kiến không (nội bộ) */
+    @defaultValue(false) isConsultDoc Boolean,
+    /** cờ kiểm tra bước có chức năng soạn giấy phép không (nội bộ) */
+    @defaultValue(false) isPrepareLicenseDoc Boolean,
+    /** cờ kiểm tra bước có chức năng xem giấy phép hay không (nội bộ) */
+    @defaultValue(false) isViewLicenseDoc Boolean,
+    /** cờ kiểm tra bước có chức năng từ chối yêu cầu điều chỉnh/thu hồi giấy phép hay không (nội bộ) chỉ có trong quy trình điều chỉnh/thu hồi giấy phép */
+    @defaultValue(false) isRefuseRequestERLicenseDoc Boolean,
+
+	/** thời hạn xử lý (null là ko có thời hạn) */
+    deadlineTime Double,
+    
+    /** cờ đánh dấu bước có phải là bước cuối của quy trình hay không */
+    @defaultValue(false) isFinalStep Boolean,
+
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+}
+
+  /** quy trình */
+entity Process {
+	id UUID,
+    name String,
+  	code String,
+    /** loại quy trình */
+    loaiQuyTrinh LoaiQuyTrinhEnum,
+	
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+}
+
+/** bước trong quy trình (clone lại dữ liệu của bước) */
+entity StepInProcess {
+	id UUID,
+    name String,
+    code String,
+    /** số thứ tự của bước trong quy trình */
+    sttInProcess Integer,
+
+	/** cờ kiểm tra bước có chức năng từ chối hồ sơ hay không (giao tiếp với NSW) */
+    @defaultValue(false) isRefuseNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRefuseNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRefuseNswDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng yêu cầu bổ sung thông tin hồ sơ hay không (giao tiếp với NSW) */
+    @defaultValue(false) isRequestEditNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRequestEditNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRequestEditNswDoc UUID,
+	/** tên trạng thái khi NSW sửa bổ sung theo yêu cầu của BCT */
+    statusEditAsRequiredNswDoc String,
+	/** id trạng thái khi NSW sửa bổ sung theo yêu cầu của BCT */
+    statusIdEditAsRequiredNswDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng tiếp nhận hồ sơ hay không (giao tiếp với NSW) */
+    @defaultValue(false) isReceiveNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusReceiveNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdReceiveNswDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng cấp giấy phép hay không (giao tiếp với NSW) */
+    @defaultValue(false) isLicensingNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusLicensingNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdLicensingNswDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng chỉnh sửa giấy phép hay không (giao tiếp với NSW) */
+    @defaultValue(false) isEditLicenseNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusEditLicenseNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdEditLicenseNswDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng thu hồi giấy phép hay không (giao tiếp với NSW) */
+    @defaultValue(false) isRetrieveLicenseNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRetrieveLicenseNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRetrieveLicenseNswDoc UUID,
+
+    /** cờ kiểm tra bước có chức năng từ chối hay không (nội bộ) */
+    @defaultValue(false) isRefuseDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRefuseDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRefuseDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng trả lại hay không (nội bộ) */
+    @defaultValue(false) isGiveBackDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusGiveBackDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdGiveBackDoc UUID,
+	/** stt bước trở về khi thực hiện trả lại */
+	sttStepGiveBackDoc Integer,
+	
+    /** cờ kiểm tra bước có chức năng đồng ý hay không (nội bộ) */
+    @defaultValue(false) isAcceptDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusAcceptDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdAcceptDoc UUID,
+	
+	  /** cờ kiểm tra bước có chức năng phê duyệt hay không (nội bộ) (luồng điều chỉnh/thu hồi kết quả) */
+    @defaultValue(false) isApproveDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusApproveDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdApproveDoc UUID,
+	
+	
+    /** cờ kiểm tra bước có chức năng phân công hay không (nội bộ) */
+    @defaultValue(false) isAssignmentDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusAssignmentDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdAssignmentDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng ký số hay không (nội bộ) */
+	@defaultValue(false) isSignatureDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusSignatureDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdSignatureDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng xin ý kiến không (nội bộ)  */
+    @defaultValue(false) isConsultDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusConsultDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdConsultDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng soạn giấy phép không (nội bộ) */
+    @defaultValue(false) isPrepareLicenseDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusPrepareLicenseDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdPrepareLicenseDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng xem giấy phép hay không (nội bộ) */
+    @defaultValue(false) isViewLicenseDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusViewLicenseDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdViewLicenseDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng từ chối yêu cầu điều chỉnh/thu hồi giấy phép hay không (nội bộ) chỉ có trong quy trình điều chỉnh/thu hồi giấy phép */
+    @defaultValue(false) isRefuseRequestERLicenseDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRefuseRequestERLicenseDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRefuseRequestERLicenseDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng kết xuất file công văn gửi cho C04(BCA) hay không */
+    @defaultValue(false) isExportCVC04 Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusExportCVC04 String,
+    /** id trạng thái khi bấm nút */
+    statusIdExportCVC04 UUID,
+    /** id người ký công văn gửi cho C04(BCA) */
+  	signUserIdExportCVC04 UUID,
+    /** tên người ký công văn gửi cho C04(BCA) */
+    signNameExportCVC04 String,
+    /** chức danh ký công văn gửi cho C04(BCA) */
+    signRankExportCVC04 String,
+	/** quyền hạn ký công văn gửi cho C04(BCA) */
+	signDeligateExportCVC04 String,
+	
+	/** cờ kiểm tra bước có chức năng thu hồi hồ sơ hay không (người xử lý bước này có thể thu hồi hồ sơ sau khi xử lý hay không)*/
+    @defaultValue(false) isRecallDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRecallDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRecallDoc UUID,
+    
+    /** cờ đánh dấu bước có thực hiện xử lý rẽ nhánh hay không (Th xử lý hồ sơ Đạt và không Đạt)*/
+	@defaultValue(false) isStartSwitch Boolean,
+    /** đánh dấu bước hiện tại là xử lý rẽ nhánh của bước nào (ko tạo quan hệ 1-n mà chỉ lưu lại ID để tự xử lý)*/
+    stepInProcessId UUID,
+    /** đánh dấu bước hiện tại là xử lý rẽ nhánh cho TH nào (TRUE: Hồ sơ đặt | FALSE: Hồ sơ ko đạt)
+    @defaultValue(true) handlerForDocumentResult Boolean,
+    
+	/** cờ kiểm tra xem hồ bước có chức năng xử lý yêu cầu sửa đổi bổ sung hay không (nếu có sẽ có full chức năng 'đồng ý', 'chuyển tiếp', 'từ chối' | nếu ko sẽ có các chức năng 'chuyển tiếp', 'từ chối') */
+	@defaultValue(false) isHandleNswRequestEdit Boolean,
+
+	/** thời hạn xử lý (null là ko có thời hạn) */
+    deadlineTime Double,
+	
+	/** cờ đánh dấu bước có cấu hình xử lý rẽ nhánh hay không */
+	@defaultValue(false) isHasBranching Boolean,
+	/** nếu là bước rẽ nhánh sẽ lưu thêm ID của bước mà bước hiện tại thuộc quy trình rẽ nhánh */
+	rootStepId UUID,
+	/** nếu là bước rẽ nhánh lưu thông tin là xử lý cho hồ sơ thẩm định false hay pass (true: Hồ Sơ Đạt || False: Hồ Sơ Không Đạt) */
+	@defaultValue(true) isDocPass Boolean,
+    
+    /** cờ đánh dấu bước có phải là bước cuối của quy trình hay không */
+    @defaultValue(false) isFinalStep Boolean,
+
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+}
+
+/** danh mục trạng thái cấu hình cho các bước */
+entity StepStatus {
+	id UUID,
+    name String,
+    code String,
+    description String maxlength(500),
+    
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+}
+
+/** loại hồ sơ phân biệt các thủ tục */
+entity DocumentType {
+	id UUID,
+    name String,
+    code String,
+    /** tên quy trình xử lý hồ sơ */
+    processName String,
+    /** mã quy trình xử lý hồ sơ */
+    processCode String,
+    /** thời gian cho phép để xử lý 1 hồ sơ thuộc loại hồ sơ (tính theo ngày) */
+    documentProcessingTime Double,
+
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+}
+
+/** thông tin hồ sơ */
+entity Document {
+	id UUID,
+    name String,
+    code String,
+    nswCode String unique,
+    /** thời gian tiếp nhận hồ sơ */
+    receiveTime Instant,
+    /** thời gian chỉnh sửa hồ sơ lần cuối */
+    lastModifiedTime Instant,
+    statusName String,
+    statusCode String,
+    /** id trạng thái cũ */
+    oldStatusId UUID,
+    nswStatusName String,
+    nswStatusCode String,
+    /** id trạng thái NSW cũ */
+    oldNswStatusId UUID,
+	documentTypeCode String,
+	documentTypeName String,
+	/** tên trạng thái theo bước */
+	stepStatusName String,
+	/** tên trạng thái cũ theo bước */
+	oldStepStatusId UUID,
+	/** tên bước đang xử lý */
+	processingStepDocName String,
+	/** id bước đang xử lý */
+	processingStepDocId UUID,
+    /** id đang bước xử lý cũ (dùng trong TH chuyển luồng xử lý từ quy trình xử lý sang sác quy trình điều chỉnh/thu hồi giấy phép)*/
+    oldStepDocId UUID
+	/** tên người đang xử lý */
+	processerName String
+	/** id người đang xử lý */
+	processerId UUID
+
+    /** mã số thuế */
+	taxCode String,
+    /** tên doanh nghiệp */
+    companyName String,
+    /** địa chỉ */
+    address String,
+    /** số điện thoại danh nghiệp */
+    companyPhoneNumber String,
+    /** fax doanh nghiệp */
+    companyFax String,
+    /** email doanh nghiệp */
+    companyEmail String,
+    /** mã tỉnh thành địa chỉ trụ sở chính */
+    provinceCode String,
+    /** tên tỉnh thành địa chỉ trụ sở chính */
+    provinceName String,
+    /** mã quận huyện địa chỉ trụ sở chính */
+    districtCode String,
+    /** tên quận huyện địa chỉ trụ sở chính */
+    districtName String,
+    /** mã phường xã địa chỉ trụ sở chính */
+    wardCode String,
+    /** tên phưỡng xã địa chỉ trụ sở chính */
+    wardName String,
+    /** tên người đại diện */
+    representativeName String,
+    /** tên người liên hệ */
+    contactName String,
+    /** email người liên hệ */
+    contactEmail String,
+    /** số điện thoại người liên hệ */
+    contactPhoneNumber String,
+    /** số giấy chứng nhận đăng ký kinh doanh */
+    certBussinessRegistryNumber String,
+    /** nơi cấp giấy chứng nhận đăng ký kinh doanh */
+    certBussinessRegistryIssuedBy String,
+    /** ngày cấp giấy chứng nhận đăng ký kinh doanh */
+    certBussinessRegistryIssuedDate Instant,
+    /** loại hình */
+    loaiHinh LoaiHinhEnum,
+    /** địa chỉ cơ sở sản xuất */
+  	productionAddress String,
+    /** số điện thoại sản xuất */
+    productionPhoneNumber String,
+    /** fax sản xuất */
+    productionFax String,
+    /** email sản xuất */
+    productionEmail String,
+    /** mã tỉnh thành địa chỉ cơ sở sản xuất */
+    productionProvinceCode String,
+    /** tên tỉnh thành địa chỉ cơ sở sản xuất */
+    productionProvinceName String,
+    /** mã quận huyện địa chỉ cơ sở sản xuất */
+    productionDistrictCode String,
+    /** tên quận huyện địa chỉ cơ sở sản xuất */
+    productionDistrictName String,
+    /** mã phường xã địa chỉ cơ sở sản xuất */
+    productionWardCode String,
+    /** tên phưỡng xã địa chỉ cơ sở sản xuất */
+    productionWardName String,
+
+    /** mục đích */
+    purpose String maxlength(4000),
+    /** thời gian xuất nhập khẩu từ */
+    imExportStartDate Instant,
+    /** thời gian xuất nhập khẩu đến */
+    imExportEndDate Instant,
+    /** số lần thực hiện */
+    imExportNumberOfTimes Integer,
+    /** hình thức hồ sơ (hồ sơ cấp mới/hồ sơ gia hạn) */
+    hinhThuc HinhThucHoSoEnum,
+    /** loại hồ sơ (xuất khẩu/nhập khẩu)*/
+    loaiHoSo LoaiHoSoEnum,
+    /** số giấy phép đã cấp */
+    licensedNumber String,
+    /** lý do gia hạn */
+  	extensionReason String,
+    /** loại giấy tờ mua bán */
+    loaiGiayToMuaBan LoaiGiayToMuaBanEnum,
+    /** sở hữu loaiGiayToMuaBan trong hồ sơ (Là chữ “của” nếu là hóa đơn, là chữ “ký với” nếu là hợp đồng/ thỏa thuận mua bán/ đơn đặt hàng)*/
+    soHuuLoaiGiayToMuaBan String,
+    /** số hợp đồng, hóa đơn, thỏa thuận, ... */
+    contractNumber String,
+    /** ngày hợp đồng, hóa đơn, thỏa thuận mua bán, ...*/
+    contractSignedDate Instant,
+    /** công ty xuất nhập khẩu */
+    contractCompanyName String,
+
+    /** hạn trả kết quả của hồ sơ (tính toán từ khi nhận được hồ sơ và cấu hình 'thời hạn trả hồ sơ' trong DocumentType)*/
+    processDeadlineTime Instant,
+    /** thời gian hoàn thành xử lý */
+    completedTime Instant,
+    /** cờ đánh dấu hồ sơ đã hoàn thành hay chưa */
+    isCompleted Boolean,
+    /** cờ đánh dấu hồ sơ đã cấp phép hay chưa */
+    isLicensed Boolean,
+    /** cờ đánh dấu hồ sơ đã điều chỉnh giấy phép chưa */
+    isEditLicense Boolean,
+    /** cờ đánh dấu hồ sơ có đang yêu cầu điều chỉnh giấy phép hay không */
+    isProcessingEditLicense Boolean,
+    /** tên người gửi yêu cầu điều chỉnh giấy phép */
+    requestEditLicenseUserName String,
+    /** mã người gửi yêu cầu điều chỉnh giấy phép */
+    requestEditLicenseUserCode String,
+    /** thời gian yêu cầu điều chỉnh giấy phép */
+    requestEditLicenseTime Instant,
+    /** tên người duyệt yêu cầu điều chỉnh giấy phép */
+    approveEditLicenseUserName String,
+    /** mã người duyệt yêu cầu điều chỉnh giấy phép */
+    approveEditLicenseUserCode String,
+    /** thời gian duyệt yêu cầu điều chỉnh giấy phép */
+    approveEditLicenseTime Instant,
+    /** cờ đánh dấu hồ sơ hồ sơ đã thu hồi giấy phép hay chưa */
+    isRetrieveLicense Boolean,
+    /** cờ đánh dấu hồ sơ có đang yêu cầu thu hồi giấy phép hay không */
+    isProcessingRetrieveLicense Boolean,
+    /** tên người gửi yêu cầu thu hồi giấy phép */
+    requestRetrieveLicenseUserName String,
+    /** mã người gửi yêu cầu thu hồi giấy phép */
+    requestRetrieveLicenseUserCode String,
+    /** thời gian yêu cầu thu hồi giấy phép */
+    requestRetrieveLicenseTime Instant,
+    /** tên người gửi yêu cầu thu hồi giấy phép */
+    approveRetrieveLicenseUserName String,
+    /** mã người gửi yêu cầu thu hồi giấy phép */
+    approveRetrieveLicenseUserCode String,
+    /** thời gian duyệt yêu cầu thu hồi giấy phép */
+    approveRetrieveLicenseTime Instant,
+    /** cờ đánh dấu hồ cơ có đang có yêu cầu chỉnh sửa từ DN hay không */
+    isNswRequestEdit Boolean,
+    /** cờ đánh dấu hồ sơ có đang có yêu cầu xin rút từ DN hay không */
+    isNswWithdraw	Boolean,
+    /** số thứ tự của bước hiện tại */
+    stepStt Integer
+
+	/** trạng thái gửi C04(BCA) */
+    statusSendCVC04 StatusSendCVC04Enum,
+    /** lý do xử lý của C04(BCA) */
+    reasonCVC04 String,
+    /** cờ đánh dấu đã in kết quả(giấy phép) gửi C04(BCA) chưa */
+    @defaultValue(false) isSendGPC04 Boolean,
+	/** số công văn gửi C04(BCA) */
+	dispatchNumberCVC04 String,
+	
+	/** nội dung điều khoản cam kết của doanh nghiệp */
+	termsContent TextBlob,
+	
+	/** cờ đánh dấu hồ sơ được thẩm định là Đạt hay Không Đạt
+	isDocPass Boolean,
+    
+    /** tên chuyên viên xử lý */
+    expertName String,
+    /** mã chuyên viên xử lý */
+    expertCode String,
+    /** ngày xử lý(ngày tiếp nhận / từ chối hồ sơ) */
+    expertProcessDate Instant,
+    /** tên người cấp phép */
+    issuedByName String,
+    /** mã người cấp phép */
+    issuedByCode String,
+    /** ngày cấp phép(ngày cấp giấy phép) */
+    issuedDate Instant,
+    /** thời gian tác động lần gần nhất */
+    modifiedDate Instant,
+}
+
+/** thông tin hóa chất */
+entity DocumentDrugPrecursor {
+	id UUID,
+    name String,
+    code String,
+	/** stt trong document */
+	stt Integer,
+    /** mã CAS */
+    casCode String,
+    /** mã HS*/
+    hsCode String,
+    /** mã HS hỗn hợp */
+    hsCodeMix String,
+    /** tên tiếng Việt */
+    vietNameseName String,
+    /** tên tiếng Anh*/
+    englishName String,
+    /** tên IUPAC (tên khoa học) */
+    iupacName String,
+    /** tên hàng hóa (tên thương mại) */
+    traceName String,
+    /** công thức hóa học */
+    formulaChemical String,
+    /** hàm lượng */
+    concentration String,
+	/** hàm lượng thấp nhất */
+	concentrationMin Double,
+	/** hàm lượng cao nhất */
+	concentrationMax Double,
+    /** trạng  thái */
+    stastus TrangThaiTienChatEnum,
+    /** khối lượng */
+    quantity Double,
+    /** khối lượng hải quan */
+    customQuantity Double,
+    /** khối lượng còn lại */
+    remainingQuantity Double,
+    /** tên đơn vị tính khối lượng */
+  	quantityUnitName String,
+    /** mã đơn vị tính khối lượng */
+    quantityUnitCode String,
+    /** mô tả hàng hóa */
+    describe String maxlength(4000),
+    /** tên nước xuất xứ */
+    originCountryName String,
+    /** mã nước xuất xứ */
+    originCountryCode String,
+    /** loại giấy tờ mua bán */
+    loaiGiayToMuaBan LoaiGiayToMuaBanEnum,
+    /** sở hữu loaiGiayToMuaBan trong hồ sơ (Là chữ “của” nếu là hóa đơn, là chữ “ký với” nếu là hợp đồng/ thỏa thuận mua bán/ đơn đặt hàng)*/
+    soHuuLoaiGiayToMuaBan String,
+    /** số hợp đồng, hóa đơn, thỏa thuận, ... */
+    contractNumber String,
+    /** ngày hợp đồng, hóa đơn, thỏa thuận mua bán, ...*/
+    contractSignedDate Instant,
+    /** công ty xuất nhập khẩu */
+    contractCompanyName String,
+	/** người nhận hàng cuối cùng */
+	consignee String,
+}
+
+/** danh mục tiền chất */
+entity DrugPrecursor {
+	id UUID,
+    /** số thứ tự (1,2,3,...) */
+    stt Integer,
+    /** mã CAS */
+    casCode String,
+    /** mã HS*/
+    hsCode String,
+    /** mã HS hỗn hợp */
+    hsCodeMix String,
+    /** tên tiếng Việt */
+    vietNameseName String,
+    /** tên tiếng Anh*/
+    englishName String,
+    /** tên IUPAC (tên khoa học) */
+    iupacName String,
+    /** tên hàng hóa (tên thương mại) */
+    traceName String,
+    /** công thức hóa học */
+    formulaChemical String,
+    /** hàm lượng */
+    concentration String,
+    /** trạng  thái */
+    stastus TrangThaiTienChatEnum,
+    /** mô tả hàng hóa */
+    describe String maxlength(4000),
+    /** tên nước xuất xứ */
+    originCountryName String,
+    /** mã nước xuất xứ */
+    originCountryCode String,
+	/** Loại Tiền Chất */
+	drugPrecursorType String,
+    
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+}
+
+/** danh sách cửa khẩu trong Document */
+entity DocumentBorderGate {
+	id UUID,
+    /** số thứ tự (1,2,3,...) trên hồ sơ */
+    stt Integer,
+    /** tên cửa khẩu */
+    name String,
+    /** mã cửa khẩu */
+    code String
+}
+
+/** danh sách thủ tục hải quan trong Document */
+entity DocumentCustomFormality {
+	id UUID,
+    /** số thứ tự (1,2,3,...) trên hồ sơ */
+    stt Integer,
+    /** mã thủ tục Hải Quan */
+    name String,
+    /** tên thủ tục Hải Quan */
+    code String,
+}
+
+/** danh sách phương tiện trong Document */
+entity DocumentVehicle {
+	id UUID,
+    /** số thứ tự (1,2,3,...) trên hồ sơ */
+    stt Integer,
+    /** tên phương tiện */
+    name String,
+    /** mã phương tiện */
+    code String
+}
+
+/** Danh mục quốc gia xuất xứ tiền chất */
+entity OriginCountry {
+	id UUID,
+    /** số thứ tự (1, 2, 2) */
+    stt Integer,
+    name String,
+    code String,
+	isDeleted Boolean,
+}
+
+/** chứng từ đính kèm */
+entity DocumentAttachment {
+	id UUID,
+    /** tên tệp tên */
+    fileName String,
+    /** đuôi file */
+    extension String,
+	/** stt trong document */
+	stt Integer,
+    /** nội dung file dạng Bas64 */
+    fileBase64Content TextBlob,
+	/** id trên hệ thống fileServer */
+	idInFileServer UUID,
+    /** đường dẫn file */
+    link String,
+    /** tên loại chứng từ đính kèm */
+    docAttachmentTypeName String,
+    /** mã loại chứng từ đính kèm */
+    docAttachmentTypeCode String
+}
+
+/** danh mục loại chứng từ đính kèm */
+entity DocumentAttachmentType {
+	id UUID,
+    /** số thứ tự (1,2,3, ...) */
+    stt Integer,
+    /** tên loại chứng từ đính kèm */
+    name String,
+    /** mã loại chứng từ đính kèm */
+    code String
+}
+
+/** danh sách file đính kèm nội bộ (file thêm vào khi xử lý hồ sơ) */
+entity DocumentAttachmentHistory {
+	id UUID,
+    /** tên tệp tên */
+    fileName String,
+    /** đuôi file */
+    extension String,
+    /** nội dung file dạng Bas64 */
+    fileBase64Content TextBlob,
+	/** id trên hệ thống fileServer */
+	idInFileServer UUID,
+    /** đường dẫn file */
+    link String
+}
+
+/** danh mục tỉnh thành phố */
+entity Province {
+	id UUID,
+    /** số thứ tự (1,2,3, ...) */
+    stt Integer,
+    /** tên tỉnh thành phố */
+    name String,
+    /** mã tỉnh thành phố */
+    code String
+}
+
+/** danh mục quận huyện */
+entity District {
+	id UUID,
+    /** số thứ tự (1,2,3, ...) */
+    stt Integer,
+    /** tên tỉnh thành phố */
+    name String,
+    /** mã tỉnh thành phố */
+    code String,
+    /** mã tỉnh thành phố */
+    provinceCode String,
+}
+
+/** danh mục phường xã */
+entity Ward {
+	id UUID,
+    /** số thứ tự (1,2,3, ...) */
+    stt Integer,
+    /** tên tỉnh phường xã */
+    name String,
+    /** mã tỉnh phường xã */
+    code String,
+    /** mã quận huyện */
+    districtCode String,
+}
+
+/** danh mục cửa khẩu */
+entity BorderGate {
+	id UUID,
+    /** số thứ tự (1,2,3,...) */
+    stt Integer,
+    /** tên cửa khẩu */
+    name String,
+    /** mã cửa khẩu */
+    code String
+}
+
+/** danh mục thủ tục hải quan */
+entity CustomFormality {
+	id UUID,
+    /** số thứ tự (1,2,3,...) */
+    stt Integer,
+    /** mã thủ tục Hải Quan */
+    name String,
+    /** tên thủ tục Hải Quan */
+    code String,
+}
+
+/** danh mục phương tiện */
+entity Vehicle {
+	id UUID,
+    /** số thứ tự (1,2,3,...) */
+    stt Integer,
+    /** tên phương tiện */
+    name String,
+    /** mã phương tiện */
+    code String
+}
+
+enum LoaiHinhEnum {
+	SanXuat,
+    KinhDoanh,
+    SuDung,
+    SanXuatVaKinhDoanh
+}
+
+enum LoaiHoSoEnum {
+	HoSoCapMoi,
+    HoSoGiaHan
+}
+
+enum HinhThucHoSoEnum {
+	XuatKhau,
+    NhapKhau
+}
+
+enum TrangThaiTienChatEnum {
+	Ran,
+    Longg,
+    Khi
+}
+
+enum LoaiGiayToMuaBanEnum {
+	HopDong,
+    HoaDon,
+    ThoaThuanMuaBan,
+    DonDatHang
+}
+
+/** Loai Quy Trinh */
+enum LoaiQuyTrinhEnum {
+	QuyTrinhXuLyHoSo,
+    QuyTrinhDieuChinhGiayPhep,
+    QuyTrinhThuHoiGiayPhep
+}
+
+/** trạng thái gửi C04(BCA) */
+enum StatusSendCVC04Enum {
+	ChuaGui,
+    DaGui,
+    TuChoi,
+    DongY
+}
+
+/** đơn vị tính số lượng */
+entity QuantityUnit {
+	id UUID,
+    /** số thứ tự (1,2,3,...) */
+   	stt Integer,
+    /** tên đơn vị tính số lượng */
+    name String,
+    /** mã đơn vị tính số lượng */
+    code String
+}
+
+/** quy trình của Hồ Sơ (clone lại Process) */
+entity ProcessDoc {
+	id UUID,
+    /** tên quy trình */
+    code String,
+    /** mã quy trình */
+    name String,
+    /** loại quy trình */
+    loaiQuyTrinh LoaiQuyTrinhEnum
+}
+
+/** bước quy trình của Hồ Sơ (clone lại StepInProcess) */
+entity StepDoc {
+	id UUID
+    name String,
+    code String,
+    /** số thứ tự của bước trong quy trình */
+    sttInProcess Integer,
+
+	/** cờ kiểm tra bước có chức năng từ chối hồ sơ hay không (giao tiếp với NSW) */
+    @defaultValue(false) isRefuseNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRefuseNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRefuseNswDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng yêu cầu bổ sung thông tin hồ sơ hay không (giao tiếp với NSW) */
+    @defaultValue(false) isRequestEditNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRequestEditNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRequestEditNswDoc UUID,
+	/** tên trạng thái khi NSW sửa bổ sung theo yêu cầu của BCT */
+    statusEditAsRequiredNswDoc String,
+	/** id trạng thái khi NSW sửa bổ sung theo yêu cầu của BCT */
+    statusIdEditAsRequiredNswDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng tiếp nhận hồ sơ hay không (giao tiếp với NSW) */
+    @defaultValue(false) isReceiveNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusReceiveNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdReceiveNswDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng cấp giấy phép hay không (giao tiếp với NSW) */
+    @defaultValue(false) isLicensingNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusLicensingNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdLicensingNswDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng chỉnh sửa giấy phép hay không (giao tiếp với NSW) */
+    @defaultValue(false) isEditLicenseNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusEditLicenseNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdEditLicenseNswDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng thu hồi giấy phép hay không (giao tiếp với NSW) */
+    @defaultValue(false) isRetrieveLicenseNswDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRetrieveLicenseNswDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRetrieveLicenseNswDoc UUID,
+
+    /** cờ kiểm tra bước có chức năng từ chối hay không (nội bộ) */
+    @defaultValue(false) isRefuseDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRefuseDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRefuseDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng trả lại hay không (nội bộ) */
+    @defaultValue(false) isGiveBackDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusGiveBackDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdGiveBackDoc UUID,
+	/** stt bước trở về khi thực hiện trả lại */
+	sttStepGiveBackDoc Integer,
+	
+    /** cờ kiểm tra bước có chức năng đồng ý hay không (nội bộ) */
+    @defaultValue(false) isAcceptDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusAcceptDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdAcceptDoc UUID,
+	
+	/** cờ kiểm tra bước có chức năng phê duyệt hay không (nội bộ) (luồng điều chỉnh/thu hồi kết quả) */
+    @defaultValue(false) isApproveDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusApproveDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdApproveDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng phân công hay không (nội bộ) */
+    @defaultValue(false) isAssignmentDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusAssignmentDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdAssignmentDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng ký số hay không (nội bộ) */
+	@defaultValue(false) isSignatureDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusSignatureDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdSignatureDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng xin ý kiến không (nội bộ)  */
+    @defaultValue(false) isConsultDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusConsultDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdConsultDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng soạn giấy phép không (nội bộ) */
+    @defaultValue(false) isPrepareLicenseDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusPrepareLicenseDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdPrepareLicenseDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng xem giấy phép hay không (nội bộ) */
+    @defaultValue(false) isViewLicenseDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusViewLicenseDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdViewLicenseDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng từ chối yêu cầu điều chỉnh/thu hồi giấy phép hay không (nội bộ) chỉ có trong quy trình điều chỉnh/thu hồi giấy phép */
+    @defaultValue(false) isRefuseRequestERLicenseDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRefuseRequestERLicenseDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRefuseRequestERLicenseDoc UUID,
+	
+    /** cờ kiểm tra bước có chức năng kết xuất file công văn gửi cho C04(BCA) hay không */
+    @defaultValue(false) isExportCVC04 Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusExportCVC04 String,
+    /** id trạng thái khi bấm nút */
+    statusIdExportCVC04 UUID,
+    /** id người ký công văn gửi cho C04(BCA) */
+  	signUserIdExportCVC04 UUID,
+    /** tên người ký công văn gửi cho C04(BCA) */
+    signNameExportCVC04 String,
+    /** chức danh ký công văn gửi cho C04(BCA) */
+    signRankExportCVC04 String,
+	/** quyền hạn ký công văn gửi cho C04(BCA) */
+	signDeligateExportCVC04 String,
+	
+	/** cờ kiểm tra bước có chức năng thu hồi hồ sơ hay không (người xử lý bước này có thể thu hồi hồ sơ sau khi xử lý hay không)*/
+    @defaultValue(false) isRecallDoc Boolean,
+    /** tên trạng thái khi bấm nút */
+    statusRecallDoc String,
+    /** id trạng thái khi bấm nút */
+    statusIdRecallDoc UUID,
+	
+	/** cờ kiểm tra xem hồ bước có chức năng xử lý yêu cầu sửa đổi bổ sung hay không (nếu có sẽ có full chức năng 'đồng ý', 'chuyển tiếp', 'từ chối' | nếu ko sẽ có các chức năng 'chuyển tiếp', 'từ chối') */
+	@defaultValue(false) isHandleNswRequestEdit Boolean,
+
+	/** thời hạn xử lý (null là ko có thời hạn) */
+    deadlineTime Double,
+    
+    /** cờ đánh dấu bước có phải là bước cuối của quy trình hay không */
+    @defaultValue(false) isFinalStep Boolean,
+	
+	/** cờ đánh dấu bước có cấu hình xử lý rẽ nhánh hay không */
+	@defaultValue(false) isHasBranching Boolean,
+	/** nếu là bước rẽ nhánh sẽ lưu thêm ID của bước mà bước hiện tại thuộc quy trình rẽ nhánh */
+	rootStepId UUID,
+	/** nếu là bước rẽ nhánh lưu thông tin là xử lý cho hồ sơ thẩm định false hay pass (true: Hồ Sơ Đạt || False: Hồ Sơ Không Đạt) */
+	@defaultValue(true) isDocPass Boolean,
+
+	/** cờ đánh dấu bước đang xử lý */
+    isProcessing Boolean,
+    /** thời gian bắt đầu đến bước xử lý */
+    activeTime Instant,
+    /** thời gian hoàn thành xử lý */
+    completedTime Instant
+	/** cờ đánh dấu người xử lý tại bước đã từng thao tác(thực hiện xử lý) gì hay chưa */
+	@defaultValue(false) isActionCompleted Boolean,
+}
+
+/** Thông tin User đã từng xử lý hồ sơ */
+entity UserInDocument {
+	id UUID,
+    /** nswCode của hồ sơ */
+    documentNswCode String,
+    /** code của hồ sơ */
+    documentCode String,
+    /** tên User */
+    userFullName String,
+    /** mã User */
+    userCode String,
+	/** loại quy trình mà User tham gia vào hồ sơ */
+	loaiQuyTrinh LoaiQuyTrinhEnum,
+    /** thời gian User tham gia vào hồ sơ */
+    joinTime Instant,
+}
+
+/** trạng thái hồ sơ */
+entity Status {
+	id UUID,
+    /** tên trạng thái */
+    name String,
+    /** mã trạng thái */
+    code String
+}
+
+/** trạng thái hồ sơ NSW */
+entity NswStatus {
+	id UUID
+    /** tên trạng thái NSW */
+    name String,
+    /** mã trạng thái NSW */
+    code String
+}
+
+/** lịch sử sử lý hồ sơ */
+entity DocumentHistory {
+	id UUID,
+    /** tiêu đề */
+    title String,
+    /** nội dung */
+    content String,
+    /** lý do */
+    reason String,
+    /** loại action */
+    action String,
+    /** cờ đánh dấu có thực hiện call tới NSW hay không */
+    isCallNsw Boolean,
+    /** nội dung bản tin giao tiếp với NSW */
+    messageContent String,
+    /** thời gian thực hiện */
+    processingTime Instant,
+    /** thời gian bắt đầu xử lý của bước */
+    startProcessingTime Instant,
+    /** tổng thời gian xử lý tính từ lúc chuyển đến bước (tính bằng giờ)*/
+    totalTimeProcess Double,
+    /** dữ liệu cũ */
+    oldData TextBlob,
+    /** dữ liệu mới */
+    newData TextBlob,
+	/** tên người thực hiện */
+	processorName String,
+	/** mã người thực hiện */
+	processorCode String,
+    /** cờ đánh dấu thực hiện thành công hay thất bại */
+    isSuccess Boolean,
+    /** exception message */
+    exceptionMessage String,
+    /** exception detail */
+    exceptionDetail TextBlob,
+}
+
+/** giấy phép */
+entity License {
+	id UUID,
+    name String,
+    code String,
+    /** phiên bản giấy phép */
+    version Integer,
+    /** ngày cấp */
+    issuedDate Instant,
+    /** tên cơ quan cấp */
+    issuedByName String,
+    /** tên cơ quan chủ quản */
+  	governingBodyName String,
+    /** ngày ký */
+    signDate Instant,
+    /** tên người ký */
+    signName String,
+    /** ngày có hiệu lực */
+    effectiveDate Instant,
+    /** ngày hết hiệu lực */
+    expiryDate Instant,
+    /** số giấp phép */
+    licenseNumber String,
+    /** id trên hệ thống FileServer */
+    idInFileServer UUID,
+    /** tên tệp tin giấy phép */
+    licenseFileName String,
+    /** nội dung tệp tin giấy phép */
+    licenseFileContent TextBlob,
+    /** loại hình */
+    loaiHinh LoaiHinhEnum,
+    /** mục đích */
+    purpose String maxlength(4000),
+    /** phương tiện và điều kiện vận chuyển */
+    transportationInfo String,
+    /** thời gian bắt đầu xuất/nhập khẩu */
+    imExportStartDate Instant,
+    /** thời gian kết thúc xuất/nhập khẩu */
+    imExportEndDate Instant,
+    /** số lần thực hiện */
+    imExportNumberOfTimes Integer,
+    /** thời gian và số lần nhập khẩu */
+    imExportDateAndNumberOfTimes String,
+    /** hình thức */
+    hinhThuc HinhThucHoSoEnum,
+    /** loại hồ sơ */
+    loaiHoSo LoaiHoSoEnum,
+    /** loại giấy tờ mua bán */
+    loaiGiayToMuaBan LoaiGiayToMuaBanEnum,
+    /** sở hữu loaiGiayToMuaBan trong giấy phép (Là chữ “của” nếu là hóa đơn, là chữ “ký với” nếu là hợp đồng/ thỏa thuận mua bán/ đơn đặt hàng)*/
+    soHuuLoaiGiayToMuaBan String,
+    /** số hợp đồng, hóa đơn, thỏa thuận, ... */
+    contractNumber String,
+    /** ngày hợp đồng, hóa đơn, thỏa thuận mua bán, ...*/
+    contractSignedDate Instant,
+    /** công ty xuất nhập khẩu */
+    contractCompanyName String,
+    /** text quyền hạn ký (Text ký thay) */
+    textDeligateSign String,
+    /** text chức danh ký */
+    textRankSign String,
+	
+    /** địa chỉ của doanh nghiệp */
+    address String,
+    /** mã tỉnh thành địa chỉ trụ sở chính của doanh nghiệp */
+    provinceCode String,
+    /** mã quận huyện địa chỉ trụ sở chính của doanh nghiệp */
+    districtCode String,
+    /** mã phường xã địa chỉ trụ sở chính của doanh nghiệp */
+    wardCode String,
+	/** mã số thuế doanh nghiệp */
+	taxCode String,
+
+    /** cờ đánh dấu giấy phép đã gửi đến NSW chưa */
+    isSendLicense Boolean,
+    /** cờ đánh dấu giấy đã điều chỉnh chưa */
+    isEditLicense Boolean,
+    /** cờ đánh dấu giấy phép đã thu hồi chưa */
+    isRetrieveLicense Boolean,
+
+    /** ngày soạn giấy phép */
+    createdDate Instant,
+    /** tên người soạn giấy phép */
+    createdName String,
+    /** thời gian sửa giấy phép lần gần nhất */
+    modifiedDate Instant,
+    /** tên người gần nhất sửa giấy phép*/
+    modifiedName String,
+}
+
+/** danh sách cửa khẩu trên giấy phép */
+entity LicenseBorderGate {
+	id UUID,
+    /** số thứ tự (1,2,3,...) trên giấy phép */
+    stt Integer,
+    /** tên cửa khẩu */
+    name String,
+    /** mã cửa khẩu */
+    code String
+}
+
+/** thông tin hóa chất trên giấy phép */
+entity LicenseDrugPrecursor {
+	id UUID,
+    name String,
+    code String,
+	/** stt trong license */
+	stt Integer,
+    /** mã CAS */
+    casCode String,
+    /** mã HS*/
+    hsCode String,
+    /** mã HS hỗn hợp */
+    hsCodeMix String,
+    /** tên tiếng Việt */
+    vietNameseName String,
+    /** tên tiếng Anh */
+    englishName String,
+    /** tên IUPAC (tên khoa học) */
+    iupacName String,
+    /** tên hàng hóa (tên thương mại) */
+    traceName String,
+    /** công thức hóa học */
+    formulaChemical String,
+    /** hàm lượng */
+    concentration String,
+	/** hàm lượng thấp nhất */
+	concentrationMin Double,
+	/** hàm lượng cao nhất */
+	concentrationMax Double,
+    /** trạng  thái */
+    stastus TrangThaiTienChatEnum,
+    /** số lượng */
+    quantity Double,
+    /** số lượng hải quan */
+    customQuantity Double,
+    /** số lượng còn lại */
+    remainingQuantity Double,
+    /** tên đơn vị tính số lượng */
+    quantityUnitName String,
+    /** mã đơn vị tính số lượng */
+    quantityUnitCode String,
+    /** mô tả hàng hóa */
+    describe String maxlength(4000),
+    /** tên nước xuất xứ */
+    originCountryName String,
+    /** mã nước xuất xứ */
+    originCountryCode String,
+    /** loại giấy tờ mua bán */
+    loaiGiayToMuaBan LoaiGiayToMuaBanEnum,
+    /** sở hữu loaiGiayToMuaBan trong hồ sơ (Là chữ “của” nếu là hóa đơn, là chữ “ký với” nếu là hợp đồng/ thỏa thuận mua bán/ đơn đặt hàng)*/
+    soHuuLoaiGiayToMuaBan String,
+    /** số hợp đồng, hóa đơn, thỏa thuận, ... */
+    contractNumber String,
+    /** ngày hợp đồng, hóa đơn, thỏa thuận mua bán, ...*/
+    contractSignedDate Instant,
+    /** công ty xuất nhập khẩu */
+    contractCompanyName String,
+	/** người nhận hàng cuối cùng */
+	consignee String,
+}
+
+/** lịch sử giấy phép */
+entity LicenseHistory {
+	id UUID,
+
+    /** thông tin thay đổi dạng JSON */
+	changeInfo TextBlob,
+    /** thông tin cũ */
+    oldInfo TextBlob,
+    /** thông tin mới */
+    newInfo TextBlob,
+
+    /** Hành Động (Cấp mới, Thu Hồi, Điều Chỉnh) */
+    action String,
+    /** tiêu đề lịch sử */
+    title String,
+    /** content: nội dung ghi chú */
+    content String,
+    /** thời gian thực hiện */
+    actionTime Instant,
+	/** tên người thực hiện */
+	processorName String,
+	/** mã người thực hiện */
+	processorCode String,
+}
+
+/** lưu thông tin các yêu cầu sửa đổi bổ sung */
+entity RequestEditDoc {
+	id UUID,
+    /** thời giân tiếp nhận yêu cầu sửa đổ bổ sung hố sơ từ doanh nghiệp */
+	receiveTime Instant,
+    /** stt của bước quy trình khi có yêu cầu sửa bổi bổ sung dùng để chuyền về bước quy trình khi từ chối yêu cầu*/
+    stepDocStt Integer,
+    /** lý do yêu cầu sửa đổi bổ sung của doanh nghiệp */
+    reason String maxlength(2000),
+    /** dữ liệu chỉnh sửa (dữ liệu của bộ hồ sơ sau khi chỉnh sửa theo dạng JSON)*/
+    docDataEdit TextBlob,
+    /** dữ liệu của hồ sơ trước thời điểm thực hiện yêu cầu chỉnh sửa (lưu dạng JSON) */
+    docData TextBlob,
+    /** thông tin các trường thay đổi dữ liệu (lưu danh sách các trường dữ liệu thay đổi theo dạng JSONArray) */
+    changeInfo TextBlob,
+    /** trạng thái xử lý của yêu cầu chỉnh sửa hồ sơ (ChoXuLy: chưa xử lý | PheDuyet: đồng ý YCSDBS hồ sơ | TuChoi: từ chối YCSDBS hồ sơ) */
+    status RequestEditStatusEnum,
+    /** lý do khi cán bộ BCT xử lý */
+    processReason String maxlength(1000),
+    /** thời gian cán bộ BCT thực hiện xử lý */
+    processTime Instant,
+	/** tên người thực hiện */
+	processorName String,
+	/** mã người thực hiện */
+	processorCode String,
+}
+
+enum RequestEditStatusEnum {
+	/** chờ xử lý */
+	ChoXuLy,
+    /** đồng ý phê duyệt yêu cầu sửa hồ sơ */
+    PheDuyet,
+    /** từ chối yêu cầu sửa hồ sơ */
+    TuChoi
+}
+
+/** yêu cầu xin rút hồ sơ */
+entity RequestWithdrawDoc {
+	id UUID,
+    /** thời giân tiếp nhận yêu cầu sửa đổ bổ sung hố sơ từ doanh nghiệp */
+	receiveTime Instant,
+    /** stt của bước quy trình khi có yêu cầu rút hồ sơ dùng để chuyền về bước quy trình khi từ chối yêu cầu*/
+    stepDocStt Integer,
+    /** lý do yêu cầu rút hồ sơ của doanh nghiệp */
+    reason String maxlength(2000),
+    /** trạng thái xử lý của yêu cầu rút hồ sơ (ChoXuLy: chưa xử lý | PheDuyet: đồng ý yêu cầu rút hồ sơ | TuChoi: từ chối yêu cầu rút hồ sơ) */
+    status RequestWithdrawStatusEnum,
+    /** lý do khi cán bộ BCT xử lý */
+    processReason String maxlength(1000),
+    /** thời gian cán bộ BCT thực hiện xử lý */
+    processTime Instant,
+	/** tên người thực hiện */
+	processorName String,
+	/** mã người thực hiện */
+	processorCode String,
+}
+
+/** yêu cầu điều chỉnh giấy phép */
+entity RequestEditLicense {
+	id UUID,
+	/** loại action */
+	action String,
+	/** số thứ tự lần thực hiện */
+	sttExecution Integer,
+	/** thời gian thực hiện */
+	processingTimeRequest Instant,
+	/** thời gian thực hiện duyệt */
+	processingTimeApprove Instant,
+	/** trạng thái */
+	status RequestEditStatusEnum,
+	/** dữ liệu hồ sơ license chỉnh sửa (dữ liệu của bộ hồ sơ sau khi chỉnh sửa theo dạng JSON) */
+	docDataEdit TextBlob,
+	/** dữ liệu của hồ sơ hồ sơ license trước thời điểm thực hiện yêu cầu chỉnh sửa (lưu dạng JSON) */
+	docData TextBlob,
+	/** dữ liệu hồ sơ document chỉnh sửa (dữ liệu của bộ hồ sơ sau khi chỉnh sửa theo dạng JSON) */
+	documentDataEdit TextBlob,
+	/** dữ liệu của hồ sơ hồ sơ document trước thời điểm thực hiện yêu cầu chỉnh sửa (lưu dạng JSON) */
+	documentData TextBlob,
+	/** lý do */
+	reason String maxlength(2000)
+}
+
+/** lịch sử yêu cầu điều chỉnh giấy phép */
+entity EditLicenseProcessHistory {
+	id UUID,
+	/** tiêu đề */
+	title String,
+	/** nội dung */
+	content String,
+	/** lý do */
+	reason String maxlength(2000),
+	/** action */
+	action String,
+	/** stt bước thực hiện */
+	sttStep Integer,
+	/** thời gian thực hiện */
+	processingTime Instant,
+	/** thời gian bắt đầu xử lý của bước */
+	startProcessingTime Instant,
+	/** tổng thời gian xử lý tính từ lúc chuyển đến bước (tính bằng giờ) */
+	totalTimeProcess Double,
+	/** dữ liệu cũ */
+	oldData TextBlob,
+	/** dữ liệu mới */
+	newData TextBlob,
+	/** exception message */
+	exceptionMessage String,
+	/** exception detail */
+	exceptionDetail TextBlob,
+	/** cờ đánh dấu thực hiện thành công hay thất bại */
+	isSuccess Boolean
+}
+
+entity EditPendingLicense {
+	id UUID,
+	/** tiêu đề */
+	title String,
+	/** nội dung */
+	content String,
+	/** lý do */
+	reason String maxlength(2000),
+	/** action */
+	action String,
+	/** stt bước thực hiện */
+	sttStep Integer,
+	/** thời gian thực hiện */
+	processingTime Instant,
+	/** thời gian bắt đầu xử lý của bước */
+	startProcessingTime Instant,
+	/** tổng thời gian xử lý tính từ lúc chuyển đến bước (tính bằng giờ) */
+	totalTimeProcess Double,
+	/** dữ liệu cũ */
+	oldData TextBlob,
+	/** dữ liệu mới */
+	newData TextBlob,
+	/** exception message */
+	exceptionMessage String,
+	/** exception detail */
+	exceptionDetail TextBlob,
+	/** cờ đánh dấu thực hiện thành công hay thất bại */
+	isSuccess Boolean
+}
+
+/** license number và năm (dùng để reset stt) */
+entity LicenseNumberYear {
+	id UUID,
+    /** năm */
+    year Integer,
+    /** mã thủ tục */
+    documentTypeCode String,
+    /** số hiện tại */
+    currentNumber Long,
+}
+
+enum RequestWithdrawStatusEnum {
+	/** chờ xử lý */
+	ChoXuLy,
+    /** đồng ý phê duyệt yêu cầu rút hồ sơ */
+    PheDuyet,
+    /** từ chối yêu cầu rút hồ sơ */
+    TuChoi
+}
+
+/** cấu hình tham số binding dữ liệu vào giấy phép */
+entity ConfigBindingLicense{
+	id UUID,
+    /** ký hiệu trong file word */
+    symbol String,
+    /** đường dẫn đến dữ liệu (VD: document.nswCode): theo format: entityName.fieldName[_format dữ liệu (vd: Instant: document.receive_DD)].fieldName */
+    dataLink String maxlength(8888),
+
+    /** hình thức hồ sơ(đang coi là loại giấy phép: xuất khẩu/nhập khẩu) */
+    hinhThucHoSo HinhThucHoSoEnum,
+
+    /** loại dữ liệu binding */
+    ConfigBindingLicenseType ConfigBindingLicenseTypeEnum,
+}
+
+/** loại dữ liệu binding */
+enum ConfigBindingLicenseTypeEnum {
+	/** dữ liệu thường (string, number, instant, ...) */
+	Normal,
+    /** dữ liệu binding cần nối từ iterator (nối chuỗi theo dạng "name1, name2")*/
+    List,
+    /** dữ liệu binding vào table */
+    Table,
+    /** dữ liệu binding cần nối từ iterator (nối chuỗi theo template)*/
+    CustomList
+}
+
+/** loai User */
+enum UserTypeEnum {
+	/** user trên AD (Active Directory) */
+	ADUser,
+    /** user trong nội bộ app */
+	InternalUser
+}
+
+/** phiếu trình */
+entity GiveBackRequest {
+	id UUID,
+    /** lý do */
+    reason String,
+    /** thời gian gửi phiếu trình */
+    sendDate Instant,
+    /** tên người gửi phiếu trình */
+    senderName String,
+    /** mã người gửi phiếu trình */
+    senderCode String,
+    /** thời gian xử lý phiếu trình */
+    processDate Instant,
+    /** tên người xử lý phiếu trình */
+    processerName String,
+    /** mã người xử lý phiếu trình */
+    processerCode String,
+	/** tên file */
+	originalFileName String,
+    /** đuôi file */
+    extension String,
+    /** nội dung file dạng Bas64 */
+    fileBase64Content TextBlob,
+	/** id trên hệ thống fileServer */
+	idInFileServer UUID,
+    /** đường dẫn file */
+    link String,
+    
+    status GiveBackRequestStatusEnum
+}
+
+enum GiveBackRequestStatusEnum {
+    /** chờ xử lý */
+    ChoXuLy,
+    /** đồng ý */
+    DongY,
+    /** từ chối */
+    TuChoi
+}
+
+/** danh mục điều khoản */
+entity Terms {
+	id UUID,
+    content TextBlob,
+    /** ghi chú ví dụ thời gian áp dụng, theo nghị định nào, ... */
+  	description String,
+    /** cờ đánh dấu đã đồng bộ sang NSW và đang sử dụng trên NSW hay không */
+    isApplyInNSW Boolean,	 
+    /** tên người bấm đông bộ sang NSW */
+    syncNSWUserName String,
+    /** thời gian đồng bộ sang NSW có thời gian đồng nghĩa là đã từng đồng bộ sang NSW rồi */
+    syncNSWTime Instant,
+    
+    /** lịch đồng bộ sang NSW */
+    syncNSWScheduleTime Instant,
+    
+    createdDate Instant,
+    createdName String,
+    modifiedDate Instant,
+    modifiedName String,
+    isDeleted Boolean,
+    deletedDate Instant,
+    deletedName String,
+    isActivated Boolean,
+}
+
+/** thông tin file ký (lưu thông tin dữ liệu cần ký trước bước ký để hỗ trợ hiệu năng khi ký số) */
+entity DocumentContent {
+	id UUID,
+	/** thông tin file dạng base 64 */
+	base64Content TextBlob
+}
+
+
+/////////////////////////////////////////////////////////////
+
+relationship ManyToMany {
+    Step{userInSteps} to User{steps}								// những người được chỉ định mặc định trong bước
+    StepInProcess{userInSteps} to User{stepInProcesses}				// những người được chỉ định mặc định trong bước
+    StepDoc{userInStepDocs} to User{stepDocs}						// những người được chỉ định xử lý bước trong quy trình của hồ sơ
+
+    User{userGroups} to UserGroup{users}							// một User có thể thuộc nhiều nhóm người dùng,
+
+    Process{userGroups} to UserGroup						// danh sách nhóm người dùng được chỉ định có thể gửi yêu cầu thu hồi/điểu chỉnh giấy phép
+  	ProcessDoc{userGroups} to UserGroup				// danh sách nhóm người dùng có thể gửi yêu cầu thu hồi/điều chỉnh giấy phép
+
+    User{roles} to Role						// một User có thể có nhiều Role
+}
+
+relationship OneToMany {
+  	Document{borderGateList} to DocumentBorderGate,					// danh sách cửa khẩu trên hồ sơ
+  	Document{CustomFormalityList} to DocumentCustomFormality,		// dánh sách thủ tục Hải Quan trên hồ sơ
+  	Document{vehicleList} to DocumentVehicle,						// danh sách phương tiện trên hồ sơ
+    License{borderGateList} to LicenseBorderGate{licenses}			// danh sách của cửa khẩu của giấy phép
+}
+
+relationship ManyToOne {
+
+	//User{created} to User
+    //User{modified} to User
+    //User{deleted} to User
+
+    //User{role} to Role			// một User chỉ có 1 Role, 1 Role có thể có nhiều User
+    Role{created} to User
+    Role{modified} to User
+    Role{deleted} to User
+    User{organization} to Organization		// một user có thể thuộc hoặc không thuộc đơn vị
+    User{rank} to Rank 						// một user có thể có 1 chức danh
+    SignatureInformation{user} to User		// cấu hình thông  tin ký số của User
+    Organization{created} to User
+    Organization{modified} to User
+    Organization{deleted} to User
+	
+	CompanyInfo{province} to Province	// tỉnh thành phố trụ sở chính
+    CompanyInfo{district} to District	// quận huyện trụ sở chính
+    CompanyInfo{ward} to Ward			// phường xã trụ sở chính
+    
+    Rank{created} to User
+    Rank{modified} to User
+    Rank{deleted} to User
+	
+
+    UserGroup{created} to User
+    UserGroup{modified} to User
+    UserGroup{deleted} to User
+
+	Step{created} to User
+    Step{modified} to User
+    Step{deleted} to User
+
+	Process{created} to User
+    Process{modified} to User
+    Process{deleted} to User
+	Process{initStepStatus} to StepStatus			// trạng thái khởi tạo khi nhận hồ sơ từ NSW
+	Process{initNSWWithDrawStatus} to StepStatus			// trạng thái khi doanh nghiệp gửi yêu cầu rút hồ sơ đến BCT (sau khi tiếp nhận (trước khi tiếp nhận thì coi như là được duyệt luôn nên sẽ là trạng thái dưới))
+    Process{approveNSWWithDrawStatus} to StepStatus			// trạng thái khi doanh nghiệp gửi yêu cầu rút trước khi tiếp nhận hồ sơ hoặc được BCT đồng ý yêu cầu rút hồ sơ (TH gửi yêu cầu rút sau khi tiếp nhận)
+    Process{initNSWEditStatus} to StepStatus				// trạng thái khi doanh nghiệp gửi yêu cầu sửa đổi bổ sung hồ sơ đến BCT (sau khi tiếp nhận (trước khi tiếp nhận thì coi như là được duyệt luôn nên sẽ là trạng thái dưới))
+    Process{approveNSWEditStatus} to StepStatus				// trạng thái khi doanh nghiệp gửi yêu cầu sửa đổi bổ sung trước khi tiếp nhận hồ sơ hoặc được BCT đồng ý yêu cầu sửa đổi bổ sung hồ sơ    
+	
+	ProcessDoc{initStepStatus} to StepStatus		// trạng thái khởi tạo khi nhận hồ sơ từ NSW
+	ProcessDoc{initNSWWithDrawStatus} to StepStatus			// trạng thái khi doanh nghiệp gửi yêu cầu rút hồ sơ đến BCT (sau khi tiếp nhận (trước khi tiếp nhận thì coi như là được duyệt luôn nên sẽ là trạng thái dưới))
+    ProcessDoc{approveNSWWithDrawStatus} to StepStatus		// trạng thái khi doanh nghiệp gửi yêu cầu rút trước khi tiếp nhận hồ sơ hoặc được BCT đồng ý yêu cầu rút hồ sơ (TH gửi yêu cầu rút sau khi tiếp nhận)
+    ProcessDoc{initNSWEditStatus} to StepStatus				// trạng thái khi doanh nghiệp gửi yêu cầu sửa đổi bổ sung hồ sơ đến BCT (sau khi tiếp nhận (trước khi tiếp nhận thì coi như là được duyệt luôn nên sẽ là trạng thái dưới))
+    ProcessDoc{approveNSWEditStatus} to StepStatus			// trạng thái khi doanh nghiệp gửi yêu cầu sửa đổi bổ sung trước khi tiếp nhận hồ sơ hoặc được BCT đồng ý yêu cầu sửa đổi bổ sung hồ sơ hồ sơ (TH gửi yêu cầu rút sau khi tiếp nhận)
+    
+	
+    StepStatus{created} to User
+    StepStatus{modified} to User
+    StepStatus{deleted} to User
+
+	StepInProcess{created} to User
+    StepInProcess{modified} to User
+    StepInProcess{deleted} to User
+    StepInProcess{process} to Process			// một Quy Trình có nhiều bước quy trình bên trong
+
+	DocumentType{created} to User
+    DocumentType{modified} to User
+    DocumentType{deleted} to User
+    DocumentType{process} to Process			// quy trình áp dụng cho loại hồ sơ
+    DocumentType{editLicenseProcess} to Process	// quy trình điều chỉnh giấy phép cho loại hồ sơ
+    DocumentType{retrieveLicenseProcess} to Process	// quy trình thu hồi giấy phép cho loại hồ sơ
+
+	Document{documentType} to DocumentType
+    Document{expert} to User 					// chuyên viên xử lý
+    Document{issuedBy} to User					// người cấp phép
+    Document{requestEditLicenseUser} to User		// người yêu cầu điều chỉnh giấy phép
+    Document{approveEditLicenseUser} to User		// người phê duyệt yêu cầu điều chỉnh giấy phép
+    Document{requestRetrieveLicenseUser} to User	// người yêu cầu thu hồi giấy phép
+    Document{approveRetrieveLicenseUser} to User	// người phê duyệt yêu cầu điều chỉnh giấy phép
+    Document{status} to Status					// trạng thái hồ sơ
+    Document{nswStatus} to NswStatus			// trạng thái hồ sơ NSW
+    Document{province} to Province	// tỉnh thành phố trụ sở chính
+    Document{district} to District	// quận huyện trụ sở chính
+    Document{ward} to Ward			// phường xã trụ sở chính
+    Document{productionProvince} to Province	// tỉnh thành phố cơ sở sản xuất
+    Document{productionDistrict} to District	// quận huyện cơ sở sản xuất
+    Document{productionWard} to Ward			// phường xã cơ sở sản xuất
+    Document{stepStatus} to StepStatus			// trạng thái của hồ sơ theo cấu hình
+    District{province} to Province{districts} 					// Quận huyện thuộc thành phố
+    Ward{district} to District{wards}							// Phường xã thuộc quận huyện
+    UserInDocument{document} to Document{userInDocuments}		// thông tin người tham gia xử lý hồ sơ
+    UserInDocument{user} to User
+
+    StepInProcess{defaultUser} to User			// người xử lý mặc định
+    StepInProcess{userGroup} to UserGroup		// nhóm người xử lý
+
+    StepDoc{defaultUser} to User				// người xử lý mặc định
+    StepDoc{userGroup} to UserGroup				// nhóm người xử lý
+
+    DocumentDrugPrecursor{document} to Document{drugPrecursorList}		// danh sách tiền chất
+	DocumentDrugPrecursor{originCountry} to OriginCountry				// nước xuất xứ
+    DocumentDrugPrecursor{quantityUnit} to QuantityUnit					// đơn vị tính số lượng tiền chất
+  	DocumentAttachment{document} to Document{docAttachmentList}	// danh sách chứng từ đính kèm
+
+    DrugPrecursor{originCountry} to OriginCountry						// nước xuất xứ
+
+    DocumentAttachment{docAttachmentType} to DocumentAttachmentType	// loại chứng từ đính kèm
+
+    StepDoc{processDoc} to ProcessDoc{stepDocs}		// một quy trình có nhiều bước quy trình bên trong
+   	//StepDoc{document} to Document{stepDocs}			// một hồ sơ có các bước quy trình của nó
+
+    DocumentHistory{document} to Document{histories}		// lịch sử hồ sơ
+    DocumentHistory{processor} to User						// người xử lý trong lịch sử
+  	DocumentAttachmentHistory{documentHistory} to DocumentHistory{documentAttachmentHistories}		// file đính kèm trong lịch sử
+
+    RequestEditDoc{document} to Document{requestEditDocs}	// yêu cầu sửa đổi bổ sung hồ sơ
+    RequestEditDoc{processor} to User						// người thực hiện xử lý yêu cầu sửa hồ sơ
+
+    RequestWithdrawDoc{document} to Document{requestWithdrawDocs}	// yêu cầu rút đổi bổ sung hồ sơ
+    RequestWithdrawDoc{processor} to User							// người thực hiện xử lý yêu cầu rút hồ sơ
+	
+	RequestEditLicense{document} to Document			// yêu cầu điều chỉnh của hồ sơ nào
+	RequestEditLicense{requestUser} to User				// người thực hiện yêu cầu điêuc chỉnh
+	RequestEditLicense{approveUser} to User				// người phê duyệt yêu cầu điều chỉnh
+	
+	EditLicenseProcessHistory{processor} to User			// người thực hiện
+	EditLicenseProcessHistory{requestEditLicense} to RequestEditLicense{editLicenseProcessHistories}	// lịch sử của yêu cầu điều chỉnh nào
+
+	EditPendingLicense{processor} to User			// người thực hiện
+	EditPendingLicense{requestEditLicense} to RequestEditLicense{editPendingLicenses}	// lịch sử của yêu cầu điều chỉnh nào
+	
+
+    LicenseHistory{license} to License						// lịch sử thay đổi của giấy phép nào
+    LicenseHistory{processor} to User						// người thực hiện thay đổi
+    License{issuedBy} to User 								// người cấp
+    License{created} to User								// người soạn giấy phép
+    License{modified} to User								// người sửa giấy phép gần nhất
+
+    LicenseDrugPrecursor{license} to License{drugPrecursorList}		// danh sách hóa chất trên giấy phép
+    LicenseDrugPrecursor{quantityUnit} to QuantityUnit				// đơn vị tính số lượng tiền chất ma túy
+	LicenseDrugPrecursor{originCountry} to OriginCountry			// nước xuất xứ
+    
+    GiveBackRequest{document} to Document		// danh sách phiếu trình
+	GiveBackRequest{sender} to User				// người gửi phiếu trình
+    GiveBackRequest{processer} to User			// người xử lý phiếu trình
+    
+    DrugPrecursor{created} to User
+    DrugPrecursor{modified} to User
+    DrugPrecursor{deleted} to User
+    
+    Terms{created} to User
+    Terms{modified} to User
+    Terms{deleted} to User
+    Terms{syncNSWUser} to User
+}
+
+relationship OneToOne {
+	Document{process} to ProcessDoc{document}			// mỗi hồ sơ có 1 quy trình xử lý hồ sơ
+    Document{editLicenseProcess} to ProcessDoc{documentEditLicense}	// mỗi hồ sơ có 1 quy trình điều chỉnh giấy phép
+    Document{retrieveLicenseProcess} to ProcessDoc{documentRetrieveLicense}	// mỗi hồ sơ có 1 quy trình thu hồi giấy phép
+    Document{license} to License 				// mỗi hồ sơ có 1 giấy phép
+	DocumentContent{document} to Document
+}
+
+paginate * with pagination
+dto * with mapstruct
+service * with serviceClass
+service * with serviceImpl

@@ -1,0 +1,1595 @@
+package vn.gov.moit.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.*;
+import java.io.Serializable;
+import java.time.Instant;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * bước quy trình của Hồ Sơ (clone lại StepInProcess)
+ */
+@Entity
+@Table(name = "step_doc")
+@SuppressWarnings("common-java:DuplicatedBlocks")
+public class StepDoc implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @Id
+    @GeneratedValue
+    @Column(name = "id")
+    private UUID id;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "code")
+    private String code;
+
+    /**
+     * số thứ tự của bước trong quy trình
+     */
+    @Column(name = "stt_in_process")
+    private Integer sttInProcess;
+
+    /**
+     * cờ kiểm tra bước có chức năng từ chối hồ sơ hay không (giao tiếp với NSW)
+     */
+    @Column(name = "is_refuse_nsw_doc")
+    private Boolean isRefuseNswDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_refuse_nsw_doc")
+    private String statusRefuseNswDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_refuse_nsw_doc")
+    private UUID statusIdRefuseNswDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng yêu cầu bổ sung thông tin hồ sơ hay không (giao tiếp với NSW)
+     */
+    @Column(name = "is_request_edit_nsw_doc")
+    private Boolean isRequestEditNswDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_request_edit_nsw_doc")
+    private String statusRequestEditNswDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_request_edit_nsw_doc")
+    private UUID statusIdRequestEditNswDoc;
+
+    /**
+     * tên trạng thái khi NSW sửa bổ sung theo yêu cầu của BCT
+     */
+    @Column(name = "status_edit_as_required_nsw_doc")
+    private String statusEditAsRequiredNswDoc;
+
+    /**
+     * id trạng thái khi NSW sửa bổ sung theo yêu cầu của BCT
+     */
+    @Column(name = "status_id_edit_as_required_nsw_doc")
+    private UUID statusIdEditAsRequiredNswDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng tiếp nhận hồ sơ hay không (giao tiếp với NSW)
+     */
+    @Column(name = "is_receive_nsw_doc")
+    private Boolean isReceiveNswDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_receive_nsw_doc")
+    private String statusReceiveNswDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_receive_nsw_doc")
+    private UUID statusIdReceiveNswDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng cấp giấy phép hay không (giao tiếp với NSW)
+     */
+    @Column(name = "is_licensing_nsw_doc")
+    private Boolean isLicensingNswDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_licensing_nsw_doc")
+    private String statusLicensingNswDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_licensing_nsw_doc")
+    private UUID statusIdLicensingNswDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng chỉnh sửa giấy phép hay không (giao tiếp với NSW)
+     */
+    @Column(name = "is_edit_license_nsw_doc")
+    private Boolean isEditLicenseNswDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_edit_license_nsw_doc")
+    private String statusEditLicenseNswDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_edit_license_nsw_doc")
+    private UUID statusIdEditLicenseNswDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng thu hồi giấy phép hay không (giao tiếp với NSW)
+     */
+    @Column(name = "is_retrieve_license_nsw_doc")
+    private Boolean isRetrieveLicenseNswDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_retrieve_license_nsw_doc")
+    private String statusRetrieveLicenseNswDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_retrieve_license_nsw_doc")
+    private UUID statusIdRetrieveLicenseNswDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng từ chối hay không (nội bộ)
+     */
+    @Column(name = "is_refuse_doc")
+    private Boolean isRefuseDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_refuse_doc")
+    private String statusRefuseDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_refuse_doc")
+    private UUID statusIdRefuseDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng trả lại hay không (nội bộ)
+     */
+    @Column(name = "is_give_back_doc")
+    private Boolean isGiveBackDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_give_back_doc")
+    private String statusGiveBackDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_give_back_doc")
+    private UUID statusIdGiveBackDoc;
+
+    /**
+     * stt bước trở về khi thực hiện trả lại
+     */
+    @Column(name = "stt_step_give_back_doc")
+    private Integer sttStepGiveBackDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng đồng ý hay không (nội bộ)
+     */
+    @Column(name = "is_accept_doc")
+    private Boolean isAcceptDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_accept_doc")
+    private String statusAcceptDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_accept_doc")
+    private UUID statusIdAcceptDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng phê duyệt hay không (nội bộ) (luồng điều chỉnh/thu hồi kết quả)
+     */
+    @Column(name = "is_approve_doc")
+    private Boolean isApproveDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_approve_doc")
+    private String statusApproveDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_approve_doc")
+    private UUID statusIdApproveDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng phân công hay không (nội bộ)
+     */
+    @Column(name = "is_assignment_doc")
+    private Boolean isAssignmentDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_assignment_doc")
+    private String statusAssignmentDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_assignment_doc")
+    private UUID statusIdAssignmentDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng ký số hay không (nội bộ)
+     */
+    @Column(name = "is_signature_doc")
+    private Boolean isSignatureDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_signature_doc")
+    private String statusSignatureDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_signature_doc")
+    private UUID statusIdSignatureDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng xin ý kiến không (nội bộ)
+     */
+    @Column(name = "is_consult_doc")
+    private Boolean isConsultDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_consult_doc")
+    private String statusConsultDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_consult_doc")
+    private UUID statusIdConsultDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng soạn giấy phép không (nội bộ)
+     */
+    @Column(name = "is_prepare_license_doc")
+    private Boolean isPrepareLicenseDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_prepare_license_doc")
+    private String statusPrepareLicenseDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_prepare_license_doc")
+    private UUID statusIdPrepareLicenseDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng xem giấy phép hay không (nội bộ)
+     */
+    @Column(name = "is_view_license_doc")
+    private Boolean isViewLicenseDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_view_license_doc")
+    private String statusViewLicenseDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_view_license_doc")
+    private UUID statusIdViewLicenseDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng từ chối yêu cầu điều chỉnh/thu hồi giấy phép hay không (nội bộ) chỉ có trong quy trình điều chỉnh/thu hồi giấy phép
+     */
+    @Column(name = "is_refuse_request_er_license_doc")
+    private Boolean isRefuseRequestERLicenseDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_refuse_request_er_license_doc")
+    private String statusRefuseRequestERLicenseDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_refuse_request_er_license_doc")
+    private UUID statusIdRefuseRequestERLicenseDoc;
+
+    /**
+     * cờ kiểm tra bước có chức năng kết xuất file công văn gửi cho C04(BCA) hay không
+     */
+    @Column(name = "is_export_cvc_04")
+    private Boolean isExportCVC04;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_export_cvc_04")
+    private String statusExportCVC04;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_export_cvc_04")
+    private UUID statusIdExportCVC04;
+
+    /**
+     * id người ký công văn gửi cho C04(BCA)
+     */
+    @Column(name = "sign_user_id_export_cvc_04")
+    private UUID signUserIdExportCVC04;
+
+    /**
+     * tên người ký công văn gửi cho C04(BCA)
+     */
+    @Column(name = "sign_name_export_cvc_04")
+    private String signNameExportCVC04;
+
+    /**
+     * chức danh ký công văn gửi cho C04(BCA)
+     */
+    @Column(name = "sign_rank_export_cvc_04")
+    private String signRankExportCVC04;
+
+    /**
+     * quyền hạn ký công văn gửi cho C04(BCA)
+     */
+    @Column(name = "sign_deligate_export_cvc_04")
+    private String signDeligateExportCVC04;
+
+    /**
+     * cờ kiểm tra bước có chức năng thu hồi hồ sơ hay không (người xử lý bước này có thể thu hồi hồ sơ sau khi xử lý hay không)
+     */
+    @Column(name = "is_recall_doc")
+    private Boolean isRecallDoc;
+
+    /**
+     * tên trạng thái khi bấm nút
+     */
+    @Column(name = "status_recall_doc")
+    private String statusRecallDoc;
+
+    /**
+     * id trạng thái khi bấm nút
+     */
+    @Column(name = "status_id_recall_doc")
+    private UUID statusIdRecallDoc;
+
+    /**
+     * cờ kiểm tra xem hồ bước có chức năng xử lý yêu cầu sửa đổi bổ sung hay không (nếu có sẽ có full chức năng 'đồng ý', 'chuyển tiếp', 'từ chối' | nếu ko sẽ có các chức năng 'chuyển tiếp', 'từ chối')
+     */
+    @Column(name = "is_handle_nsw_request_edit")
+    private Boolean isHandleNswRequestEdit;
+
+    /**
+     * thời hạn xử lý (null là ko có thời hạn)
+     */
+    @Column(name = "deadline_time")
+    private Double deadlineTime;
+
+    /**
+     * cờ đánh dấu bước có phải là bước cuối của quy trình hay không
+     */
+    @Column(name = "is_final_step")
+    private Boolean isFinalStep;
+
+    /**
+     * cờ đánh dấu bước đang xử lý
+     */
+    @Column(name = "is_processing")
+    private Boolean isProcessing;
+
+    /**
+     * thời gian bắt đầu đến bước xử lý
+     */
+    @Column(name = "active_time")
+    private Instant activeTime;
+
+    /**
+     * thời gian hoàn thành xử lý
+     */
+    @Column(name = "completed_time")
+    private Instant completedTime;
+
+    /**
+     * cờ đánh dấu người xử lý tại bước đã từng thao tác(thực hiện xử lý) gì hay chưa
+     */
+    @Column(name = "is_action_completed")
+    private Boolean isActionCompleted;
+
+    /**
+     * Tên hành động đã thực hiện
+     */
+    @Column(name = "executed_action_name")
+    private String executedActionName;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(
+        value = { "organization", "rank", "userGroups", "roles", "steps", "stepInProcesses", "stepDocs" },
+        allowSetters = true
+    )
+    private User defaultUser;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "created", "modified", "deleted", "users", "processes", "processDocs" }, allowSetters = true)
+    private UserGroup userGroup;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(
+        value = {
+            "initStepStatus",
+            "initNSWWithDrawStatus",
+            "approveNSWWithDrawStatus",
+            "initNSWEditStatus",
+            "approveNSWEditStatus",
+            "userGroups",
+            "document",
+            "documentEditLicense",
+            "documentRetrieveLicense",
+            "stepDocs",
+        },
+        allowSetters = true
+    )
+    private ProcessDoc processDoc;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "rel_step_doc__user_in_step_docs",
+        joinColumns = @JoinColumn(name = "step_doc_id"),
+        inverseJoinColumns = @JoinColumn(name = "user_in_step_docs_id")
+    )
+    @JsonIgnoreProperties(
+        value = { "organization", "rank", "userGroups", "roles", "steps", "stepInProcesses", "stepDocs" },
+        allowSetters = true
+    )
+    private Set<User> userInStepDocs = new HashSet<>();
+
+    // jhipster-needle-entity-add-field - JHipster will add fields here
+
+    public UUID getId() {
+        return this.id;
+    }
+
+    public StepDoc id(UUID id) {
+        this.setId(id);
+        return this;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return this.name;
+    }
+
+    public StepDoc name(String name) {
+        this.setName(name);
+        return this;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getCode() {
+        return this.code;
+    }
+
+    public StepDoc code(String code) {
+        this.setCode(code);
+        return this;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public Integer getSttInProcess() {
+        return this.sttInProcess;
+    }
+
+    public StepDoc sttInProcess(Integer sttInProcess) {
+        this.setSttInProcess(sttInProcess);
+        return this;
+    }
+
+    public void setSttInProcess(Integer sttInProcess) {
+        this.sttInProcess = sttInProcess;
+    }
+
+    public Boolean getIsRefuseNswDoc() {
+        return this.isRefuseNswDoc;
+    }
+
+    public StepDoc isRefuseNswDoc(Boolean isRefuseNswDoc) {
+        this.setIsRefuseNswDoc(isRefuseNswDoc);
+        return this;
+    }
+
+    public void setIsRefuseNswDoc(Boolean isRefuseNswDoc) {
+        this.isRefuseNswDoc = isRefuseNswDoc;
+    }
+
+    public String getStatusRefuseNswDoc() {
+        return this.statusRefuseNswDoc;
+    }
+
+    public StepDoc statusRefuseNswDoc(String statusRefuseNswDoc) {
+        this.setStatusRefuseNswDoc(statusRefuseNswDoc);
+        return this;
+    }
+
+    public void setStatusRefuseNswDoc(String statusRefuseNswDoc) {
+        this.statusRefuseNswDoc = statusRefuseNswDoc;
+    }
+
+    public UUID getStatusIdRefuseNswDoc() {
+        return this.statusIdRefuseNswDoc;
+    }
+
+    public StepDoc statusIdRefuseNswDoc(UUID statusIdRefuseNswDoc) {
+        this.setStatusIdRefuseNswDoc(statusIdRefuseNswDoc);
+        return this;
+    }
+
+    public void setStatusIdRefuseNswDoc(UUID statusIdRefuseNswDoc) {
+        this.statusIdRefuseNswDoc = statusIdRefuseNswDoc;
+    }
+
+    public Boolean getIsRequestEditNswDoc() {
+        return this.isRequestEditNswDoc;
+    }
+
+    public StepDoc isRequestEditNswDoc(Boolean isRequestEditNswDoc) {
+        this.setIsRequestEditNswDoc(isRequestEditNswDoc);
+        return this;
+    }
+
+    public void setIsRequestEditNswDoc(Boolean isRequestEditNswDoc) {
+        this.isRequestEditNswDoc = isRequestEditNswDoc;
+    }
+
+    public String getStatusRequestEditNswDoc() {
+        return this.statusRequestEditNswDoc;
+    }
+
+    public StepDoc statusRequestEditNswDoc(String statusRequestEditNswDoc) {
+        this.setStatusRequestEditNswDoc(statusRequestEditNswDoc);
+        return this;
+    }
+
+    public void setStatusRequestEditNswDoc(String statusRequestEditNswDoc) {
+        this.statusRequestEditNswDoc = statusRequestEditNswDoc;
+    }
+
+    public UUID getStatusIdRequestEditNswDoc() {
+        return this.statusIdRequestEditNswDoc;
+    }
+
+    public StepDoc statusIdRequestEditNswDoc(UUID statusIdRequestEditNswDoc) {
+        this.setStatusIdRequestEditNswDoc(statusIdRequestEditNswDoc);
+        return this;
+    }
+
+    public void setStatusIdRequestEditNswDoc(UUID statusIdRequestEditNswDoc) {
+        this.statusIdRequestEditNswDoc = statusIdRequestEditNswDoc;
+    }
+
+    public String getStatusEditAsRequiredNswDoc() {
+        return this.statusEditAsRequiredNswDoc;
+    }
+
+    public StepDoc statusEditAsRequiredNswDoc(String statusEditAsRequiredNswDoc) {
+        this.setStatusEditAsRequiredNswDoc(statusEditAsRequiredNswDoc);
+        return this;
+    }
+
+    public void setStatusEditAsRequiredNswDoc(String statusEditAsRequiredNswDoc) {
+        this.statusEditAsRequiredNswDoc = statusEditAsRequiredNswDoc;
+    }
+
+    public UUID getStatusIdEditAsRequiredNswDoc() {
+        return this.statusIdEditAsRequiredNswDoc;
+    }
+
+    public StepDoc statusIdEditAsRequiredNswDoc(UUID statusIdEditAsRequiredNswDoc) {
+        this.setStatusIdEditAsRequiredNswDoc(statusIdEditAsRequiredNswDoc);
+        return this;
+    }
+
+    public void setStatusIdEditAsRequiredNswDoc(UUID statusIdEditAsRequiredNswDoc) {
+        this.statusIdEditAsRequiredNswDoc = statusIdEditAsRequiredNswDoc;
+    }
+
+    public Boolean getIsReceiveNswDoc() {
+        return this.isReceiveNswDoc;
+    }
+
+    public StepDoc isReceiveNswDoc(Boolean isReceiveNswDoc) {
+        this.setIsReceiveNswDoc(isReceiveNswDoc);
+        return this;
+    }
+
+    public void setIsReceiveNswDoc(Boolean isReceiveNswDoc) {
+        this.isReceiveNswDoc = isReceiveNswDoc;
+    }
+
+    public String getStatusReceiveNswDoc() {
+        return this.statusReceiveNswDoc;
+    }
+
+    public StepDoc statusReceiveNswDoc(String statusReceiveNswDoc) {
+        this.setStatusReceiveNswDoc(statusReceiveNswDoc);
+        return this;
+    }
+
+    public void setStatusReceiveNswDoc(String statusReceiveNswDoc) {
+        this.statusReceiveNswDoc = statusReceiveNswDoc;
+    }
+
+    public UUID getStatusIdReceiveNswDoc() {
+        return this.statusIdReceiveNswDoc;
+    }
+
+    public StepDoc statusIdReceiveNswDoc(UUID statusIdReceiveNswDoc) {
+        this.setStatusIdReceiveNswDoc(statusIdReceiveNswDoc);
+        return this;
+    }
+
+    public void setStatusIdReceiveNswDoc(UUID statusIdReceiveNswDoc) {
+        this.statusIdReceiveNswDoc = statusIdReceiveNswDoc;
+    }
+
+    public Boolean getIsLicensingNswDoc() {
+        return this.isLicensingNswDoc;
+    }
+
+    public StepDoc isLicensingNswDoc(Boolean isLicensingNswDoc) {
+        this.setIsLicensingNswDoc(isLicensingNswDoc);
+        return this;
+    }
+
+    public void setIsLicensingNswDoc(Boolean isLicensingNswDoc) {
+        this.isLicensingNswDoc = isLicensingNswDoc;
+    }
+
+    public String getStatusLicensingNswDoc() {
+        return this.statusLicensingNswDoc;
+    }
+
+    public StepDoc statusLicensingNswDoc(String statusLicensingNswDoc) {
+        this.setStatusLicensingNswDoc(statusLicensingNswDoc);
+        return this;
+    }
+
+    public void setStatusLicensingNswDoc(String statusLicensingNswDoc) {
+        this.statusLicensingNswDoc = statusLicensingNswDoc;
+    }
+
+    public UUID getStatusIdLicensingNswDoc() {
+        return this.statusIdLicensingNswDoc;
+    }
+
+    public StepDoc statusIdLicensingNswDoc(UUID statusIdLicensingNswDoc) {
+        this.setStatusIdLicensingNswDoc(statusIdLicensingNswDoc);
+        return this;
+    }
+
+    public void setStatusIdLicensingNswDoc(UUID statusIdLicensingNswDoc) {
+        this.statusIdLicensingNswDoc = statusIdLicensingNswDoc;
+    }
+
+    public Boolean getIsEditLicenseNswDoc() {
+        return this.isEditLicenseNswDoc;
+    }
+
+    public StepDoc isEditLicenseNswDoc(Boolean isEditLicenseNswDoc) {
+        this.setIsEditLicenseNswDoc(isEditLicenseNswDoc);
+        return this;
+    }
+
+    public void setIsEditLicenseNswDoc(Boolean isEditLicenseNswDoc) {
+        this.isEditLicenseNswDoc = isEditLicenseNswDoc;
+    }
+
+    public String getStatusEditLicenseNswDoc() {
+        return this.statusEditLicenseNswDoc;
+    }
+
+    public StepDoc statusEditLicenseNswDoc(String statusEditLicenseNswDoc) {
+        this.setStatusEditLicenseNswDoc(statusEditLicenseNswDoc);
+        return this;
+    }
+
+    public void setStatusEditLicenseNswDoc(String statusEditLicenseNswDoc) {
+        this.statusEditLicenseNswDoc = statusEditLicenseNswDoc;
+    }
+
+    public UUID getStatusIdEditLicenseNswDoc() {
+        return this.statusIdEditLicenseNswDoc;
+    }
+
+    public StepDoc statusIdEditLicenseNswDoc(UUID statusIdEditLicenseNswDoc) {
+        this.setStatusIdEditLicenseNswDoc(statusIdEditLicenseNswDoc);
+        return this;
+    }
+
+    public void setStatusIdEditLicenseNswDoc(UUID statusIdEditLicenseNswDoc) {
+        this.statusIdEditLicenseNswDoc = statusIdEditLicenseNswDoc;
+    }
+
+    public Boolean getIsRetrieveLicenseNswDoc() {
+        return this.isRetrieveLicenseNswDoc;
+    }
+
+    public StepDoc isRetrieveLicenseNswDoc(Boolean isRetrieveLicenseNswDoc) {
+        this.setIsRetrieveLicenseNswDoc(isRetrieveLicenseNswDoc);
+        return this;
+    }
+
+    public void setIsRetrieveLicenseNswDoc(Boolean isRetrieveLicenseNswDoc) {
+        this.isRetrieveLicenseNswDoc = isRetrieveLicenseNswDoc;
+    }
+
+    public String getStatusRetrieveLicenseNswDoc() {
+        return this.statusRetrieveLicenseNswDoc;
+    }
+
+    public StepDoc statusRetrieveLicenseNswDoc(String statusRetrieveLicenseNswDoc) {
+        this.setStatusRetrieveLicenseNswDoc(statusRetrieveLicenseNswDoc);
+        return this;
+    }
+
+    public void setStatusRetrieveLicenseNswDoc(String statusRetrieveLicenseNswDoc) {
+        this.statusRetrieveLicenseNswDoc = statusRetrieveLicenseNswDoc;
+    }
+
+    public UUID getStatusIdRetrieveLicenseNswDoc() {
+        return this.statusIdRetrieveLicenseNswDoc;
+    }
+
+    public StepDoc statusIdRetrieveLicenseNswDoc(UUID statusIdRetrieveLicenseNswDoc) {
+        this.setStatusIdRetrieveLicenseNswDoc(statusIdRetrieveLicenseNswDoc);
+        return this;
+    }
+
+    public void setStatusIdRetrieveLicenseNswDoc(UUID statusIdRetrieveLicenseNswDoc) {
+        this.statusIdRetrieveLicenseNswDoc = statusIdRetrieveLicenseNswDoc;
+    }
+
+    public Boolean getIsRefuseDoc() {
+        return this.isRefuseDoc;
+    }
+
+    public StepDoc isRefuseDoc(Boolean isRefuseDoc) {
+        this.setIsRefuseDoc(isRefuseDoc);
+        return this;
+    }
+
+    public void setIsRefuseDoc(Boolean isRefuseDoc) {
+        this.isRefuseDoc = isRefuseDoc;
+    }
+
+    public String getStatusRefuseDoc() {
+        return this.statusRefuseDoc;
+    }
+
+    public StepDoc statusRefuseDoc(String statusRefuseDoc) {
+        this.setStatusRefuseDoc(statusRefuseDoc);
+        return this;
+    }
+
+    public void setStatusRefuseDoc(String statusRefuseDoc) {
+        this.statusRefuseDoc = statusRefuseDoc;
+    }
+
+    public UUID getStatusIdRefuseDoc() {
+        return this.statusIdRefuseDoc;
+    }
+
+    public StepDoc statusIdRefuseDoc(UUID statusIdRefuseDoc) {
+        this.setStatusIdRefuseDoc(statusIdRefuseDoc);
+        return this;
+    }
+
+    public void setStatusIdRefuseDoc(UUID statusIdRefuseDoc) {
+        this.statusIdRefuseDoc = statusIdRefuseDoc;
+    }
+
+    public Boolean getIsGiveBackDoc() {
+        return this.isGiveBackDoc;
+    }
+
+    public StepDoc isGiveBackDoc(Boolean isGiveBackDoc) {
+        this.setIsGiveBackDoc(isGiveBackDoc);
+        return this;
+    }
+
+    public void setIsGiveBackDoc(Boolean isGiveBackDoc) {
+        this.isGiveBackDoc = isGiveBackDoc;
+    }
+
+    public String getStatusGiveBackDoc() {
+        return this.statusGiveBackDoc;
+    }
+
+    public StepDoc statusGiveBackDoc(String statusGiveBackDoc) {
+        this.setStatusGiveBackDoc(statusGiveBackDoc);
+        return this;
+    }
+
+    public void setStatusGiveBackDoc(String statusGiveBackDoc) {
+        this.statusGiveBackDoc = statusGiveBackDoc;
+    }
+
+    public UUID getStatusIdGiveBackDoc() {
+        return this.statusIdGiveBackDoc;
+    }
+
+    public StepDoc statusIdGiveBackDoc(UUID statusIdGiveBackDoc) {
+        this.setStatusIdGiveBackDoc(statusIdGiveBackDoc);
+        return this;
+    }
+
+    public void setStatusIdGiveBackDoc(UUID statusIdGiveBackDoc) {
+        this.statusIdGiveBackDoc = statusIdGiveBackDoc;
+    }
+
+    public Integer getSttStepGiveBackDoc() {
+        return this.sttStepGiveBackDoc;
+    }
+    public StepDoc sttStepGiveBackDoc(Integer sttStepGiveBackDoc) {
+        this.setSttStepGiveBackDoc(sttStepGiveBackDoc);
+        return this;
+    }
+    public void setSttStepGiveBackDoc(Integer sttStepGiveBackDoc) {
+        this.sttStepGiveBackDoc = sttStepGiveBackDoc;
+    }
+    public Boolean getIsAcceptDoc() {
+        return this.isAcceptDoc;
+    }
+
+    public StepDoc isAcceptDoc(Boolean isAcceptDoc) {
+        this.setIsAcceptDoc(isAcceptDoc);
+        return this;
+    }
+
+    public void setIsAcceptDoc(Boolean isAcceptDoc) {
+        this.isAcceptDoc = isAcceptDoc;
+    }
+
+    public String getStatusAcceptDoc() {
+        return this.statusAcceptDoc;
+    }
+
+    public StepDoc statusAcceptDoc(String statusAcceptDoc) {
+        this.setStatusAcceptDoc(statusAcceptDoc);
+        return this;
+    }
+
+    public void setStatusAcceptDoc(String statusAcceptDoc) {
+        this.statusAcceptDoc = statusAcceptDoc;
+    }
+
+    public UUID getStatusIdAcceptDoc() {
+        return this.statusIdAcceptDoc;
+    }
+
+    public StepDoc statusIdAcceptDoc(UUID statusIdAcceptDoc) {
+        this.setStatusIdAcceptDoc(statusIdAcceptDoc);
+        return this;
+    }
+
+    public void setStatusIdAcceptDoc(UUID statusIdAcceptDoc) {
+        this.statusIdAcceptDoc = statusIdAcceptDoc;
+    }
+
+    public Boolean getIsApproveDoc() {
+        return this.isApproveDoc;
+    }
+
+    public StepDoc isApproveDoc(Boolean isApproveDoc) {
+        this.setIsApproveDoc(isApproveDoc);
+        return this;
+    }
+
+    public void setIsApproveDoc(Boolean isApproveDoc) {
+        this.isApproveDoc = isApproveDoc;
+    }
+
+    public String getStatusApproveDoc() {
+        return this.statusApproveDoc;
+    }
+
+    public StepDoc statusApproveDoc(String statusApproveDoc) {
+        this.setStatusApproveDoc(statusApproveDoc);
+        return this;
+    }
+
+    public void setStatusApproveDoc(String statusApproveDoc) {
+        this.statusApproveDoc = statusApproveDoc;
+    }
+
+    public UUID getStatusIdApproveDoc() {
+        return this.statusIdApproveDoc;
+    }
+
+    public StepDoc statusIdApproveDoc(UUID statusIdApproveDoc) {
+        this.setStatusIdApproveDoc(statusIdApproveDoc);
+        return this;
+    }
+
+    public void setStatusIdApproveDoc(UUID statusIdApproveDoc) {
+        this.statusIdApproveDoc = statusIdApproveDoc;
+    }
+
+    public Boolean getIsAssignmentDoc() {
+        return this.isAssignmentDoc;
+    }
+
+    public StepDoc isAssignmentDoc(Boolean isAssignmentDoc) {
+        this.setIsAssignmentDoc(isAssignmentDoc);
+        return this;
+    }
+
+    public void setIsAssignmentDoc(Boolean isAssignmentDoc) {
+        this.isAssignmentDoc = isAssignmentDoc;
+    }
+
+    public String getStatusAssignmentDoc() {
+        return this.statusAssignmentDoc;
+    }
+
+    public StepDoc statusAssignmentDoc(String statusAssignmentDoc) {
+        this.setStatusAssignmentDoc(statusAssignmentDoc);
+        return this;
+    }
+
+    public void setStatusAssignmentDoc(String statusAssignmentDoc) {
+        this.statusAssignmentDoc = statusAssignmentDoc;
+    }
+
+    public UUID getStatusIdAssignmentDoc() {
+        return this.statusIdAssignmentDoc;
+    }
+
+    public StepDoc statusIdAssignmentDoc(UUID statusIdAssignmentDoc) {
+        this.setStatusIdAssignmentDoc(statusIdAssignmentDoc);
+        return this;
+    }
+
+    public void setStatusIdAssignmentDoc(UUID statusIdAssignmentDoc) {
+        this.statusIdAssignmentDoc = statusIdAssignmentDoc;
+    }
+
+    public Boolean getIsSignatureDoc() {
+        return this.isSignatureDoc;
+    }
+
+    public StepDoc isSignatureDoc(Boolean isSignatureDoc) {
+        this.setIsSignatureDoc(isSignatureDoc);
+        return this;
+    }
+
+    public void setIsSignatureDoc(Boolean isSignatureDoc) {
+        this.isSignatureDoc = isSignatureDoc;
+    }
+
+    public String getStatusSignatureDoc() {
+        return this.statusSignatureDoc;
+    }
+
+    public StepDoc statusSignatureDoc(String statusSignatureDoc) {
+        this.setStatusSignatureDoc(statusSignatureDoc);
+        return this;
+    }
+
+    public void setStatusSignatureDoc(String statusSignatureDoc) {
+        this.statusSignatureDoc = statusSignatureDoc;
+    }
+
+    public UUID getStatusIdSignatureDoc() {
+        return this.statusIdSignatureDoc;
+    }
+
+    public StepDoc statusIdSignatureDoc(UUID statusIdSignatureDoc) {
+        this.setStatusIdSignatureDoc(statusIdSignatureDoc);
+        return this;
+    }
+
+    public void setStatusIdSignatureDoc(UUID statusIdSignatureDoc) {
+        this.statusIdSignatureDoc = statusIdSignatureDoc;
+    }
+
+    public Boolean getIsConsultDoc() {
+        return this.isConsultDoc;
+    }
+
+    public StepDoc isConsultDoc(Boolean isConsultDoc) {
+        this.setIsConsultDoc(isConsultDoc);
+        return this;
+    }
+
+    public void setIsConsultDoc(Boolean isConsultDoc) {
+        this.isConsultDoc = isConsultDoc;
+    }
+
+    public String getStatusConsultDoc() {
+        return this.statusConsultDoc;
+    }
+
+    public StepDoc statusConsultDoc(String statusConsultDoc) {
+        this.setStatusConsultDoc(statusConsultDoc);
+        return this;
+    }
+
+    public void setStatusConsultDoc(String statusConsultDoc) {
+        this.statusConsultDoc = statusConsultDoc;
+    }
+
+    public UUID getStatusIdConsultDoc() {
+        return this.statusIdConsultDoc;
+    }
+
+    public StepDoc statusIdConsultDoc(UUID statusIdConsultDoc) {
+        this.setStatusIdConsultDoc(statusIdConsultDoc);
+        return this;
+    }
+
+    public void setStatusIdConsultDoc(UUID statusIdConsultDoc) {
+        this.statusIdConsultDoc = statusIdConsultDoc;
+    }
+
+    public Boolean getIsPrepareLicenseDoc() {
+        return this.isPrepareLicenseDoc;
+    }
+
+    public StepDoc isPrepareLicenseDoc(Boolean isPrepareLicenseDoc) {
+        this.setIsPrepareLicenseDoc(isPrepareLicenseDoc);
+        return this;
+    }
+
+    public void setIsPrepareLicenseDoc(Boolean isPrepareLicenseDoc) {
+        this.isPrepareLicenseDoc = isPrepareLicenseDoc;
+    }
+
+    public String getStatusPrepareLicenseDoc() {
+        return this.statusPrepareLicenseDoc;
+    }
+
+    public StepDoc statusPrepareLicenseDoc(String statusPrepareLicenseDoc) {
+        this.setStatusPrepareLicenseDoc(statusPrepareLicenseDoc);
+        return this;
+    }
+
+    public void setStatusPrepareLicenseDoc(String statusPrepareLicenseDoc) {
+        this.statusPrepareLicenseDoc = statusPrepareLicenseDoc;
+    }
+
+    public UUID getStatusIdPrepareLicenseDoc() {
+        return this.statusIdPrepareLicenseDoc;
+    }
+
+    public StepDoc statusIdPrepareLicenseDoc(UUID statusIdPrepareLicenseDoc) {
+        this.setStatusIdPrepareLicenseDoc(statusIdPrepareLicenseDoc);
+        return this;
+    }
+
+    public void setStatusIdPrepareLicenseDoc(UUID statusIdPrepareLicenseDoc) {
+        this.statusIdPrepareLicenseDoc = statusIdPrepareLicenseDoc;
+    }
+
+    public Boolean getIsViewLicenseDoc() {
+        return this.isViewLicenseDoc;
+    }
+
+    public StepDoc isViewLicenseDoc(Boolean isViewLicenseDoc) {
+        this.setIsViewLicenseDoc(isViewLicenseDoc);
+        return this;
+    }
+
+    public void setIsViewLicenseDoc(Boolean isViewLicenseDoc) {
+        this.isViewLicenseDoc = isViewLicenseDoc;
+    }
+
+    public String getStatusViewLicenseDoc() {
+        return this.statusViewLicenseDoc;
+    }
+
+    public StepDoc statusViewLicenseDoc(String statusViewLicenseDoc) {
+        this.setStatusViewLicenseDoc(statusViewLicenseDoc);
+        return this;
+    }
+
+    public void setStatusViewLicenseDoc(String statusViewLicenseDoc) {
+        this.statusViewLicenseDoc = statusViewLicenseDoc;
+    }
+
+    public UUID getStatusIdViewLicenseDoc() {
+        return this.statusIdViewLicenseDoc;
+    }
+
+    public StepDoc statusIdViewLicenseDoc(UUID statusIdViewLicenseDoc) {
+        this.setStatusIdViewLicenseDoc(statusIdViewLicenseDoc);
+        return this;
+    }
+
+    public void setStatusIdViewLicenseDoc(UUID statusIdViewLicenseDoc) {
+        this.statusIdViewLicenseDoc = statusIdViewLicenseDoc;
+    }
+
+    public Boolean getIsRefuseRequestERLicenseDoc() {
+        return this.isRefuseRequestERLicenseDoc;
+    }
+
+    public StepDoc isRefuseRequestERLicenseDoc(Boolean isRefuseRequestERLicenseDoc) {
+        this.setIsRefuseRequestERLicenseDoc(isRefuseRequestERLicenseDoc);
+        return this;
+    }
+
+    public void setIsRefuseRequestERLicenseDoc(Boolean isRefuseRequestERLicenseDoc) {
+        this.isRefuseRequestERLicenseDoc = isRefuseRequestERLicenseDoc;
+    }
+
+    public String getStatusRefuseRequestERLicenseDoc() {
+        return this.statusRefuseRequestERLicenseDoc;
+    }
+
+    public StepDoc statusRefuseRequestERLicenseDoc(String statusRefuseRequestERLicenseDoc) {
+        this.setStatusRefuseRequestERLicenseDoc(statusRefuseRequestERLicenseDoc);
+        return this;
+    }
+
+    public void setStatusRefuseRequestERLicenseDoc(String statusRefuseRequestERLicenseDoc) {
+        this.statusRefuseRequestERLicenseDoc = statusRefuseRequestERLicenseDoc;
+    }
+
+    public UUID getStatusIdRefuseRequestERLicenseDoc() {
+        return this.statusIdRefuseRequestERLicenseDoc;
+    }
+
+    public StepDoc statusIdRefuseRequestERLicenseDoc(UUID statusIdRefuseRequestERLicenseDoc) {
+        this.setStatusIdRefuseRequestERLicenseDoc(statusIdRefuseRequestERLicenseDoc);
+        return this;
+    }
+
+    public void setStatusIdRefuseRequestERLicenseDoc(UUID statusIdRefuseRequestERLicenseDoc) {
+        this.statusIdRefuseRequestERLicenseDoc = statusIdRefuseRequestERLicenseDoc;
+    }
+
+    public Boolean getIsExportCVC04() {
+        return this.isExportCVC04;
+    }
+
+    public StepDoc isExportCVC04(Boolean isExportCVC04) {
+        this.setIsExportCVC04(isExportCVC04);
+        return this;
+    }
+
+    public void setIsExportCVC04(Boolean isExportCVC04) {
+        this.isExportCVC04 = isExportCVC04;
+    }
+
+    public String getStatusExportCVC04() {
+        return this.statusExportCVC04;
+    }
+
+    public StepDoc statusExportCVC04(String statusExportCVC04) {
+        this.setStatusExportCVC04(statusExportCVC04);
+        return this;
+    }
+
+    public void setStatusExportCVC04(String statusExportCVC04) {
+        this.statusExportCVC04 = statusExportCVC04;
+    }
+
+    public UUID getStatusIdExportCVC04() {
+        return this.statusIdExportCVC04;
+    }
+
+    public StepDoc statusIdExportCVC04(UUID statusIdExportCVC04) {
+        this.setStatusIdExportCVC04(statusIdExportCVC04);
+        return this;
+    }
+
+    public void setStatusIdExportCVC04(UUID statusIdExportCVC04) {
+        this.statusIdExportCVC04 = statusIdExportCVC04;
+    }
+
+    public UUID getSignUserIdExportCVC04() {
+        return this.signUserIdExportCVC04;
+    }
+
+    public StepDoc signUserIdExportCVC04(UUID signUserIdExportCVC04) {
+        this.setSignUserIdExportCVC04(signUserIdExportCVC04);
+        return this;
+    }
+
+    public void setSignUserIdExportCVC04(UUID signUserIdExportCVC04) {
+        this.signUserIdExportCVC04 = signUserIdExportCVC04;
+    }
+
+    public String getSignNameExportCVC04() {
+        return this.signNameExportCVC04;
+    }
+
+    public StepDoc signNameExportCVC04(String signNameExportCVC04) {
+        this.setSignNameExportCVC04(signNameExportCVC04);
+        return this;
+    }
+
+    public void setSignNameExportCVC04(String signNameExportCVC04) {
+        this.signNameExportCVC04 = signNameExportCVC04;
+    }
+
+    public String getSignRankExportCVC04() {
+        return this.signRankExportCVC04;
+    }
+
+    public StepDoc signRankExportCVC04(String signRankExportCVC04) {
+        this.setSignRankExportCVC04(signRankExportCVC04);
+        return this;
+    }
+
+    public void setSignRankExportCVC04(String signRankExportCVC04) {
+        this.signRankExportCVC04 = signRankExportCVC04;
+    }
+
+    public String getSignDeligateExportCVC04() {
+        return this.signDeligateExportCVC04;
+    }
+
+    public StepDoc signDeligateExportCVC04(String signDeligateExportCVC04) {
+        this.setSignDeligateExportCVC04(signDeligateExportCVC04);
+        return this;
+    }
+
+    public void setSignDeligateExportCVC04(String signDeligateExportCVC04) {
+        this.signDeligateExportCVC04 = signDeligateExportCVC04;
+    }
+
+    public Boolean getIsRecallDoc() {
+        return this.isRecallDoc;
+    }
+
+    public StepDoc isRecallDoc(Boolean isRecallDoc) {
+        this.setIsRecallDoc(isRecallDoc);
+        return this;
+    }
+
+    public void setIsRecallDoc(Boolean isRecallDoc) {
+        this.isRecallDoc = isRecallDoc;
+    }
+
+    public String getStatusRecallDoc() {
+        return this.statusRecallDoc;
+    }
+
+    public StepDoc statusRecallDoc(String statusRecallDoc) {
+        this.setStatusRecallDoc(statusRecallDoc);
+        return this;
+    }
+
+    public void setStatusRecallDoc(String statusRecallDoc) {
+        this.statusRecallDoc = statusRecallDoc;
+    }
+
+    public UUID getStatusIdRecallDoc() {
+        return this.statusIdRecallDoc;
+    }
+
+    public StepDoc statusIdRecallDoc(UUID statusIdRecallDoc) {
+        this.setStatusIdRecallDoc(statusIdRecallDoc);
+        return this;
+    }
+
+    public void setStatusIdRecallDoc(UUID statusIdRecallDoc) {
+        this.statusIdRecallDoc = statusIdRecallDoc;
+    }
+
+    public Boolean getIsHandleNswRequestEdit() {
+        return this.isHandleNswRequestEdit;
+    }
+
+    public StepDoc isHandleNswRequestEdit(Boolean isHandleNswRequestEdit) {
+        this.setIsHandleNswRequestEdit(isHandleNswRequestEdit);
+        return this;
+    }
+
+    public void setIsHandleNswRequestEdit(Boolean isHandleNswRequestEdit) {
+        this.isHandleNswRequestEdit = isHandleNswRequestEdit;
+    }
+
+    public Double getDeadlineTime() {
+        return this.deadlineTime;
+    }
+
+    public StepDoc deadlineTime(Double deadlineTime) {
+        this.setDeadlineTime(deadlineTime);
+        return this;
+    }
+
+    public void setDeadlineTime(Double deadlineTime) {
+        this.deadlineTime = deadlineTime;
+    }
+
+    public Boolean getIsFinalStep() {
+        return this.isFinalStep;
+    }
+
+    public StepDoc isFinalStep(Boolean isFinalStep) {
+        this.setIsFinalStep(isFinalStep);
+        return this;
+    }
+
+    public void setIsFinalStep(Boolean isFinalStep) {
+        this.isFinalStep = isFinalStep;
+    }
+
+    public Boolean getIsProcessing() {
+        return this.isProcessing;
+    }
+
+    public StepDoc isProcessing(Boolean isProcessing) {
+        this.setIsProcessing(isProcessing);
+        return this;
+    }
+
+    public void setIsProcessing(Boolean isProcessing) {
+        this.isProcessing = isProcessing;
+    }
+
+    public Instant getActiveTime() {
+        return this.activeTime;
+    }
+
+    public StepDoc activeTime(Instant activeTime) {
+        this.setActiveTime(activeTime);
+        return this;
+    }
+
+    public void setActiveTime(Instant activeTime) {
+        this.activeTime = activeTime;
+    }
+
+    public Instant getCompletedTime() {
+        return this.completedTime;
+    }
+
+    public StepDoc completedTime(Instant completedTime) {
+        this.setCompletedTime(completedTime);
+        return this;
+    }
+
+    public void setCompletedTime(Instant completedTime) {
+        this.completedTime = completedTime;
+    }
+
+    public Boolean getIsActionCompleted() {
+        return this.isActionCompleted;
+    }
+
+    public StepDoc isActionCompleted(Boolean isActionCompleted) {
+        this.setIsActionCompleted(isActionCompleted);
+        return this;
+    }
+
+    public void setIsActionCompleted(Boolean isActionCompleted) {
+        this.isActionCompleted = isActionCompleted;
+    }
+
+    public String getExecutedActionName() {
+        return executedActionName;
+    }
+
+    public void setExecutedActionName(String executedActionName) {
+        this.executedActionName = executedActionName;
+    }
+
+    public User getDefaultUser() {
+        return this.defaultUser;
+    }
+
+    public void setDefaultUser(User user) {
+        this.defaultUser = user;
+    }
+
+    public StepDoc defaultUser(User user) {
+        this.setDefaultUser(user);
+        return this;
+    }
+
+    public UserGroup getUserGroup() {
+        return this.userGroup;
+    }
+
+    public void setUserGroup(UserGroup userGroup) {
+        this.userGroup = userGroup;
+    }
+
+    public StepDoc userGroup(UserGroup userGroup) {
+        this.setUserGroup(userGroup);
+        return this;
+    }
+
+    public ProcessDoc getProcessDoc() {
+        return this.processDoc;
+    }
+
+    public void setProcessDoc(ProcessDoc processDoc) {
+        this.processDoc = processDoc;
+    }
+
+    public StepDoc processDoc(ProcessDoc processDoc) {
+        this.setProcessDoc(processDoc);
+        return this;
+    }
+
+    public Set<User> getUserInStepDocs() {
+        return this.userInStepDocs;
+    }
+
+    public void setUserInStepDocs(Set<User> users) {
+        this.userInStepDocs = users;
+    }
+
+    public StepDoc userInStepDocs(Set<User> users) {
+        this.setUserInStepDocs(users);
+        return this;
+    }
+
+    public StepDoc addUserInStepDocs(User user) {
+        this.userInStepDocs.add(user);
+        return this;
+    }
+
+    public StepDoc removeUserInStepDocs(User user) {
+        this.userInStepDocs.remove(user);
+        return this;
+    }
+
+    // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof StepDoc)) {
+            return false;
+        }
+        return getId() != null && getId().equals(((StepDoc) o).getId());
+    }
+
+    @Override
+    public int hashCode() {
+        // see https://vladmihalcea.com/how-to-implement-equals-and-hashcode-using-the-jpa-entity-identifier/
+        return getClass().hashCode();
+    }
+
+    // prettier-ignore
+    @Override
+    public String toString() {
+        return "StepDoc{" +
+            "id=" + getId() +
+            ", name='" + getName() + "'" +
+            ", code='" + getCode() + "'" +
+            ", sttInProcess=" + getSttInProcess() +
+            ", isRefuseNswDoc='" + getIsRefuseNswDoc() + "'" +
+            ", statusRefuseNswDoc='" + getStatusRefuseNswDoc() + "'" +
+            ", statusIdRefuseNswDoc='" + getStatusIdRefuseNswDoc() + "'" +
+            ", isRequestEditNswDoc='" + getIsRequestEditNswDoc() + "'" +
+            ", statusRequestEditNswDoc='" + getStatusRequestEditNswDoc() + "'" +
+            ", statusIdRequestEditNswDoc='" + getStatusIdRequestEditNswDoc() + "'" +
+            ", statusEditAsRequiredNswDoc='" + getStatusEditAsRequiredNswDoc() + "'" +
+            ", statusIdEditAsRequiredNswDoc='" + getStatusIdEditAsRequiredNswDoc() + "'" +
+            ", isReceiveNswDoc='" + getIsReceiveNswDoc() + "'" +
+            ", statusReceiveNswDoc='" + getStatusReceiveNswDoc() + "'" +
+            ", statusIdReceiveNswDoc='" + getStatusIdReceiveNswDoc() + "'" +
+            ", isLicensingNswDoc='" + getIsLicensingNswDoc() + "'" +
+            ", statusLicensingNswDoc='" + getStatusLicensingNswDoc() + "'" +
+            ", statusIdLicensingNswDoc='" + getStatusIdLicensingNswDoc() + "'" +
+            ", isEditLicenseNswDoc='" + getIsEditLicenseNswDoc() + "'" +
+            ", statusEditLicenseNswDoc='" + getStatusEditLicenseNswDoc() + "'" +
+            ", statusIdEditLicenseNswDoc='" + getStatusIdEditLicenseNswDoc() + "'" +
+            ", isRetrieveLicenseNswDoc='" + getIsRetrieveLicenseNswDoc() + "'" +
+            ", statusRetrieveLicenseNswDoc='" + getStatusRetrieveLicenseNswDoc() + "'" +
+            ", statusIdRetrieveLicenseNswDoc='" + getStatusIdRetrieveLicenseNswDoc() + "'" +
+            ", isRefuseDoc='" + getIsRefuseDoc() + "'" +
+            ", statusRefuseDoc='" + getStatusRefuseDoc() + "'" +
+            ", statusIdRefuseDoc='" + getStatusIdRefuseDoc() + "'" +
+            ", isGiveBackDoc='" + getIsGiveBackDoc() + "'" +
+            ", statusGiveBackDoc='" + getStatusGiveBackDoc() + "'" +
+            ", statusIdGiveBackDoc='" + getStatusIdGiveBackDoc() + "'" +
+            ", sttStepGiveBackDoc=" + getSttStepGiveBackDoc() +
+            ", isAcceptDoc='" + getIsAcceptDoc() + "'" +
+            ", statusAcceptDoc='" + getStatusAcceptDoc() + "'" +
+            ", statusIdAcceptDoc='" + getStatusIdAcceptDoc() + "'" +
+            ", isApproveDoc='" + getIsApproveDoc() + "'" +
+            ", statusApproveDoc='" + getStatusApproveDoc() + "'" +
+            ", statusIdApproveDoc='" + getStatusIdApproveDoc() + "'" +
+            ", isAssignmentDoc='" + getIsAssignmentDoc() + "'" +
+            ", statusAssignmentDoc='" + getStatusAssignmentDoc() + "'" +
+            ", statusIdAssignmentDoc='" + getStatusIdAssignmentDoc() + "'" +
+            ", isSignatureDoc='" + getIsSignatureDoc() + "'" +
+            ", statusSignatureDoc='" + getStatusSignatureDoc() + "'" +
+            ", statusIdSignatureDoc='" + getStatusIdSignatureDoc() + "'" +
+            ", isConsultDoc='" + getIsConsultDoc() + "'" +
+            ", statusConsultDoc='" + getStatusConsultDoc() + "'" +
+            ", statusIdConsultDoc='" + getStatusIdConsultDoc() + "'" +
+            ", isPrepareLicenseDoc='" + getIsPrepareLicenseDoc() + "'" +
+            ", statusPrepareLicenseDoc='" + getStatusPrepareLicenseDoc() + "'" +
+            ", statusIdPrepareLicenseDoc='" + getStatusIdPrepareLicenseDoc() + "'" +
+            ", isViewLicenseDoc='" + getIsViewLicenseDoc() + "'" +
+            ", statusViewLicenseDoc='" + getStatusViewLicenseDoc() + "'" +
+            ", statusIdViewLicenseDoc='" + getStatusIdViewLicenseDoc() + "'" +
+            ", isRefuseRequestERLicenseDoc='" + getIsRefuseRequestERLicenseDoc() + "'" +
+            ", statusRefuseRequestERLicenseDoc='" + getStatusRefuseRequestERLicenseDoc() + "'" +
+            ", statusIdRefuseRequestERLicenseDoc='" + getStatusIdRefuseRequestERLicenseDoc() + "'" +
+            ", isExportCVC04='" + getIsExportCVC04() + "'" +
+            ", statusExportCVC04='" + getStatusExportCVC04() + "'" +
+            ", statusIdExportCVC04='" + getStatusIdExportCVC04() + "'" +
+            ", signUserIdExportCVC04='" + getSignUserIdExportCVC04() + "'" +
+            ", signNameExportCVC04='" + getSignNameExportCVC04() + "'" +
+            ", signRankExportCVC04='" + getSignRankExportCVC04() + "'" +
+            ", signDeligateExportCVC04='" + getSignDeligateExportCVC04() + "'" +
+            ", isRecallDoc='" + getIsRecallDoc() + "'" +
+            ", statusRecallDoc='" + getStatusRecallDoc() + "'" +
+            ", statusIdRecallDoc='" + getStatusIdRecallDoc() + "'" +
+            ", isHandleNswRequestEdit='" + getIsHandleNswRequestEdit() + "'" +
+            ", deadlineTime=" + getDeadlineTime() +
+            ", isFinalStep='" + getIsFinalStep() + "'" +
+            ", isProcessing='" + getIsProcessing() + "'" +
+            ", activeTime='" + getActiveTime() + "'" +
+            ", completedTime='" + getCompletedTime() + "'" +
+            ", isActionCompleted='" + getIsActionCompleted() + "'" +
+            "}";
+    }
+}

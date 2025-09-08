@@ -1,0 +1,440 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041316"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "documentation": "thông tin hồ sơ",
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "nswCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "thời gian tiếp nhận hồ sơ",
+      "fieldName": "receiveTime",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "statusName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "statusCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "id trạng thái cũ",
+      "fieldName": "oldStatusId",
+      "fieldType": "UUID"
+    },
+    {
+      "fieldName": "nswStatusName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "nswStatusCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "id trạng thái NSW cũ",
+      "fieldName": "oldNswStatusId",
+      "fieldType": "UUID"
+    },
+    {
+      "fieldName": "documentTypeCode",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "documentTypeName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã số thuế",
+      "fieldName": "taxCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên doanh nghiệp",
+      "fieldName": "companyName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "địa chỉ",
+      "fieldName": "address",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "số điện thoại danh nghiệp",
+      "fieldName": "companyPhoneNumber",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "fax doanh nghiệp",
+      "fieldName": "companyFax",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "email doanh nghiệp",
+      "fieldName": "companyEmail",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã tỉnh thành địa chỉ trụ sở chính",
+      "fieldName": "provinceCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên tỉnh thành địa chỉ trụ sở chính",
+      "fieldName": "provinceName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã quận huyện địa chỉ trụ sở chính",
+      "fieldName": "districtCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên quận huyện địa chỉ trụ sở chính",
+      "fieldName": "districtName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã phường xã địa chỉ trụ sở chính",
+      "fieldName": "wardCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên phưỡng xã địa chỉ trụ sở chính",
+      "fieldName": "wardName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên người đại diện",
+      "fieldName": "representativeName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên người liên hệ",
+      "fieldName": "contactName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "email người liên hệ",
+      "fieldName": "contactEmail",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "số điện thoại người liên hệ",
+      "fieldName": "contactPhoneNumber",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "số giấy chứng nhận đăng ký kinh doanh",
+      "fieldName": "certBussinessRegistryNumber",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "nơi cấp giấy chứng nhận đăng ký kinh doanh",
+      "fieldName": "certBussinessRegistryIssuedBy",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "ngày cấp giấy chứng nhận đăng ký kinh doanh",
+      "fieldName": "certBussinessRegistryIssuedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "loại hình",
+      "fieldName": "loaiHinh",
+      "fieldType": "LoaiHinhEnum",
+      "fieldValues": "SanXuat,KinhDoanh,SuDung,SanXuatVaKinhDoanh"
+    },
+    {
+      "documentation": "địa chỉ cơ sở sản xuất",
+      "fieldName": "productionAddress",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "số điện thoại sản xuất",
+      "fieldName": "productionPhoneNumber",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "fax sản xuất",
+      "fieldName": "productionFax",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "email sản xuất",
+      "fieldName": "productionEmail",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã tỉnh thành địa chỉ cơ sở sản xuất",
+      "fieldName": "productionProvinceCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên tỉnh thành địa chỉ cơ sở sản xuất",
+      "fieldName": "productionProvinceName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã quận huyện địa chỉ cơ sở sản xuất",
+      "fieldName": "productionDistrictCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên quận huyện địa chỉ cơ sở sản xuất",
+      "fieldName": "productionDistrictName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã phường xã địa chỉ cơ sở sản xuất",
+      "fieldName": "productionWardCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên phưỡng xã địa chỉ cơ sở sản xuất",
+      "fieldName": "productionWardName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mục đích",
+      "fieldName": "purpose",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "thời gian xuất nhập khẩu từ",
+      "fieldName": "imExportStartDate",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "thời gian xuất nhập khẩu đến",
+      "fieldName": "imExportEndDate",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "số lần thực hiện",
+      "fieldName": "imExportNumberOfTimes",
+      "fieldType": "Integer"
+    },
+    {
+      "documentation": "hình thức hồ sơ (hồ sơ cấp mới/hồ sơ gia hạn)",
+      "fieldName": "hinhThuc",
+      "fieldType": "HinhThucHoSoEnum",
+      "fieldValues": "XuatKhau,NhapKhau"
+    },
+    {
+      "documentation": "loại hồ sơ (xuất khẩu/nhập khẩu)",
+      "fieldName": "loaiHoSo",
+      "fieldType": "LoaiHoSoEnum",
+      "fieldValues": "HoSoCapMoi,HoSoGiaHan"
+    },
+    {
+      "documentation": "số giấy phép đã cấp",
+      "fieldName": "licensedNumber",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "lý do gia hạn",
+      "fieldName": "extensionReason",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "loại giấy tờ mua bán",
+      "fieldName": "loaiGiayToMuaBan",
+      "fieldType": "LoaiGiayToMuaBanEnum",
+      "fieldValues": "HopDong,HoaDon,ThoaThuanMuaBan,DonDatHang"
+    },
+    {
+      "documentation": "số hợp đồng, hóa đơn, thỏa thuận, ...",
+      "fieldName": "contractNumber",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "ngày hợp đồng, hóa đơn, thỏa thuận mua bán, ...",
+      "fieldName": "contractSignedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "công ty xuất nhập khẩu",
+      "fieldName": "contractCompanyName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "thời gian hoàn thành xử lý",
+      "fieldName": "completedTime",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "cờ đánh dấu hồ sơ đã hoàn thành hay chưa",
+      "fieldName": "isCompleted",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ đánh dấu hồ sơ đã cấp phép hay chưa",
+      "fieldName": "isLicensed",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ đánh dấu hồ sơ đã điều chỉnh giấy phép chưa",
+      "fieldName": "isEditLicense",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ đánh dấu hồ sơ hồ sơ đã thu hồi giấy phép hay chưa",
+      "fieldName": "isRetrieveLicense",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ đánh dấu hồ cơ có đang có yêu cầu chỉnh sửa từ DN hay không",
+      "fieldName": "isNswRequestEdit",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ đánh dấu hồ sơ có đang có yêu cầu xin rút từ DN hay không",
+      "fieldName": "isNswRecall",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "số thứ tự của bước hiện tại",
+      "fieldName": "stepStt",
+      "fieldType": "Integer"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "Document",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "processDoc",
+      "relationshipName": "processDoc",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "license",
+      "relationshipName": "license",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "documentBorderGate",
+      "relationshipName": "borderGateList",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "documentCustomFormality",
+      "relationshipName": "customFormalityList",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "documentVehicle",
+      "relationshipName": "vehicleList",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "documentType",
+      "relationshipName": "documentType",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "status",
+      "relationshipName": "status",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "nswStatus",
+      "relationshipName": "nswStatus",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "province",
+      "relationshipName": "province",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "district",
+      "relationshipName": "district",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "ward",
+      "relationshipName": "ward",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "province",
+      "relationshipName": "productionProvince",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "district",
+      "relationshipName": "productionDistrict",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "ward",
+      "relationshipName": "productionWard",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "drugPrecursor",
+      "otherEntityRelationshipName": "document",
+      "relationshipName": "drugPrecursorList",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "documentAttachment",
+      "otherEntityRelationshipName": "document",
+      "relationshipName": "docAttachmentList",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "stepDoc",
+      "otherEntityRelationshipName": "document",
+      "relationshipName": "stepDocs",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "documentHistory",
+      "otherEntityRelationshipName": "document",
+      "relationshipName": "histories",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

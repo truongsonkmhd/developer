@@ -1,0 +1,37 @@
+{
+  "annotations": {
+    "changelogDate": "20240527064733"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "danh sách thủ tục hải quan trong Document",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "documentation": "số thứ tự (1,2,3,...) trên hồ sơ",
+      "fieldName": "stt",
+      "fieldType": "Integer"
+    },
+    {
+      "documentation": "mã thủ tục Hải Quan",
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên thủ tục Hải Quan",
+      "fieldName": "code",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "DocumentCustomFormality",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,120 @@
+<div class="w-full">
+    <div class="flex justify-end">
+        <button mat-icon-button (click)="closeDialog()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <div class="text-center text-2xl font-bold">
+        {{ "select_user" | transloco | capitalize }}
+    </div>
+    <div class="w-full grid grid-cols-12 gap-4">
+        <mat-form-field class="fuse-mat-dense col-span-10">
+            <input
+                type="text"
+                matInput
+                maxlength="255"
+                [placeholder]="'search' | transloco | capitalize"
+                [formControl]="searchCtrl"
+            />
+        </mat-form-field>
+        <button
+            mat-flat-button
+            class="rounded col-span-2"
+            color="primary"
+            (click)="btnSearch()"
+        >
+            {{ "search" | transloco | capitalize }}
+        </button>
+    </div>
+    <div class="my-2 w-full overflow-hidden">
+        <table mat-table [dataSource]="dataSource">
+            <ng-container matColumnDef="select">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "select" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let row">
+                    <div *ngIf="data && data.isSingle; else multiple">
+                        <mat-radio-button
+                            (click)="$event.stopPropagation()"
+                            (change)="$event ? clickSelectUser(row) : null"
+                            [checked]="selection.isSelected(row.id)"
+                        ></mat-radio-button>
+                    </div>
+                    <ng-template #multiple>
+                        <mat-checkbox
+                            (click)="$event.stopPropagation()"
+                            (change)="$event ? clickSelectUser(row) : null"
+                            [checked]="selection.isSelected(row.id)"
+                        ></mat-checkbox>
+                    </ng-template>
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="fullname">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "fullName" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let row">
+                    {{ row.fullName }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="userName">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "userName" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let row">
+                    {{ row.userName }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="phoneNumber">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "phoneNumber" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let row">
+                    {{ row.phoneNumber }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="email">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "email" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let row">
+                    {{ row.email }}
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumn"></tr>
+            <tr
+                mat-row
+                *matRowDef="let row; columns: displayedColumn"
+                (click)="selection.toggle(row.id)"
+            ></tr>
+        </table>
+        <mat-paginator
+            [showFirstLastButtons]="true"
+            [length]="length"
+            [hidePageSize]="true"
+            [pageSize]="10"
+            [pageSizeOptions]="[10]"
+            (page)="getUsers($event)"
+        >
+        </mat-paginator>
+    </div>
+    <div class="my-2 flex justify-end gap-4">
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="btnSave()"
+            class="rounded"
+        >
+            {{ "save" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="warn"
+            (click)="closeDialog()"
+            class="rounded"
+        >
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>

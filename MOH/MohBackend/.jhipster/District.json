@@ -1,0 +1,52 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041321"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "danh mục quận huyện",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "documentation": "số thứ tự (1,2,3, ...)",
+      "fieldName": "stt",
+      "fieldType": "Integer"
+    },
+    {
+      "documentation": "tên tỉnh thành phố",
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã tỉnh thành phố",
+      "fieldName": "code",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "District",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "province",
+      "otherEntityRelationshipName": "districts",
+      "relationshipName": "province",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "ward",
+      "otherEntityRelationshipName": "district",
+      "relationshipName": "wards",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,146 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041333"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "thông tin hóa chất trên giấy phép",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "stt trong license",
+      "fieldName": "stt",
+      "fieldType": "Integer"
+    },
+    {
+      "documentation": "mã CAS",
+      "fieldName": "casCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã HS",
+      "fieldName": "hsCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã HS hỗn hợp",
+      "fieldName": "hsCodeMix",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên tiếng Việt",
+      "fieldName": "vietNameseName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên tiếng Anh",
+      "fieldName": "englishName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên IUPAC (tên khoa học)",
+      "fieldName": "iupacName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên hàng hóa (tên thương mại)",
+      "fieldName": "traceName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "công thức hóa học",
+      "fieldName": "formulaChemical",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "hàm lượng",
+      "fieldName": "concentration",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "trạng  thái",
+      "fieldName": "stastus",
+      "fieldType": "TrangThaiTienChatEnum",
+      "fieldValues": "Ran,Longg,Khi"
+    },
+    {
+      "documentation": "số lượng",
+      "fieldName": "quantity",
+      "fieldType": "Double"
+    },
+    {
+      "documentation": "số lượng hải quan",
+      "fieldName": "customQuantity",
+      "fieldType": "Double"
+    },
+    {
+      "documentation": "số lượng còn lại",
+      "fieldName": "remainingQuantity",
+      "fieldType": "Double"
+    },
+    {
+      "documentation": "tên đơn vị tính số lượng",
+      "fieldName": "quantityUnitName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã đơn vị tính số lượng",
+      "fieldName": "quantityUnitCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mô tả hàng hóa",
+      "fieldName": "describe",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên nước xuất xứ",
+      "fieldName": "originCountryName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã nước xuất xứ",
+      "fieldName": "originCountryCode",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "LicenseDrugPrecursor",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "license",
+      "otherEntityRelationshipName": "drugPrecursorList",
+      "relationshipName": "license",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "quantityUnit",
+      "relationshipName": "quantityUnit",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "originCountry",
+      "relationshipName": "originCountry",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

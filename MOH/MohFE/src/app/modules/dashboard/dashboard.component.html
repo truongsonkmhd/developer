@@ -1,0 +1,366 @@
+<div class="w-full p-4">
+    <!-- <div class="w-full">
+        <input type="file" name="" id="" (change)="eventUpload($event)" />
+        <button mat-flat-button color="primary" (click)="btnConvertToBase64()">
+            Click to show
+        </button>
+    </div> -->
+    <div class="mb-4">
+        <div class="text-2xl font-bold">
+            {{ "tongQuan" | transloco | capitalize }}
+        </div>
+        <div
+            class="w-full p-4 border border-gray-300 rounded-3xl bg-[#f1f5f9] shadow-md dark:bg-black"
+        >
+            <div class="w-full">
+                <div class="w-full">
+                    <form [formGroup]="searchForm" class="w-full">
+                        <div
+                            class="gap-4 items-center grid grid-cols-4 sm:grid-cols-12 md:grid-cols-12"
+                        >
+                            <div
+                                class="w-full col-span-11 grid grid-cols-4 sm:grid-cols-12 md:grid-cols-12 gap-4"
+                            >
+                                <mat-form-field
+                                    class="fuse-mat-dense w-full col-span-6"
+                                    floatLabel="always"
+                                >
+                                    <mat-label
+                                        >{{
+                                            "ngayTiepNhan"
+                                                | transloco
+                                                | capitalize
+                                        }}:
+                                        {{
+                                            "tuNgay" | transloco | capitalize
+                                        }}</mat-label
+                                    >
+                                    <input
+                                        matInput
+                                        type="text"
+                                        placeholder="DD/MM/YYYY"
+                                        formControlName="receiveTime"
+                                        [matDatepicker]="ngayBatDau"
+                                        (blur)="
+                                            blurDate(
+                                                $event,
+                                                'searchForm',
+                                                'receiveTime',
+                                                'arrStringFormat'
+                                            )
+                                        "
+                                    />
+                                    <mat-datepicker-toggle
+                                        matSuffix
+                                        [for]="ngayBatDau"
+                                    ></mat-datepicker-toggle>
+                                    <mat-datepicker
+                                        #ngayBatDau
+                                        (closed)="
+                                            blurDate(
+                                                $event,
+                                                'searchForm',
+                                                'receiveTime',
+                                                'arrStringFormat'
+                                            )
+                                        "
+                                    ></mat-datepicker>
+                                </mat-form-field>
+
+                                <mat-form-field
+                                    class="fuse-mat-dense w-full col-span-6"
+                                    floatLabel="always"
+                                >
+                                    <mat-label>{{
+                                        "denNgay" | transloco | capitalize
+                                    }}</mat-label>
+                                    <input
+                                        matInput
+                                        type="text"
+                                        placeholder="DD/MM/YYYY"
+                                        formControlName="receiveTime_End"
+                                        [matDatepicker]="ngayKetThuc"
+                                        (blur)="
+                                            blurDate(
+                                                $event,
+                                                'searchForm',
+                                                'receiveTime_End',
+                                                'arrStringFormat'
+                                            )
+                                        "
+                                    />
+                                    <mat-datepicker-toggle
+                                        matSuffix
+                                        [for]="ngayKetThuc"
+                                    ></mat-datepicker-toggle>
+                                    <mat-datepicker
+                                        #ngayKetThuc
+                                        (closed)="
+                                            blurDate(
+                                                $event,
+                                                'searchForm',
+                                                'receiveTime_End',
+                                                'arrStringFormat'
+                                            )
+                                        "
+                                    ></mat-datepicker>
+                                </mat-form-field>
+                            </div>
+                            <button
+                                mat-flat-button
+                                color="primary"
+                                (click)="btnCount()"
+                                class="rounded col-span-1 flex items-center mt-1"
+                            >
+                                <span class="py-2 px-4">
+                                    {{ "search" | transloco | capitalize }}
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div
+                class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6 w-full min-w-0 mt-4"
+            >
+                <div
+                    class="flex flex-col flex-auto p-4 bg-card shadow rounded-2xl overflow-hidden cursor-pointer"
+                    (click)="btnGoToCanXuLy()"
+                >
+                    <div class="flex items-start justify-between">
+                        <div
+                            class="text-lg font-medium tracking-tight leading-6 truncate"
+                        >
+                            {{ "canXuLy" | transloco | capitalize }}
+                        </div>
+                        <div class="ml-2 -mt-2 -mr-3">
+                            <mat-icon svgIcon="feather:arrow-right"></mat-icon>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center mt-2">
+                        <div
+                            class="text-7xl sm:text-4xl font-bold tracking-tight leading-none text-blue-500"
+                        >
+                            {{ countCanXuLy }}
+                        </div>
+                        <div
+                            class="text-lg font-medium text-blue-600 dark:text-blue-500"
+                        >
+                            {{ "hoSo" | transloco | capitalize }}
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col flex-auto p-4 bg-card shadow rounded-2xl overflow-hidden cursor-pointer"
+                    (click)="btnGoToDaCapPhep()"
+                >
+                    <div class="flex items-start justify-between">
+                        <div
+                            class="text-lg font-medium tracking-tight leading-6 truncate"
+                        >
+                            {{ "daCapPhep" | transloco | capitalize }}
+                        </div>
+                        <div class="ml-2 -mt-2 -mr-3">
+                            <mat-icon svgIcon="feather:arrow-right"></mat-icon>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center mt-2">
+                        <div
+                            class="text-7xl sm:text-4xl font-bold tracking-tight leading-none text-green-500"
+                        >
+                            {{ countDaCapPhep }}
+                        </div>
+                        <div
+                            class="text-lg font-medium text-green-600 dark:text-green-500"
+                        >
+                            {{ "hoSo" | transloco | capitalize }}
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col flex-auto p-4 bg-card shadow rounded-2xl overflow-hidden cursor-pointer"
+                    (click)="btnGoToXuLyDieuChinh()"
+                >
+                    <div class="flex items-start justify-between">
+                        <div
+                            class="text-lg font-medium tracking-tight leading-6 truncate"
+                        >
+                            {{ "dieuChinh" | transloco | capitalize }}
+                        </div>
+                        <div class="ml-2 -mt-2 -mr-3">
+                            <mat-icon svgIcon="feather:arrow-right"></mat-icon>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center mt-2">
+                        <div
+                            class="text-7xl sm:text-4xl font-bold tracking-tight leading-none text-accent-500"
+                        >
+                            {{ countXuLyDieuChinh }}
+                        </div>
+                        <div
+                            class="text-lg font-medium text-accent-600 dark:text-accent-500"
+                        >
+                            {{ "hoSo" | transloco | capitalize }}
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col flex-auto p-4 bg-card shadow rounded-2xl overflow-hidden cursor-pointer"
+                    (click)="btnGoToXuLyThuHoi()"
+                >
+                    <div class="flex items-start justify-between">
+                        <div
+                            class="text-lg font-medium tracking-tight leading-6 truncate"
+                        >
+                            {{ "thuHoi" | transloco | capitalize }}
+                        </div>
+                        <div class="ml-2 -mt-2 -mr-3">
+                            <mat-icon svgIcon="feather:arrow-right"></mat-icon>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center mt-2">
+                        <div
+                            class="text-7xl sm:text-4xl font-bold tracking-tight leading-none text-purple-500"
+                        >
+                            {{ countXuLyThuHoi }}
+                        </div>
+                        <div
+                            class="text-lg font-medium text-purple-600 dark:text-purple-500"
+                        >
+                            {{ "hoSo" | transloco | capitalize }}
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-col flex-auto p-4 bg-card shadow rounded-2xl overflow-hidden cursor-pointer"
+                    (click)="btnGoToTraCuu()"
+                >
+                    <div class="flex items-start justify-between">
+                        <div
+                            class="text-lg font-medium tracking-tight leading-6 truncate"
+                        >
+                            {{ "tatCa" | transloco | capitalize }}
+                        </div>
+                        <div class="ml-2 -mt-2 -mr-3">
+                            <mat-icon svgIcon="feather:arrow-right"></mat-icon>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center mt-2">
+                        <div
+                            class="text-7xl sm:text-4xl font-bold tracking-tight leading-none text-amber-500"
+                        >
+                            {{ countAll }}
+                        </div>
+                        <div
+                            class="text-lg font-medium text-amber-600 dark:text-amber-500"
+                        >
+                            {{ "hoSo" | transloco | capitalize }}
+                        </div>
+                    </div>
+                </div>
+                <!-- <div
+                    class="flex flex-col flex-auto p-6 bg-card shadow rounded-2xl overflow-hidden cursor-pointer"
+                    (click)="btnGoToTheoDoi()"
+                >
+                    <div class="flex items-start justify-between">
+                        <div
+                            class="text-lg font-medium tracking-tight leading-6 truncate"
+                        >
+                            {{ "theoDoi" | transloco | capitalize }}
+                        </div>
+                        <div class="ml-2 -mt-2 -mr-3">
+                            <mat-icon svgIcon="feather:arrow-right"></mat-icon>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center mt-2">
+                        <div
+                            class="text-7xl sm:text-4xl font-bold tracking-tight leading-none text-amber-500"
+                        >
+                            {{ countTheoDoi }}
+                        </div>
+                        <div
+                            class="text-lg font-medium text-amber-600 dark:text-amber-500"
+                        >
+                            {{ "hoSo" | transloco | capitalize }}
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+    <div class="mb-4 dark:bg-black">
+        <div class="text-2xl font-bold flex gap-2">
+            <button
+                mat-flat-button
+                [ngClass]="{ 'text-primary bg-primary-100': isShowCompany }"
+                (click)="btnClickToCompany()"
+                class="rounded"
+            >
+                {{ "dashboardDoanhNghiep" | transloco | capitalize }}
+            </button>
+            <button
+                mat-flat-button
+                [ngClass]="{ 'text-primary bg-primary-100': !isShowCompany }"
+                (click)="btnClickToTienChat()"
+                class="rounded"
+            >
+                {{ "dashboardTienChat" | transloco | capitalize }}
+            </button>
+        </div>
+        <div
+            class="p-4 border border-gray-300 rounded-3xl bg-[#f1f5f9] shadow-md dark:bg-black"
+        >
+            <ng-container
+                *ngIf="isShowCompany; else showTienChat"
+                [ngTemplateOutlet]="showCompany"
+            ></ng-container>
+
+            <ng-template #showCompany>
+                <app-danh-sach-doanh-nghiep></app-danh-sach-doanh-nghiep>
+            </ng-template>
+            <ng-template #showTienChat>
+                <app-danh-sach-tien-chat></app-danh-sach-tien-chat>
+            </ng-template>
+        </div>
+    </div>
+    <div class="w-full hidden">
+        <div class="w-full my-4 p-5">
+            <div class="w-full border p-4">
+                <div class="flex gap-4">
+                    <mat-form-field class="fuse-mat-dense w-full">
+                        <input
+                            matInput
+                            [matDatepicker]="startDate"
+                            [formControl]="startDateCtrl"
+                        />
+                        <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="startDate"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #startDate></mat-datepicker>
+                    </mat-form-field>
+                    <mat-form-field class="fuse-mat-dense w-full">
+                        <input
+                            matInput
+                            [matDatepicker]="endDate"
+                            [formControl]="endDateCtrl"
+                        />
+                        <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="endDate"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #endDate></mat-datepicker>
+                    </mat-form-field>
+                    <button
+                        mat-flat-button
+                        color="primary"
+                        (click)="btnProcessWeek()"
+                    >
+                        Process
+                    </button>
+                </div>
+                <div>số tuần: {{ numberWeek }}</div>
+            </div>
+        </div>
+    </div>
+</div>

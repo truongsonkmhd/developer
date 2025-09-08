@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Đã Rút Hồ Sơ",
+    "code": "WITHDRAW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Đang Yêu Cầu Rút",
+    "code": "NSW_REQUESTING_WITHDRAW"
+  },
+  {
+    "name": "Hồ Sơ Đang Yêu Cầu Chỉnh Sửa",
+    "code": "NSW_REQUESTING_EDIT"
+  },
+  {
+    "name": "Hồ Sơ Chờ Duyệt",
+    "code": "WAIT_FOR_APPROVE"
+  },
+  {
+    "name": "Hồ Sơ Bị Từ Chối",
+    "code": "REFUSE_NSW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Cần Bổ Sung Thông Tin",
+    "code": "REQUEST_EDIT_NSW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Đang Xử Lý",
+    "code": "RECEIVE_NSW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Được Cấp Giấy Phép",
+    "code": "LICENSING_NSW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Điều Chỉnh Giấy Phép",
+    "code": "EDIT_LICENSE_NSW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Đã Thu Hồi",
+    "code": "RETRIEVE_LICENSE_NSW_DOC"
+  },
+  {
+    "name": "Xác Nhận Đã Thanh Toán",
+    "code": "ACCEPT_PAYMENT_RESULT_NSW_DOC"
+  },
+  {
+    "name": "Đề Nghị Doanh Nghiệp Kiểm Tra Lại Thanh Toán",
+    "code": "REFUSE_PAYMENT_RESULT_NSW_DOC"
+  },
+  {
+    "name": "Đã Gửi Kết Quả",
+    "code": "SEND_RESULT_NSW_DOC"
+  },
+  {
+    "name": "Đã Ký Số",
+    "code": "SIGNATURE"
+  },
+  {
+    "name": "Phê Duyệt Kết Quả Thẩm Xét Hồ Sơ",
+    "code": "APPROVE_APPRAISE_DOC"
+  },
+  {
+    "name": "Yêu cầu khắc phục",
+    "code": "REMEDY_REQUEST"
+  }
+]

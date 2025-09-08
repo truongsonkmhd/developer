@@ -1,0 +1,342 @@
+<div class="w-full px-2">
+    <div class="flex">
+        <div class="w-full">
+            <div *ngIf="!editMode">
+                <p class="py-4 text-xl font-bold text-center">
+                    {{ "thongTinNguoiDung" | transloco | capitalize }}
+                </p>
+            </div>
+            <div *ngIf="editMode">
+                <p class="py-4 text-xl font-bold text-center">
+                    <span *ngIf="user?.id; else themMoi">
+                        {{ "chinhSuaNguoiDung" | transloco | capitalize }}
+                    </span>
+                    <ng-template #themMoi>
+                        <span>
+                            {{ "themMoiNguoiDung" | transloco | capitalize }}
+                        </span>
+                    </ng-template>
+                </p>
+            </div>
+        </div>
+        <button
+            mat-icon-button
+            (click)="closeDrawer()"
+            [matTooltip]="'Close'"
+            [routerLink]="['../']"
+        >
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <ng-container *ngIf="!editMode">
+        <mat-tab-group>
+            <mat-tab [label]="'thongTinCaNhan' | transloco | capitalize">
+                <div class="w-full">
+                    <form action="" [formGroup]="userForm">
+                        <div class="flex gap-2">
+                            <mat-form-field class="w-full fuse-mat-dense">
+                                <mat-label class="text-black">{{
+                                    "userName" | transloco | capitalize
+                                }}</mat-label>
+                                <input
+                                    type="text"
+                                    matInput
+                                    formControlName="userName"
+                                    readonly
+                                />
+                            </mat-form-field>
+                            <mat-form-field class="w-full fuse-mat-dense">
+                                <mat-label class="text-black">{{
+                                    "fullName" | transloco | capitalize
+                                }}</mat-label>
+                                <input
+                                    type="text"
+                                    matInput
+                                    formControlName="fullName"
+                                    readonly
+                                />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex gap-2">
+                            <mat-form-field class="fuse-mat-dense w-full">
+                                <mat-label class="text-black">{{
+                                    "phoneNumber" | transloco | capitalize
+                                }}</mat-label>
+                                <input
+                                    type="text"
+                                    matInput
+                                    formControlName="phoneNumber"
+                                    readonly
+                                />
+                            </mat-form-field>
+                            <mat-form-field class="w-full fuse-mat-dense">
+                                <mat-label class="text-black">{{
+                                    "email" | transloco | capitalize
+                                }}</mat-label>
+                                <input
+                                    type="text"
+                                    matInput
+                                    formControlName="email"
+                                    readonly
+                                />
+                            </mat-form-field>
+                        </div>
+                        <div class="flex gap-2">
+                            <mat-form-field class="fuse-mat-dense w-full">
+                                <mat-label class="text-black">
+                                    {{ "roles" | transloco | capitalize }}
+                                </mat-label>
+                                <mat-select multiple formControlName="roles">
+                                    <mat-option
+                                        disabled
+                                        *ngFor="let item of this.roles"
+                                        [value]="item.id"
+                                    >
+                                        {{ item.name }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field class="fuse-mat-dense w-full">
+                                <mat-label class="text-black">
+                                    {{ "chucDanh" | transloco | capitalize }}
+                                </mat-label>
+                                <mat-select formControlName="rank">
+                                    <mat-option
+                                        disabled
+                                        *ngFor="let item of ranks"
+                                        [value]="item.id"
+                                    >
+                                        {{ item.name }}</mat-option
+                                    >
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+                    </form>
+                </div>
+            </mat-tab>
+            <mat-tab [label]="'thongTinKySo' | transloco | capitalize">
+                <div class="w-full">
+                    <div
+                        class="w-full flex justify-center"
+                        *ngIf="resizedImageBase64"
+                    >
+                        <img
+                            [src]="resizedImageBase64"
+                            alt="Resized Image"
+                            [style.width.px]="resizeWidth"
+                            [style.height.px]="resizeHeight"
+                        />
+                    </div>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+        <div class="flex items-center justify-end ml-auto mb-1 gap-2">
+            <button
+                mat-flat-button
+                (click)="toggleEditMode()"
+                color="primary"
+                class="rounded"
+            >
+                {{ "edit" | transloco | capitalize }}
+            </button>
+            <button
+                mat-flat-button
+                color="warn"
+                [routerLink]="['../']"
+                (click)="closeDrawer()"
+                class="rounded"
+            >
+                {{ "close" | transloco | capitalize }}
+            </button>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="editMode">
+        <mat-tab-group>
+            <mat-tab [label]="'thongTinCaNhan' | transloco | capitalize">
+                <div
+                    class="relative flex flex-col flex-auto items-center p-6 pt-0 sm:p-12 sm:pt-0"
+                >
+                    <div class="w-full">
+                        <form action="" [formGroup]="userForm">
+                            <div class="flex gap-2">
+                                <mat-form-field class="w-full fuse-mat-dense">
+                                    <mat-label class="text-black">{{
+                                        "userName" | transloco | capitalize
+                                    }}</mat-label>
+                                    <input
+                                        type="text"
+                                        matInput
+                                        formControlName="userName"
+                                        [readonly]="user?.id"
+                                    />
+                                </mat-form-field>
+                                <mat-form-field class="w-full fuse-mat-dense">
+                                    <mat-label class="text-black">{{
+                                        "fullName" | transloco | capitalize
+                                    }}</mat-label>
+                                    <input
+                                        type="text"
+                                        matInput
+                                        formControlName="fullName"
+                                        [maxLength]="255"
+                                    />
+                                </mat-form-field>
+                            </div>
+                            <div class="flex gap-2">
+                                <mat-form-field class="fuse-mat-dense w-full">
+                                    <mat-label class="text-black">{{
+                                        "phoneNumber" | transloco | capitalize
+                                    }}</mat-label>
+                                    <input
+                                        type="text"
+                                        matInput
+                                        formControlName="phoneNumber"
+                                        [maxLength]="255"
+                                    />
+                                </mat-form-field>
+                                <mat-form-field class="w-full fuse-mat-dense">
+                                    <mat-label class="text-black">{{
+                                        "email" | transloco | capitalize
+                                    }}</mat-label>
+                                    <input
+                                        type="text"
+                                        matInput
+                                        formControlName="email"
+                                        [maxLength]="255"
+                                    />
+                                </mat-form-field>
+                            </div>
+                            <div class="flex gap-2">
+                                <mat-form-field class="fuse-mat-dense w-full">
+                                    <mat-label class="text-black">
+                                        {{ "roles" | transloco | capitalize }}
+                                    </mat-label>
+                                    <mat-select
+                                        formControlName="roles"
+                                        multiple
+                                    >
+                                        <mat-option
+                                            *ngFor="let item of roles"
+                                            [value]="item.id"
+                                        >
+                                            {{ item.name }}</mat-option
+                                        >
+                                    </mat-select>
+                                </mat-form-field>
+                                <mat-form-field class="fuse-mat-dense w-full">
+                                    <mat-label class="text-black">
+                                        {{
+                                            "chucDanh" | transloco | capitalize
+                                        }}
+                                    </mat-label>
+                                    <mat-select formControlName="rank">
+                                        <mat-option
+                                            *ngFor="let item of ranks"
+                                            [value]="item.id"
+                                        >
+                                            {{ item.name }}</mat-option
+                                        >
+                                    </mat-select>
+                                </mat-form-field>
+                            </div>
+                        </form>
+                    </div>
+                    <div
+                        class="flex w-full items-center mb-1 gap-2 justify-between mt-4"
+                    >
+                        <!-- <button
+                    mat-flat-button
+                    color="warn"
+                    *ngIf="user?.id"
+                    (click)="clickToDelete(user)"
+                >
+                    {{ "delete" | transloco | capitalize }}
+                </button> -->
+                        <div class="ml-auto flex gap-2">
+                            <button
+                                mat-flat-button
+                                color="primary"
+                                (click)="btnSave()"
+                                class="rounded"
+                            >
+                                {{ "save" | transloco | capitalize }}
+                            </button>
+                            <button
+                                mat-flat-button
+                                color="warn"
+                                [routerLink]="['../']"
+                                (click)="closeDrawer()"
+                                class="rounded"
+                            >
+                                {{ "close" | transloco | capitalize }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab [label]="'thongTinKySo' | transloco | capitalize">
+                <div class="w-full">
+                    <div class="flex gap-2 items-center">
+                        <input
+                            #inputFile
+                            type="file"
+                            (change)="onFileSelected($event)"
+                            aria-label="Chọn ảnh ký"
+                            [accept]="'image/png'"
+                        />
+                        <button
+                            mat-icon-button
+                            *ngIf="isUploading"
+                            (click)="clearSignFile()"
+                        >
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    </div>
+                    <div class="w-full" *ngIf="resizedImageBase64">
+                        <mat-slider class="w-full" min="10" max="150" step="1">
+                            <input
+                                matSliderThumb
+                                (input)="sliderChange($event)"
+                                [value]="'100'"
+                            />
+                        </mat-slider>
+                        <img
+                            #imgRef
+                            [src]="resizedImageBase64"
+                            alt="Resized Image"
+                            [style.width.px]="resizeWidth"
+                            [style.height.px]="resizeHeight"
+                        />
+                    </div>
+                </div>
+                <div class="ml-auto flex gap-2 mt-4 justify-end">
+                    <button
+                        mat-flat-button
+                        color="primary"
+                        (click)="btnXemTruocChuKySo()"
+                        class="rounded"
+                    >
+                        {{ "view" | transloco | capitalize }}
+                    </button>
+                    <button
+                        mat-flat-button
+                        color="primary"
+                        (click)="btnSaveSignatureInfo()"
+                        class="rounded"
+                    >
+                        {{ "save" | transloco | capitalize }}
+                    </button>
+                    <button
+                        mat-flat-button
+                        color="warn"
+                        [routerLink]="['../']"
+                        (click)="closeDrawer()"
+                        class="rounded"
+                    >
+                        {{ "close" | transloco | capitalize }}
+                    </button>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </ng-container>
+</div>

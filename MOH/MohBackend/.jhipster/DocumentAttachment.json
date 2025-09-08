@@ -1,0 +1,72 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041318"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "chứng từ đính kèm",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "documentation": "tên tệp tên",
+      "fieldName": "fileName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "đuôi file",
+      "fieldName": "extension",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "stt trong document",
+      "fieldName": "stt",
+      "fieldType": "Integer"
+    },
+    {
+      "documentation": "nội dung file dạng Bas64",
+      "fieldName": "fileBase64Content",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "documentation": "đường dẫn file",
+      "fieldName": "link",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tên loại chứng từ đính kèm",
+      "fieldName": "docAttachmentTypeName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã loại chứng từ đính kèm",
+      "fieldName": "docAttachmentTypeCode",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "DocumentAttachment",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "document",
+      "otherEntityRelationshipName": "docAttachmentList",
+      "relationshipName": "document",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "documentAttachmentType",
+      "relationshipName": "docAttachmentType",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

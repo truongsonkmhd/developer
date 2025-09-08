@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Đã Rút Hồ Sơ",
+    "code": "WITHDRAW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Đang Yêu Cầu Rút",
+    "code": "NSW_REQUESTING_WITHDRAW"
+  },
+  {
+    "name": "Hồ Sơ Đang Yêu Cầu Chỉnh Sửa",
+    "code": "NSW_REQUESTING_EDIT"
+  },
+  {
+    "name": "Hồ Sơ Chờ Duyệt",
+    "code": "WAIT_FOR_APPROVE"
+  },
+  {
+    "name": "Hồ Sơ Bị Từ Chối",
+    "code": "REFUSE_NSW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Cần Bổ Sung Thông Tin",
+    "code": "REQUEST_EDIT_NSW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Đang Xử Lý",
+    "code": "RECEIVE_NSW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Được Cấp Giấy Phép",
+    "code": "LICENSING_NSW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Điều Chỉnh Giấy Phép",
+    "code": "EDIT_LICENSE_NSW_DOC"
+  },
+  {
+    "name": "Hồ Sơ Đã Thu Hồi",
+    "code": "RETRIEVE_LICENSE_NSW_DOC"
+  },
+  {
+    "code": "PENDING_DOCUMENT_CORRECTION",
+    "name": "Chờ khắc phục"
+  }
+]

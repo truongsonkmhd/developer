@@ -1,0 +1,61 @@
+<div class="w-full px-2">
+    <div class="flex">
+        <div class="w-full text-center">
+            <p class="py-4 text-xl font-bold text-center">
+                {{ "themMoiTrangThai" | transloco | capitalize }}
+            </p>
+        </div>
+        <button mat-icon-button (click)="closeDrawer()" [matTooltip]="'Close'">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <div class="w-full">
+        <form action="" [formGroup]="stepStatusForm">
+            <div class="flex gap-2">
+                <mat-form-field class="w-full fuse-mat-dense">
+                    <mat-label class="text-black">{{
+                        "name" | transloco | capitalize
+                    }}</mat-label>
+                    <input
+                        type="text"
+                        matInput
+                        formControlName="name"
+                        [maxlength]="255"
+                    />
+                </mat-form-field>
+                <mat-form-field class="w-full fuse-mat-dense">
+                    <mat-label class="text-black">{{
+                        "code" | transloco | capitalize
+                    }}</mat-label>
+                    <input
+                        type="text"
+                        matInput
+                        formControlName="code"
+                        [maxlength]="255"
+                    />
+                </mat-form-field>
+            </div>
+        </form>
+    </div>
+    <div class="flex w-full items-center mb-1 gap-2 justify-between mt-4">
+        <div class="ml-auto flex gap-2">
+            <button
+                mat-flat-button
+                color="primary"
+                (click)="btnSave()"
+                class="rounded"
+            >
+                {{ "save" | transloco | capitalize }}
+            </button>
+            <button
+                mat-flat-button
+                color="warn"
+                (click)="closeDrawer()"
+                class="rounded"
+            >
+                {{ "close" | transloco | capitalize }}
+            </button>
+        </div>
+    </div>
+</div>

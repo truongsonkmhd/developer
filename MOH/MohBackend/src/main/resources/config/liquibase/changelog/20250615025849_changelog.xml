@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="ADMIN (generated)" id="1749956361697-1">
+<addColumn tableName="step_in_process">
+<column name="is_confirm_payment_nsw_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-2">
+<addColumn tableName="step_doc">
+<column name="is_delegate_processer" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-3">
+<addColumn tableName="step_in_process">
+<column name="is_delegate_processer" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-4">
+<addColumn tableName="document_payment_history">
+<column name="is_nsw" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-5">
+<addColumn tableName="document_payment_info">
+<column name="is_paid" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-6">
+<addColumn tableName="process">
+<column name="recieve_paid_info_nsw_status_id" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-7">
+<addColumn tableName="process_doc">
+<column name="recieve_paid_info_nsw_status_id" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-8">
+<addColumn tableName="step_doc">
+<column name="status_confirm_payment_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-9">
+<addColumn tableName="step_in_process">
+<column name="status_confirm_payment_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-10">
+<addColumn tableName="step_doc">
+<column name="status_id_confirm_payment_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-11">
+<addColumn tableName="step_in_process">
+<column name="status_id_confirm_payment_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-12">
+<addForeignKeyConstraint baseColumnNames="recieve_paid_info_nsw_status_id" baseTableName="process_doc" constraintName="FKc966axmpso6uf6wcshojrohx7" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-13">
+<addForeignKeyConstraint baseColumnNames="recieve_paid_info_nsw_status_id" baseTableName="process" constraintName="FKsmjx34ord8abgbkkxqqgxpvgy" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="step_status" validate="true"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-14">
+<dropColumn columnName="is_confirm_pay_ment_nsw_doc" tableName="step_in_process"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-15">
+<dropColumn columnName="status_confirm_pay_ment_nsw_doc" tableName="step_doc"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-16">
+<dropColumn columnName="status_confirm_pay_ment_nsw_doc" tableName="step_in_process"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-17">
+<dropColumn columnName="status_id_confirm_pay_ment_nsw_doc" tableName="step_doc"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-18">
+<dropColumn columnName="status_id_confirm_pay_ment_nsw_doc" tableName="step_in_process"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-19">
+<dropColumn columnName="status_id_recieve_paid_info_nsw_doc" tableName="step_doc"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-20">
+<dropColumn columnName="status_id_recieve_paid_info_nsw_doc" tableName="step_in_process"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-21">
+<dropColumn columnName="status_recieve_paid_info_nsw_doc" tableName="step_doc"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1749956361697-22">
+<dropColumn columnName="status_recieve_paid_info_nsw_doc" tableName="step_in_process"/>
+</changeSet>
+</databaseChangeLog>

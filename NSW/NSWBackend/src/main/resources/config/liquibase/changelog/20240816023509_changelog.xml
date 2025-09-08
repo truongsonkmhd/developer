@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="DuowngTora (generated)" id="1723775731040-1">
+<createTable tableName="document_attachment_history">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="document_attachment_historyPK"/>
+</column>
+<column name="extension" type="VARCHAR(255)"/>
+<column name="file_name" type="VARCHAR(255)"/>
+<column name="id_in_file_server" type="UUID"/>
+<column name="link" type="VARCHAR(255)"/>
+<column name="document_history_id" type="UUID"/>
+</createTable>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723775731040-2">
+<createTable tableName="give_back_request">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="give_back_requestPK"/>
+</column>
+<column name="extension" type="VARCHAR(255)"/>
+<column name="id_in_file_server" type="UUID"/>
+<column name="link" type="VARCHAR(255)"/>
+<column name="process_date" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="processer_code" type="VARCHAR(255)"/>
+<column name="processer_name" type="VARCHAR(255)"/>
+<column name="reason" type="VARCHAR(255)"/>
+<column name="send_date" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="sender_code" type="VARCHAR(255)"/>
+<column name="sender_name" type="VARCHAR(255)"/>
+<column name="status" type="VARCHAR(255)"/>
+<column name="document_id" type="UUID"/>
+<column name="processer_id" type="UUID"/>
+<column name="sender_id" type="UUID"/>
+</createTable>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723775731040-3">
+<addPrimaryKey columnNames="id" constraintName="border_gatePK" tableName="border_gate"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723775731040-4">
+<addPrimaryKey columnNames="id" constraintName="config_binding_licensePK" tableName="config_binding_license"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723775731040-5">
+<addPrimaryKey columnNames="id" constraintName="custom_formalityPK" tableName="custom_formality"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723775731040-6">
+<addForeignKeyConstraint baseColumnNames="processer_id" baseTableName="give_back_request" constraintName="FK914qqsy7f2j6mg4f1xxk3lwqp" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723775731040-7">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="give_back_request" constraintName="FKiwp8bjm4u60yep2hfv4tt8nfi" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723775731040-8">
+<addForeignKeyConstraint baseColumnNames="document_history_id" baseTableName="document_attachment_history" constraintName="FKkvg2qboljy6vvgw4wrn9paequ" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document_history" validate="true"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723775731040-9">
+<addForeignKeyConstraint baseColumnNames="sender_id" baseTableName="give_back_request" constraintName="FKrgfpn78rqqxhf8cn1gguphdqt" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="jhi_user" validate="true"/>
+</changeSet>
+</databaseChangeLog>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+    <property name="floatType" value="float4" dbms="postgresql"/>
+    <property name="clobType" value="clob" dbms="postgresql"/>
+    <property name="blobType" value="blob" dbms="postgresql"/>
+    <property name="uuidType" value="uuid" dbms="postgresql"/>
+    <property name="datetimeType" value="datetime" dbms="postgresql"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+<!--    <include file="config/liquibase/changelog/20240524041309_added_entity_User.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041310_added_entity_Organization.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041311_added_entity_Role.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041312_added_entity_Step.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041313_added_entity_Process.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041314_added_entity_StepInProcess.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041315_added_entity_DocumentType.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041316_added_entity_Document.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041317_added_entity_DrugPrecursor.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041318_added_entity_DocumentAttachment.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041319_added_entity_DocumentAttachmentType.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041320_added_entity_Province.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041321_added_entity_District.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041322_added_entity_Ward.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041323_added_entity_BorderGate.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041324_added_entity_CustomFormality.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041325_added_entity_Vehicle.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041326_added_entity_QuantityUnit.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041327_added_entity_ProcessDoc.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041328_added_entity_StepDoc.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041329_added_entity_Status.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041330_added_entity_NswStatus.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041331_added_entity_DocumentHistory.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041332_added_entity_License.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041333_added_entity_LicenseDrugPrecursor.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041334_added_entity_LicenseHistory.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240527064732_added_entity_DocumentBorderGate.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240527064733_added_entity_DocumentCustomFormality.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240527064734_added_entity_DocumentVehicle.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240527064735_added_entity_OrginCountry.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240527064736_added_entity_LicenseBorderGate.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240528053156_added_entity_OriginCountry.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240530034442_added_entity_RequestEditDoc.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240530034443_added_entity_RequestWithdrawDoc.xml" relativeToChangelogFile="false"/>-->
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+<!--    <include file="config/liquibase/changelog/20240524041309_added_entity_constraints_User.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041312_added_entity_constraints_Step.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041313_added_entity_constraints_Process.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041314_added_entity_constraints_StepInProcess.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041315_added_entity_constraints_DocumentType.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041316_added_entity_constraints_Document.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041317_added_entity_constraints_DrugPrecursor.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041318_added_entity_constraints_DocumentAttachment.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041321_added_entity_constraints_District.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041322_added_entity_constraints_Ward.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041328_added_entity_constraints_StepDoc.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041331_added_entity_constraints_DocumentHistory.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041332_added_entity_constraints_License.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041333_added_entity_constraints_LicenseDrugPrecursor.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041334_added_entity_constraints_LicenseHistory.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240527064732_added_entity_constraints_DocumentBorderGate.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240527064733_added_entity_constraints_DocumentCustomFormality.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240527064734_added_entity_constraints_DocumentVehicle.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240527064736_added_entity_constraints_LicenseBorderGate.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240530034442_added_entity_constraints_RequestEditDoc.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240530034443_added_entity_constraints_RequestWithdrawDoc.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041310_added_entity_constraints_Organization.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="config/liquibase/changelog/20240524041311_added_entity_constraints_Role.xml" relativeToChangelogFile="false"/>-->
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+<!--    <include file="config/liquibase/changelog/20240816023509_changelog.xml" relativeToChangelogFile="false"/>-->
+<!--    <include file="/config/liquibase/changelog/20250616033424_changelog.xml"/>-->
+<!--    <include file="/config/liquibase/changelog/20250620093947_changelog.xml"/>-->
+<!--    <include file="/config/liquibase/changelog/20250722040138_changelog.xml"/>-->
+<!--    <include file="config/liquibase/changelog/20250813015606_changelog.xml"/>-->
+<!--    <include file="config/liquibase/changelog/20250813022917_changelog.xml"/>-->
+<!--    <include file="config/liquibase/changelog/20250814081156_changelog.xml"/>-->
+<!--    <include file="config/liquibase/changelog/20250815025910_changelog.xml"/>-->
+<!--    <include file="config/liquibase/changelog/20250818074318_changelog.xml"/>-->
+    <include file="config/liquibase/changelog/20250821041326_changelog.xml"/>
+    <!--    <includeAll path="config/liquibase/changelog"/>-->
+
+
+
+</databaseChangeLog>

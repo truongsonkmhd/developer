@@ -1,0 +1,619 @@
+<div class="w-full px-2">
+    <div class="flex justify-end">
+        <button mat-icon-button [routerLink]="['../']" (click)="closeDrawer()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <ng-container *ngIf="!editMode">
+        <div class="px-4">
+            <form action="" [formGroup]="documentTypeForm">
+                <mat-form-field class="w-full fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{ "tenLoaiVanBan" | transloco | capitalize }}
+                    </mat-label>
+                    <textarea
+                        type="text"
+                        matInput
+                        formControlName="name"
+                        readonly
+                        [maxLength]="255"
+                    ></textarea>
+                </mat-form-field>
+                <mat-form-field class="w-full fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{ "quyTrinhXuLy" | transloco | capitalize }}
+                    </mat-label>
+                    <input
+                        type="text"
+                        readonly
+                        matInput
+                        [value]="documentType?.process?.name"
+                        [maxLength]="255"
+                    />
+                </mat-form-field>
+                <mat-form-field class="w-full fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{ "editLicenseProcess" | transloco | capitalize }}
+                    </mat-label>
+                    <input
+                        type="text"
+                        readonly
+                        matInput
+                        [value]="documentType?.editLicenseProcess?.name"
+                    />
+                </mat-form-field>
+                <mat-form-field class="w-full fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{ "retrieveLicenseProcess" | transloco | capitalize }}
+                    </mat-label>
+                    <input
+                        type="text"
+                        readonly
+                        matInput
+                        [value]="documentType?.retrieveLicenseProcess?.name"
+                    />
+                </mat-form-field>
+                <div class="w-full">
+                    <mat-form-field class="w-1/2 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "hanXuLy" | transloco
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="documentProcessingTime"
+                            readonly
+                        />
+
+                        <span #matShuffix>
+                            {{ "ngay" | transloco }}
+                        </span>
+                    </mat-form-field>
+                </div>
+            </form>
+        </div>
+        <div class="flex justify-end gap-4">
+            <button
+                mat-flat-button
+                (click)="toggleEditMode()"
+                color="primary"
+                class="rounded"
+            >
+                {{ "edit" | transloco | capitalize }}
+            </button>
+            <button
+                mat-flat-button
+                color="warn"
+                (click)="closeDrawer()"
+                [routerLink]="['../']"
+                class="rounded"
+            >
+                {{ "close" | transloco | capitalize }}
+            </button>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="editMode">
+        <div class="px-4">
+            <form action="" [formGroup]="documentTypeForm">
+                <mat-form-field class="w-full fuse-mat-dense">
+                    <mat-label class="text-black">
+                        {{ "tenLoaiVanBan" | transloco | capitalize }}
+                    </mat-label>
+                    <textarea
+                        type="text"
+                        matInput
+                        formControlName="name"
+                        [maxlength]="255"
+                    ></textarea>
+                </mat-form-field>
+
+                <div class="w-full">
+                    <mat-form-field class="w-1/2 fuse-mat-dense">
+                        <mat-label class="text-black">{{
+                            "hanXuLy" | transloco
+                        }}</mat-label>
+                        <input
+                            type="text"
+                            matInput
+                            formControlName="documentProcessingTime"
+                            [maxLength]="10"
+                        />
+                        <mat-error
+                            *ngIf="
+                                documentTypeForm
+                                    .get('documentProcessingTime')
+                                    .hasError('pattern')
+                            "
+                        >
+                            Sai định dạng
+                        </mat-error>
+                        <span #matShuffix>
+                            {{ "ngay" | transloco }}
+                        </span>
+                    </mat-form-field>
+                </div>
+                <div class="w-full">
+                    <mat-tab-group
+                        class="w-full"
+                        (selectedTabChange)="btnSearchQuyTrinh($event)"
+                    >
+                        <mat-tab
+                            #tab1
+                            [label]="'quyTrinhXuLy' | transloco | capitalize"
+                            (selectedTabChange)="
+                                btnSearchQuyTrinh(loaiQuyTrinh.XULY)
+                            "
+                        >
+                            <div class="w-full flex gap-2 px-2">
+                                <mat-form-field class="fuse-mat-dense w-full">
+                                    <input
+                                        type="text"
+                                        matInput
+                                        [formControl]="quyTrinhCtrl"
+                                        [maxLength]="255"
+                                        [placeholder]="
+                                            'search' | transloco | capitalize
+                                        "
+                                    />
+                                </mat-form-field>
+                                <button
+                                    class=""
+                                    mat-flat-button
+                                    color="primary"
+                                    (click)="btnSearch()"
+                                    class="rounded"
+                                >
+                                    <!-- {{ "search" | transloco | capitalize }} -->
+                                    <span class="px-2">
+                                        <mat-icon #matShuffix>search</mat-icon>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="flex gap-2 items-center">
+                                <mat-label class="font-bold">
+                                    {{
+                                        "quyTrinhApDung"
+                                            | transloco
+                                            | capitalize
+                                    }}:
+                                </mat-label>
+                                {{ selectedQuyTrinh?.name }}
+                            </div>
+                            <table
+                                mat-table
+                                [dataSource]="filterQuyTrinhs"
+                                class=" "
+                            >
+                                <ng-container matColumnDef="select">
+                                    <th
+                                        mat-header-cell
+                                        *matHeaderCellDef
+                                        class="md:max-w-[5vw]"
+                                    >
+                                        {{ "select" | transloco | capitalize }}
+                                    </th>
+                                    <td
+                                        mat-cell
+                                        *matCellDef="let element"
+                                        class="md:max-w-[5vw]"
+                                    >
+                                        <button
+                                            mat-icon-button
+                                            *ngIf="
+                                                selectedQuyTrinh?.id ==
+                                                element.id
+                                            "
+                                            (click)="
+                                                selectQuyTrinhXuLy(element)
+                                            "
+                                        >
+                                            <mat-icon> check_circle </mat-icon>
+                                        </button>
+                                        <button
+                                            mat-icon-button
+                                            *ngIf="
+                                                selectedQuyTrinh?.id !=
+                                                element.id
+                                            "
+                                            (click)="
+                                                selectQuyTrinhXuLy(element)
+                                            "
+                                        >
+                                            <mat-icon>
+                                                check_circle_outline
+                                            </mat-icon>
+                                        </button>
+                                    </td>
+                                </ng-container>
+                                <ng-container matColumnDef="stt">
+                                    <th
+                                        mat-header-cell
+                                        *matHeaderCellDef
+                                        class="md:max-w-[5vw] text-center"
+                                    >
+                                        {{ "stt" | transloco }}
+                                    </th>
+                                    <td
+                                        mat-cell
+                                        *matCellDef="let element"
+                                        class="text-center"
+                                    >
+                                        {{ element.stt }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="name">
+                                    <th mat-header-cell *matHeaderCellDef>
+                                        {{
+                                            "tenQuyTrinh"
+                                                | transloco
+                                                | capitalize
+                                        }}
+                                    </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ element.name }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="code">
+                                    <th mat-header-cell *matHeaderCellDef>
+                                        {{
+                                            "maQuyTrinh"
+                                                | transloco
+                                                | capitalize
+                                        }}
+                                    </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ element.code }}
+                                    </td>
+                                </ng-container>
+
+                                <tr
+                                    mat-header-row
+                                    *matHeaderRowDef="displayedColumns"
+                                ></tr>
+                                <tr
+                                    mat-row
+                                    *matRowDef="
+                                        let row;
+                                        columns: displayedColumns
+                                    "
+                                ></tr>
+                            </table>
+                            <mat-paginator
+                                [showFirstLastButtons]="true"
+                                #paginator
+                                [length]="length"
+                                [hidePageSize]="true"
+                                (page)="searchQuyTrinh($event)"
+                            ></mat-paginator>
+                        </mat-tab>
+                        <mat-tab
+                            [label]="
+                                'editLicenseProcess' | transloco | capitalize
+                            "
+                            (selectedTabChange)="
+                                btnSearchQuyTrinh(loaiQuyTrinh.DIEUCHINH)
+                            "
+                        >
+                            <div class="w-full flex gap-2 px-2">
+                                <mat-form-field class="fuse-mat-dense w-full">
+                                    <input
+                                        type="text"
+                                        matInput
+                                        [formControl]="quyTrinhCtrl"
+                                        [maxLength]="255"
+                                        [placeholder]="
+                                            'search' | transloco | capitalize
+                                        "
+                                    />
+                                </mat-form-field>
+                                <button
+                                    class=""
+                                    mat-flat-button
+                                    color="primary"
+                                    (click)="btnSearch()"
+                                    class="rounded"
+                                >
+                                    <span class="px-2">
+                                        <mat-icon #matShuffix>search</mat-icon>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="flex gap-2 items-center">
+                                <mat-label class="font-bold">
+                                    {{
+                                        "quyTrinhApDung"
+                                            | transloco
+                                            | capitalize
+                                    }}:
+                                </mat-label>
+                                {{ selectedQuyTrinhDieuChinh?.name }}
+                            </div>
+                            <table
+                                mat-table
+                                [dataSource]="filterQuyTrinhs"
+                                class=" "
+                            >
+                                <ng-container matColumnDef="select">
+                                    <th
+                                        mat-header-cell
+                                        *matHeaderCellDef
+                                        class="md:max-w-[5vw]"
+                                    >
+                                        {{ "select" | transloco | capitalize }}
+                                    </th>
+                                    <td
+                                        mat-cell
+                                        *matCellDef="let element"
+                                        class="md:max-w-[5vw]"
+                                    >
+                                        <button
+                                            mat-icon-button
+                                            *ngIf="
+                                                selectedQuyTrinhDieuChinh?.id ==
+                                                element.id
+                                            "
+                                            (click)="
+                                                selectQuyTrinhDieuChinh(element)
+                                            "
+                                        >
+                                            <mat-icon> check_circle </mat-icon>
+                                        </button>
+                                        <button
+                                            mat-icon-button
+                                            *ngIf="
+                                                selectedQuyTrinhDieuChinh?.id !=
+                                                element.id
+                                            "
+                                            (click)="
+                                                selectQuyTrinhDieuChinh(element)
+                                            "
+                                        >
+                                            <mat-icon>
+                                                check_circle_outline
+                                            </mat-icon>
+                                        </button>
+                                    </td>
+                                </ng-container>
+                                <ng-container matColumnDef="stt">
+                                    <th
+                                        mat-header-cell
+                                        *matHeaderCellDef
+                                        class="md:max-w-[5vw] text-center"
+                                    >
+                                        {{ "stt" | transloco }}
+                                    </th>
+                                    <td
+                                        mat-cell
+                                        *matCellDef="let element"
+                                        class="text-center"
+                                    >
+                                        {{ element.stt }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="name">
+                                    <th mat-header-cell *matHeaderCellDef>
+                                        {{
+                                            "tenQuyTrinh"
+                                                | transloco
+                                                | capitalize
+                                        }}
+                                    </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ element.name }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="code">
+                                    <th mat-header-cell *matHeaderCellDef>
+                                        {{
+                                            "maQuyTrinh"
+                                                | transloco
+                                                | capitalize
+                                        }}
+                                    </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ element.code }}
+                                    </td>
+                                </ng-container>
+
+                                <tr
+                                    mat-header-row
+                                    *matHeaderRowDef="displayedColumns"
+                                ></tr>
+                                <tr
+                                    mat-row
+                                    *matRowDef="
+                                        let row;
+                                        columns: displayedColumns
+                                    "
+                                ></tr>
+                            </table>
+                            <mat-paginator
+                                [showFirstLastButtons]="true"
+                                #paginator
+                                [length]="length"
+                                [hidePageSize]="true"
+                                (page)="searchQuyTrinh($event)"
+                            ></mat-paginator>
+                        </mat-tab>
+                        <mat-tab
+                            [label]="
+                                'retrieveLicenseProcess'
+                                    | transloco
+                                    | capitalize
+                            "
+                            (selectedTabChange)="
+                                btnSearchQuyTrinh(loaiQuyTrinh.THUHOI)
+                            "
+                        >
+                            <div class="w-full flex gap-2 px-2">
+                                <mat-form-field class="fuse-mat-dense w-full">
+                                    <input
+                                        type="text"
+                                        matInput
+                                        [formControl]="quyTrinhCtrl"
+                                        [maxLength]="255"
+                                        [placeholder]="
+                                            'search' | transloco | capitalize
+                                        "
+                                    />
+                                </mat-form-field>
+                                <button
+                                    class=""
+                                    mat-flat-button
+                                    color="primary"
+                                    (click)="btnSearch()"
+                                    class="rounded"
+                                >
+                                    <span class="px-2">
+                                        <mat-icon #matShuffix>search</mat-icon>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="flex gap-2 items-center">
+                                <mat-label class="font-bold">
+                                    {{
+                                        "quyTrinhApDung"
+                                            | transloco
+                                            | capitalize
+                                    }}:
+                                </mat-label>
+                                {{ selectedQuyTrinhThuHoi?.name }}
+                            </div>
+                            <table
+                                mat-table
+                                [dataSource]="filterQuyTrinhs"
+                                class=" "
+                            >
+                                <ng-container matColumnDef="select">
+                                    <th
+                                        mat-header-cell
+                                        *matHeaderCellDef
+                                        class="md:max-w-[5vw]"
+                                    >
+                                        {{ "select" | transloco | capitalize }}
+                                    </th>
+                                    <td
+                                        mat-cell
+                                        *matCellDef="let element"
+                                        class="md:max-w-[5vw]"
+                                    >
+                                        <button
+                                            mat-icon-button
+                                            *ngIf="
+                                                selectedQuyTrinhThuHoi?.id ==
+                                                element.id
+                                            "
+                                            (click)="
+                                                selectQuyTrinhThuHoi(element)
+                                            "
+                                        >
+                                            <mat-icon> check_circle </mat-icon>
+                                        </button>
+                                        <button
+                                            mat-icon-button
+                                            *ngIf="
+                                                selectedQuyTrinhThuHoi?.id !=
+                                                element.id
+                                            "
+                                            (click)="
+                                                selectQuyTrinhThuHoi(element)
+                                            "
+                                        >
+                                            <mat-icon>
+                                                check_circle_outline
+                                            </mat-icon>
+                                        </button>
+                                    </td>
+                                </ng-container>
+                                <ng-container matColumnDef="stt">
+                                    <th
+                                        mat-header-cell
+                                        *matHeaderCellDef
+                                        class="md:max-w-[5vw] text-center"
+                                    >
+                                        {{ "stt" | transloco }}
+                                    </th>
+                                    <td
+                                        mat-cell
+                                        *matCellDef="let element"
+                                        class="text-center"
+                                    >
+                                        {{ element.stt }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="name">
+                                    <th mat-header-cell *matHeaderCellDef>
+                                        {{
+                                            "tenQuyTrinh"
+                                                | transloco
+                                                | capitalize
+                                        }}
+                                    </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ element.name }}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="code">
+                                    <th mat-header-cell *matHeaderCellDef>
+                                        {{
+                                            "maQuyTrinh"
+                                                | transloco
+                                                | capitalize
+                                        }}
+                                    </th>
+                                    <td mat-cell *matCellDef="let element">
+                                        {{ element.code }}
+                                    </td>
+                                </ng-container>
+
+                                <tr
+                                    mat-header-row
+                                    *matHeaderRowDef="displayedColumns"
+                                ></tr>
+                                <tr
+                                    mat-row
+                                    *matRowDef="
+                                        let row;
+                                        columns: displayedColumns
+                                    "
+                                ></tr>
+                            </table>
+                            <mat-paginator
+                                [showFirstLastButtons]="true"
+                                #paginator
+                                [length]="length"
+                                [hidePageSize]="true"
+                                (page)="searchQuyTrinh($event)"
+                            ></mat-paginator>
+                        </mat-tab>
+                    </mat-tab-group>
+                </div>
+            </form>
+        </div>
+        <div class="flex justify-end gap-4">
+            <button
+                mat-flat-button
+                (click)="btnSave()"
+                color="primary"
+                class="rounded"
+            >
+                {{ "save" | transloco | capitalize }}
+            </button>
+            <button
+                mat-flat-button
+                color="warn"
+                (click)="closeDrawer()"
+                [routerLink]="['../']"
+                class="rounded"
+            >
+                {{ "close" | transloco | capitalize }}
+            </button>
+        </div>
+    </ng-container>
+</div>

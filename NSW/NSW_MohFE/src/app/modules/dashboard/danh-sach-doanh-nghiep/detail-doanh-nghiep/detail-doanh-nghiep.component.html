@@ -1,0 +1,289 @@
+<div class="bg-card">
+    <div class="flex">
+        <button mat-icon-button (click)="backPage()">
+            <mat-icon svgIcon="feather:chevron-left"></mat-icon>
+        </button>
+        <div class="text-center w-full text-2xl font-bold">
+            {{ "thongTinDoanhNghiep" | transloco | capitalize }}
+        </div>
+    </div>
+    <div class="px-6 grid grid-cols-7 justify-center mt-2">
+        <div class="col-span-1"></div>
+        <div class="col-span-2 col-start-2 grid grid-cols-10 gap-2">
+            <div class="col-span-4 font-bold">
+                {{ "taxCode" | transloco | capitalize }}:
+            </div>
+            <div class="col-span-6">
+                {{ doanhNghiep?.taxCode }}
+            </div>
+            <div class="col-span-4 font-bold">
+                {{ "tenDoanhNghiep" | transloco | capitalize }}:
+            </div>
+            <div class="col-span-6">
+                {{ doanhNghiep?.companyName }}
+            </div>
+        </div>
+        <div class="col-span-1"></div>
+        <div class="col-span-2 grid grid-cols-10 gap-2">
+            <div class="col-span-4 font-bold">
+                {{ "representativeName" | transloco | capitalize }}:
+            </div>
+            <div class="col-span-6">
+                {{ doanhNghiep?.representativeName }}
+            </div>
+            <div class="col-span-4 font-bold">
+                {{ "address" | transloco | capitalize }}:
+            </div>
+            <div class="col-span-6">
+                {{ doanhNghiep?.address }}
+                {{ doanhNghiep?.wardName }}
+                {{ doanhNghiep?.districtName }}
+                {{ doanhNghiep?.provinceName }}
+            </div>
+        </div>
+        <div class="col-span-1"></div>
+    </div>
+    <div class="w-full mt-8">
+        <form action="" [formGroup]="searchForm" class="px-4">
+            <div class="grid grid-cols-4 sm:grid-cols-12 md:grid-cols-12 gap-2">
+                <div
+                    class="fuse-mat-dense col-span-11 grid grid-cols-4 sm:grid-cols-12 md:grid-cols-12 gap-2"
+                >
+                    <!-- <mat-form-field class="fuse-mat-dense col-span-2" floatLabel="always">
+                        <mat-label class="font-bold">
+                            {{ "casCode" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            type="text"
+                            class="truncate"
+                            matInput
+                            [maxLength]="255"
+                            formControlName="casCode"
+                            [placeholder]="'casCode' | transloco | capitalize"
+                        />
+                    </mat-form-field> -->
+                    <mat-form-field class="fuse-mat-dense col-span-2" floatLabel="always">
+                        <mat-label>{{ "casCode" | transloco | capitalize }}</mat-label>
+                        <mat-select formControlName="drugPrecursorIds" [placeholder]="'casCode' | transloco | capitalize" multiple>
+                            <mat-form-field
+                                    class="w-full fuse-mat-dense -my-2"
+                                >
+                                <input 
+                                matInput 
+                                [placeholder]="'timKiemMaCAS' | transloco | capitalize"
+                                [formControl]="searchCtrl" 
+                                class="w-full" 
+                            />
+                                </mat-form-field>
+                            <mat-option *ngFor="let tienChat of filteredTienChats" [value]="tienChat.casCode">
+                                {{ tienChat.casCode }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field> 
+                    <mat-form-field class="fuse-mat-dense col-span-2" floatLabel="always">
+                        <mat-label class="font-bold">
+                            {{ "tenKhoaHoc" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            type="text"
+                            class="truncate"
+                            matInput
+                            [maxLength]="255"
+                            formControlName="iupacName"
+                            [placeholder]="'tenKhoaHoc' | transloco | capitalize"
+                        />
+                    </mat-form-field>
+                    <mat-form-field class="fuse-mat-dense col-span-2" floatLabel="always">
+                        <mat-label class="font-bold">
+                            {{ "tenTiengAnh" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            type="text"
+                            class="truncate"
+                            matInput
+                            [maxLength]="255"
+                            formControlName="englishName"
+                            [placeholder]="'tenTiengAnh' | transloco | capitalize"
+                        />
+                    </mat-form-field>
+                    <mat-form-field class="fuse-mat-dense col-span-2" floatLabel="always">
+                        <mat-label class="font-bold">
+                            {{ "tenTiengViet" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            type="text"
+                            class="truncate"
+                            matInput
+                            [maxLength]="255"
+                            formControlName="vietNameseName"
+                            [placeholder]="'tenTiengViet' | transloco | capitalize"
+                        />
+                    </mat-form-field>
+
+                    <mat-form-field class="fuse-mat-dense w-full col-span-2" floatLabel="always">
+                        <mat-label class="font-bold">
+                            {{ "ngayCapPhep" | transloco | capitalize }}:
+                            {{ "tuNgay" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            matInput
+                            [matDatepicker]="startDate"
+                            [placeholder]="'tuNgay' | transloco | capitalize"
+                            formControlName="licenseIssuedDate"
+                            (blur)="
+                                blurDate(
+                                    $event,
+                                    'searchForm',
+                                    'licenseIssuedDate',
+                                    'arrStringFormat'
+                                )
+                            "
+                        />
+                        <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="startDate"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #startDate></mat-datepicker>
+                    </mat-form-field>
+                    <mat-form-field class="fuse-mat-dense w-full col-span-2" floatLabel="always">
+                        <mat-label class="font-bold">
+                            {{ "denNgay" | transloco | capitalize }}
+                        </mat-label>
+                        <input
+                            matInput
+                            [matDatepicker]="endDate"
+                            [placeholder]="'denNgay' | transloco | capitalize"
+                            formControlName="licenseIssuedDate_End"
+                            (blur)="
+                                blurDate(
+                                    $event,
+                                    'searchForm',
+                                    'licenseIssuedDate_End',
+                                    'arrStringFormat'
+                                )
+                            "
+                        />
+                        <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="endDate"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker #endDate></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div class="col-span-1 flex items-center">
+                    <button
+                        mat-flat-button
+                        (click)="btnSearch()"
+                        color="primary"
+                        class="rounded w-full p-2"
+                    >
+                        {{ "search" | transloco | capitalize }}
+                    </button>
+                </div>
+            </div>
+        </form>
+        <table mat-table [dataSource]="dataSource" class="">
+            <ng-container matColumnDef="stt">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "stt" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let element; let i = index">
+                    {{ i + 1 }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="casCode">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "casCode" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let element">
+                    {{ element?.casCode }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="tenKhoaHoc">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "tenKhoaHoc" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let element">
+                    {{ element?.iupacName }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="tenTiengAnh">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "tenTiengAnh" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let element">
+                    {{ element?.englishName }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="tenTiengViet">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "tenTiengViet" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let element">
+                    {{ element?.vietNameseName }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="formulaChemical">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "formulaChemical" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let element">
+                    {{ element?.formulaChemical }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="importInfo">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "importInfo" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let element">
+                    <div class="grid grid-cols-1" *ngIf="element?.importInfo">
+                        <div class="col-span-1 flex">
+                            {{
+                                element?.importInfo?.quantityUnitName_KGM
+                                    | capitalize
+                            }}:
+                            {{ element?.importInfo?.quantity_KGM }}
+                        </div>
+                        <div class="col-span-1 flex">
+                            {{
+                                element?.importInfo?.quantityUnitName_LTR
+                                    | capitalize
+                            }}:
+                            {{ element?.importInfo?.quantity_LTR }}
+                        </div>
+                    </div>
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="exportInfo">
+                <th mat-header-cell *matHeaderCellDef>
+                    {{ "exportInfo" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let element">
+                    <div class="grid grid-cols-1" *ngIf="element?.exportInfo">
+                        <div class="col-span-1 flex">
+                            {{
+                                element?.exportInfo?.quantityUnitName_KGM
+                                    | capitalize
+                            }}:
+                            {{ element?.exportInfo?.quantity_KGM }}
+                        </div>
+                        <div class="col-span-1 flex">
+                            {{
+                                element?.exportInfo?.quantityUnitName_LTR
+                                    | capitalize
+                            }}:
+                            {{ element?.exportInfo?.quantity_LTR }}
+                        </div>
+                    </div>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayComlumn"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayComlumn"></tr>
+        </table>
+    </div>
+</div>

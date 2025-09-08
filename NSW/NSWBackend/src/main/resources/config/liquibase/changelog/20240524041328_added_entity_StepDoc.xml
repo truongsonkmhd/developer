@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity StepDoc.
+    -->
+    <changeSet id="20240524041328-1" author="jhipster">
+        <createTable tableName="step_doc" remarks="bước quy trình của Hồ Sơ (clone lại StepInProcess)">
+            <column name="id" type="${uuidType}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="code" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="stt_in_process" type="integer" remarks="số thứ tự của bước trong quy trình">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_refuse_nsw_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng từ chối hồ sơ hay không (giao tiếp với NSW)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_request_edit_nsw_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng yêu cầu bổ sung thông tin hồ sơ hay không (giao tiếp với NSW)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_receive_nsw_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng tiếp nhận hồ sơ hay không (giao tiếp với NSW)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_licensing_nsw_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng cấp giấy phép hay không (giao tiếp với NSW)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_edit_license_nsw_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng chỉnh sửa giấy phép hay không (giao tiếp với NSW)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_retrieve_license_nsw_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng thu hồi giấy phép hay không (giao tiếp với NSW)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_refuse_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng từ chối hay không (nội bộ)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_give_back_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng trả lại hay không (nội bộ)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_accept_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng đồng ý hay không (nội bộ)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_assignment_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng phân công hay không (nội bộ)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_signature_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng ký số hay không (nội bộ)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_consult_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng xin ý kiến không (nội bộ)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_prepare_license_doc" type="boolean" remarks="cờ kiểm tra bước có chức năng soạn giấy phép không (nọi bộ)">
+                <constraints nullable="true" />
+            </column>
+            <column name="deadline_time" type="double" remarks="thời hạn xử lý (null là ko có thời hạn)">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_processing" type="boolean" remarks="cờ đánh dấu bước đang xử lý">
+                <constraints nullable="true" />
+            </column>
+            <column name="active_time" type="${datetimeType}" remarks="thời gian bắt đầu đến bước xử lý">
+                <constraints nullable="true" />
+            </column>
+            <column name="completed_time" type="${datetimeType}" remarks="thời gian hoàn thành xử lý">
+                <constraints nullable="true" />
+            </column>
+            <column name="process_doc_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="document_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="step_doc" columnName="active_time" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="step_doc" columnName="completed_time" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <changeSet id="20240524041328-1-relations" author="jhipster">
+
+        <createTable tableName="rel_step_doc__user_in_step_docs">
+            <column name="user_in_step_docs_id" type="${uuidType}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="step_doc_id" type="${uuidType}">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addPrimaryKey columnNames="step_doc_id, user_in_step_docs_id" tableName="rel_step_doc__user_in_step_docs"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20240524041328-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/step_doc.csv"
+                  separator=";"
+                  tableName="step_doc"
+                  usePreparedStatements="true">
+            <column name="id" type="${uuidType}"/>
+            <column name="name" type="string"/>
+            <column name="code" type="string"/>
+            <column name="stt_in_process" type="numeric"/>
+            <column name="is_refuse_nsw_doc" type="boolean"/>
+            <column name="is_request_edit_nsw_doc" type="boolean"/>
+            <column name="is_receive_nsw_doc" type="boolean"/>
+            <column name="is_licensing_nsw_doc" type="boolean"/>
+            <column name="is_edit_license_nsw_doc" type="boolean"/>
+            <column name="is_retrieve_license_nsw_doc" type="boolean"/>
+            <column name="is_refuse_doc" type="boolean"/>
+            <column name="is_give_back_doc" type="boolean"/>
+            <column name="is_accept_doc" type="boolean"/>
+            <column name="is_assignment_doc" type="boolean"/>
+            <column name="is_signature_doc" type="boolean"/>
+            <column name="is_consult_doc" type="boolean"/>
+            <column name="is_prepare_license_doc" type="boolean"/>
+            <column name="deadline_time" type="numeric"/>
+            <column name="is_processing" type="boolean"/>
+            <column name="active_time" type="date"/>
+            <column name="completed_time" type="date"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

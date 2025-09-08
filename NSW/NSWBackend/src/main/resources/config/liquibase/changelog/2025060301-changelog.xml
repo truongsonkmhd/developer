@@ -1,0 +1,2006 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd"
+    objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1748947461397-1" author="DatEm">
+        <createSequence incrementBy="50" sequenceName="sequence_generator" startValue="1"/>
+    </changeSet>
+    <changeSet id="1748947461397-2" author="DatEm">
+        <createTable tableName="border_gate">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_border_gate"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-3" author="DatEm">
+        <createTable tableName="company_info">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_company_info"/>
+            </column>
+            <column name="tax_code" type="VARCHAR(255)"/>
+            <column name="company_name" type="VARCHAR(255)"/>
+            <column name="address" type="VARCHAR(255)"/>
+            <column name="company_phone_number" type="VARCHAR(255)"/>
+            <column name="company_fax" type="VARCHAR(255)"/>
+            <column name="company_email" type="VARCHAR(255)"/>
+            <column name="province_code" type="VARCHAR(255)"/>
+            <column name="province_name" type="VARCHAR(255)"/>
+            <column name="district_code" type="VARCHAR(255)"/>
+            <column name="district_name" type="VARCHAR(255)"/>
+            <column name="ward_code" type="VARCHAR(255)"/>
+            <column name="ward_name" type="VARCHAR(255)"/>
+            <column name="representative_name" type="VARCHAR(255)"/>
+            <column name="contact_name" type="VARCHAR(255)"/>
+            <column name="contact_email" type="VARCHAR(255)"/>
+            <column name="contact_phone_number" type="VARCHAR(255)"/>
+            <column name="cert_bussiness_registry_number" type="VARCHAR(255)"/>
+            <column name="cert_bussiness_registry_issued_by" type="VARCHAR(255)"/>
+            <column name="cert_bussiness_registry_issued_date" type="DATETIME"/>
+            <column name="province_id" type="UUID"/>
+            <column name="district_id" type="UUID"/>
+            <column name="ward_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-4" author="DatEm">
+        <createTable tableName="config_binding_license">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_config_binding_license"/>
+            </column>
+            <column name="symbol" type="VARCHAR(255)"/>
+            <column name="data_link" type="VARCHAR(8888)"/>
+            <column name="hinh_thuc_ho_so" type="VARCHAR(255)"/>
+            <column name="config_binding_license_type" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-5" author="DatEm">
+        <createTable tableName="custom_formality">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_custom_formality"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-6" author="DatEm">
+        <createTable tableName="district">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_district"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="province_code" type="VARCHAR(255)"/>
+            <column name="province_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-7" author="DatEm">
+        <createTable tableName="document">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="nsw_code" type="VARCHAR(255)"/>
+            <column name="receive_time" type="DATETIME"/>
+            <column name="last_modified_time" type="DATETIME"/>
+            <column name="status_name" type="VARCHAR(255)"/>
+            <column name="status_code" type="VARCHAR(255)"/>
+            <column name="old_status_id" type="UUID"/>
+            <column name="nsw_status_name" type="VARCHAR(255)"/>
+            <column name="nsw_status_code" type="VARCHAR(255)"/>
+            <column name="old_nsw_status_id" type="UUID"/>
+            <column name="document_type_code" type="VARCHAR(255)"/>
+            <column name="document_type_name" type="VARCHAR(255)"/>
+            <column name="step_status_name" type="VARCHAR(255)"/>
+            <column name="old_step_status_id" type="UUID"/>
+            <column name="processing_step_doc_name" type="VARCHAR(255)"/>
+            <column name="processing_step_doc_id" type="UUID"/>
+            <column name="old_step_doc_id" type="UUID"/>
+            <column name="processer_name" type="VARCHAR(255)"/>
+            <column name="processer_id" type="UUID"/>
+            <column name="tax_code" type="VARCHAR(255)"/>
+            <column name="company_name" type="VARCHAR(255)"/>
+            <column name="address" type="VARCHAR(255)"/>
+            <column name="company_phone_number" type="VARCHAR(255)"/>
+            <column name="company_fax" type="VARCHAR(255)"/>
+            <column name="company_email" type="VARCHAR(255)"/>
+            <column name="province_code" type="VARCHAR(255)"/>
+            <column name="province_name" type="VARCHAR(255)"/>
+            <column name="district_code" type="VARCHAR(255)"/>
+            <column name="district_name" type="VARCHAR(255)"/>
+            <column name="ward_code" type="VARCHAR(255)"/>
+            <column name="ward_name" type="VARCHAR(255)"/>
+            <column name="representative_name" type="VARCHAR(255)"/>
+            <column name="contact_name" type="VARCHAR(255)"/>
+            <column name="contact_email" type="VARCHAR(255)"/>
+            <column name="contact_phone_number" type="VARCHAR(255)"/>
+            <column name="cert_bussiness_registry_number" type="VARCHAR(255)"/>
+            <column name="cert_bussiness_registry_issued_by" type="VARCHAR(255)"/>
+            <column name="cert_bussiness_registry_issued_date" type="DATETIME"/>
+            <column name="loai_hinh" type="VARCHAR(255)"/>
+            <column name="production_address" type="VARCHAR(255)"/>
+            <column name="production_phone_number" type="VARCHAR(255)"/>
+            <column name="production_fax" type="VARCHAR(255)"/>
+            <column name="production_email" type="VARCHAR(255)"/>
+            <column name="production_province_code" type="VARCHAR(255)"/>
+            <column name="production_province_name" type="VARCHAR(255)"/>
+            <column name="production_district_code" type="VARCHAR(255)"/>
+            <column name="production_district_name" type="VARCHAR(255)"/>
+            <column name="production_ward_code" type="VARCHAR(255)"/>
+            <column name="production_ward_name" type="VARCHAR(255)"/>
+            <column name="purpose" type="VARCHAR(4000)"/>
+            <column name="im_export_start_date" type="DATETIME"/>
+            <column name="im_export_end_date" type="DATETIME"/>
+            <column name="im_export_number_of_times" type="INT"/>
+            <column name="hinh_thuc" type="VARCHAR(255)"/>
+            <column name="loai_ho_so" type="VARCHAR(255)"/>
+            <column name="licensed_number" type="VARCHAR(255)"/>
+            <column name="extension_reason" type="VARCHAR(255)"/>
+            <column name="loai_giay_to_mua_ban" type="VARCHAR(255)"/>
+            <column name="so_huu_loai_giay_to_mua_ban" type="VARCHAR(255)"/>
+            <column name="contract_number" type="VARCHAR(255)"/>
+            <column name="contract_signed_date" type="DATETIME"/>
+            <column name="contract_company_name" type="VARCHAR(255)"/>
+            <column name="process_deadline_time" type="DATETIME"/>
+            <column name="completed_time" type="DATETIME"/>
+            <column name="is_completed" type="BOOLEAN"/>
+            <column name="is_licensed" type="BOOLEAN"/>
+            <column name="is_edit_license" type="BOOLEAN"/>
+            <column name="is_processing_edit_license" type="BOOLEAN"/>
+            <column name="request_edit_license_user_name" type="VARCHAR(255)"/>
+            <column name="request_edit_license_user_code" type="VARCHAR(255)"/>
+            <column name="request_edit_license_time" type="DATETIME"/>
+            <column name="approve_edit_license_user_name" type="VARCHAR(255)"/>
+            <column name="approve_edit_license_user_code" type="VARCHAR(255)"/>
+            <column name="approve_edit_license_time" type="DATETIME"/>
+            <column name="is_retrieve_license" type="BOOLEAN"/>
+            <column name="is_processing_retrieve_license" type="BOOLEAN"/>
+            <column name="request_retrieve_license_user_name" type="VARCHAR(255)"/>
+            <column name="request_retrieve_license_user_code" type="VARCHAR(255)"/>
+            <column name="request_retrieve_license_time" type="DATETIME"/>
+            <column name="approve_retrieve_license_user_name" type="VARCHAR(255)"/>
+            <column name="approve_retrieve_license_user_code" type="VARCHAR(255)"/>
+            <column name="approve_retrieve_license_time" type="DATETIME"/>
+            <column name="is_nsw_request_edit" type="BOOLEAN"/>
+            <column name="is_nsw_withdraw" type="BOOLEAN"/>
+            <column name="step_stt" type="INT"/>
+            <column name="status_send_cvc_04" type="VARCHAR(255)"/>
+            <column name="reason_cvc_04" type="VARCHAR(255)"/>
+            <column name="is_send_gpc_04" type="BOOLEAN"/>
+            <column name="dispatch_number_cvc_04" type="VARCHAR(255)"/>
+            <column name="terms_content" type="oid"/>
+            <column name="expert_name" type="VARCHAR(255)"/>
+            <column name="expert_code" type="VARCHAR(255)"/>
+            <column name="expert_process_date" type="DATETIME"/>
+            <column name="issued_by_name" type="VARCHAR(255)"/>
+            <column name="issued_by_code" type="VARCHAR(255)"/>
+            <column name="issued_date" type="DATETIME"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="process_id" type="UUID"/>
+            <column name="edit_license_process_id" type="UUID"/>
+            <column name="retrieve_license_process_id" type="UUID"/>
+            <column name="license_id" type="UUID"/>
+            <column name="document_type_id" type="UUID"/>
+            <column name="expert_id" type="UUID"/>
+            <column name="issued_by_id" type="UUID"/>
+            <column name="request_edit_license_user_id" type="UUID"/>
+            <column name="approve_edit_license_user_id" type="UUID"/>
+            <column name="request_retrieve_license_user_id" type="UUID"/>
+            <column name="approve_retrieve_license_user_id" type="UUID"/>
+            <column name="status_id" type="UUID"/>
+            <column name="nsw_status_id" type="UUID"/>
+            <column name="province_id" type="UUID"/>
+            <column name="district_id" type="UUID"/>
+            <column name="ward_id" type="UUID"/>
+            <column name="production_province_id" type="UUID"/>
+            <column name="production_district_id" type="UUID"/>
+            <column name="production_ward_id" type="UUID"/>
+            <column name="step_status_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-8" author="DatEm">
+        <createTable tableName="document_attachment">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_attachment"/>
+            </column>
+            <column name="file_name" type="VARCHAR(255)"/>
+            <column name="extension" type="VARCHAR(255)"/>
+            <column name="stt" type="INT"/>
+            <column name="id_in_file_server" type="UUID"/>
+            <column name="link" type="VARCHAR(255)"/>
+            <column name="doc_attachment_type_name" type="VARCHAR(255)"/>
+            <column name="doc_attachment_type_code" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+            <column name="doc_attachment_type_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-9" author="DatEm">
+        <createTable tableName="document_attachment_history">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_attachment_history"/>
+            </column>
+            <column name="file_name" type="VARCHAR(255)"/>
+            <column name="extension" type="VARCHAR(255)"/>
+            <column name="id_in_file_server" type="UUID"/>
+            <column name="link" type="VARCHAR(255)"/>
+            <column name="document_history_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-10" author="DatEm">
+        <createTable tableName="document_attachment_type">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_attachment_type"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-11" author="DatEm">
+        <createTable tableName="document_border_gate">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_border_gate"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-12" author="DatEm">
+        <createTable tableName="document_content">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_content"/>
+            </column>
+            <column name="document_id" type="UUID"/>
+            <column name="base64content" type="oid"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-13" author="DatEm">
+        <createTable tableName="document_custom_formality">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_custom_formality"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-14" author="DatEm">
+        <createTable tableName="document_drug_precursor">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_drug_precursor"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="stt" type="INT"/>
+            <column name="cas_code" type="VARCHAR(255)"/>
+            <column name="hs_code" type="VARCHAR(255)"/>
+            <column name="hs_code_mix" type="VARCHAR(255)"/>
+            <column name="viet_namese_name" type="VARCHAR(255)"/>
+            <column name="english_name" type="VARCHAR(255)"/>
+            <column name="iupac_name" type="VARCHAR(255)"/>
+            <column name="trace_name" type="VARCHAR(255)"/>
+            <column name="formula_chemical" type="VARCHAR(255)"/>
+            <column name="concentration" type="VARCHAR(255)"/>
+            <column name="concentration_min" type="DOUBLE"/>
+            <column name="concentration_max" type="DOUBLE"/>
+            <column name="stastus" type="VARCHAR(255)"/>
+            <column name="quantity" type="DOUBLE"/>
+            <column name="custom_quantity" type="DOUBLE"/>
+            <column name="remaining_quantity" type="DOUBLE"/>
+            <column name="quantity_unit_name" type="VARCHAR(255)"/>
+            <column name="quantity_unit_code" type="VARCHAR(255)"/>
+            <column name="describe" type="VARCHAR(4000)"/>
+            <column name="origin_country_name" type="VARCHAR(255)"/>
+            <column name="origin_country_code" type="VARCHAR(255)"/>
+            <column name="loai_giay_to_mua_ban" type="VARCHAR(255)"/>
+            <column name="so_huu_loai_giay_to_mua_ban" type="VARCHAR(255)"/>
+            <column name="contract_number" type="VARCHAR(255)"/>
+            <column name="contract_signed_date" type="DATETIME"/>
+            <column name="contract_company_name" type="VARCHAR(255)"/>
+            <column name="consignee" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+            <column name="origin_country_id" type="UUID"/>
+            <column name="quantity_unit_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-15" author="DatEm">
+        <createTable tableName="document_history">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_history"/>
+            </column>
+            <column name="title" type="VARCHAR(255)"/>
+            <column name="content" type="VARCHAR(255)"/>
+            <column name="reason" type="VARCHAR(255)"/>
+            <column name="action" type="VARCHAR(255)"/>
+            <column name="is_call_nsw" type="BOOLEAN"/>
+            <column name="message_content" type="VARCHAR(255)"/>
+            <column name="processing_time" type="DATETIME"/>
+            <column name="start_processing_time" type="DATETIME"/>
+            <column name="total_time_process" type="DOUBLE"/>
+            <column name="old_data" type="oid"/>
+            <column name="new_data" type="oid"/>
+            <column name="processor_name" type="VARCHAR(255)"/>
+            <column name="processor_code" type="VARCHAR(255)"/>
+            <column name="is_success" type="BOOLEAN"/>
+            <column name="exception_message" type="VARCHAR(255)"/>
+            <column name="exception_detail" type="oid"/>
+            <column name="document_id" type="UUID"/>
+            <column name="processor_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-16" author="DatEm">
+        <createTable tableName="document_type">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_type"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="process_name" type="VARCHAR(255)"/>
+            <column name="process_code" type="VARCHAR(255)"/>
+            <column name="document_processing_time" type="DOUBLE"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+            <column name="deleted_id" type="UUID"/>
+            <column name="process_id" type="UUID"/>
+            <column name="edit_license_process_id" type="UUID"/>
+            <column name="retrieve_license_process_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-17" author="DatEm">
+        <createTable tableName="document_vehicle">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_document_vehicle"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-18" author="DatEm">
+        <createTable tableName="drug_precursor">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_drug_precursor"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="cas_code" type="VARCHAR(255)"/>
+            <column name="hs_code" type="VARCHAR(255)"/>
+            <column name="hs_code_mix" type="VARCHAR(255)"/>
+            <column name="viet_namese_name" type="VARCHAR(255)"/>
+            <column name="english_name" type="VARCHAR(255)"/>
+            <column name="iupac_name" type="VARCHAR(255)"/>
+            <column name="trace_name" type="VARCHAR(255)"/>
+            <column name="formula_chemical" type="VARCHAR(255)"/>
+            <column name="concentration" type="VARCHAR(255)"/>
+            <column name="stastus" type="VARCHAR(255)"/>
+            <column name="describe" type="VARCHAR(4000)"/>
+            <column name="origin_country_name" type="VARCHAR(255)"/>
+            <column name="origin_country_code" type="VARCHAR(255)"/>
+            <column name="drug_precursor_type" type="VARCHAR(255)"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="origin_country_id" type="UUID"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+            <column name="deleted_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-19" author="DatEm">
+        <createTable tableName="edit_license_prodocss_history">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_edit_license_prodocss_history"/>
+            </column>
+            <column name="title" type="VARCHAR(255)"/>
+            <column name="content" type="VARCHAR(255)"/>
+            <column name="reason" type="VARCHAR(4000)"/>
+            <column name="action" type="VARCHAR(255)"/>
+            <column name="stt_step" type="INT"/>
+            <column name="processing_time" type="DATETIME"/>
+            <column name="start_processing_time" type="DATETIME"/>
+            <column name="total_time_process" type="DOUBLE"/>
+            <column name="old_data" type="oid"/>
+            <column name="new_data" type="oid"/>
+            <column name="exception_message" type="VARCHAR(255)"/>
+            <column name="exception_detail" type="oid"/>
+            <column name="is_success" type="BOOLEAN"/>
+            <column name="request_edit_license_id" type="UUID"/>
+            <column name="processor_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-20" author="DatEm">
+        <createTable tableName="edit_pending_license">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_edit_pending_license"/>
+            </column>
+            <column name="title" type="VARCHAR(255)"/>
+            <column name="content" type="VARCHAR(255)"/>
+            <column name="reason" type="VARCHAR(4000)"/>
+            <column name="action" type="VARCHAR(255)"/>
+            <column name="stt_step" type="INT"/>
+            <column name="processing_time" type="DATETIME"/>
+            <column name="start_processing_time" type="DATETIME"/>
+            <column name="total_time_process" type="DOUBLE"/>
+            <column name="old_data" type="oid"/>
+            <column name="new_data" type="oid"/>
+            <column name="exception_message" type="VARCHAR(255)"/>
+            <column name="exception_detail" type="oid"/>
+            <column name="is_success" type="BOOLEAN"/>
+            <column name="request_edit_license_id" type="UUID"/>
+            <column name="processor_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-21" author="DatEm">
+        <createTable tableName="generate_number_send_bca">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_generate_number_send_bca"/>
+            </column>
+            <column name="year" type="INT"/>
+            <column name="document_type_code" type="VARCHAR(255)"/>
+            <column name="current_number" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-22" author="DatEm">
+        <createTable tableName="give_back_request">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_give_back_request"/>
+            </column>
+            <column name="reason" type="VARCHAR(255)"/>
+            <column name="send_date" type="DATETIME"/>
+            <column name="sender_name" type="VARCHAR(255)"/>
+            <column name="sender_code" type="VARCHAR(255)"/>
+            <column name="process_date" type="DATETIME"/>
+            <column name="processer_name" type="VARCHAR(255)"/>
+            <column name="processer_code" type="VARCHAR(255)"/>
+            <column name="extension" type="VARCHAR(255)"/>
+            <column name="original_file_name" type="VARCHAR(255)"/>
+            <column name="id_in_file_server" type="UUID"/>
+            <column name="link" type="VARCHAR(255)"/>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+            <column name="sender_id" type="UUID"/>
+            <column name="processer_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-23" author="DatEm">
+        <createTable tableName="jhi_date_time_wrapper">
+            <column name="id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_jhi_date_time_wrapper"/>
+            </column>
+            <column name="instant" type="DATETIME"/>
+            <column name="local_date_time" type="DATETIME"/>
+            <column name="offset_date_time" type="timestamp"/>
+            <column name="zoned_date_time" type="timestamp"/>
+            <column name="local_time" type="TIME"/>
+            <column name="offset_time" type="time"/>
+            <column name="local_date" type="DATE"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-24" author="DatEm">
+        <createTable tableName="jhi_user">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_jhi_user"/>
+            </column>
+            <column name="user_name" type="VARCHAR(255)"/>
+            <column name="password" type="VARCHAR(255)"/>
+            <column name="full_name" type="VARCHAR(255)"/>
+            <column name="email" type="VARCHAR(255)"/>
+            <column name="phone_number" type="VARCHAR(255)"/>
+            <column name="avatar" type="VARCHAR(255)"/>
+            <column name="organization_name" type="VARCHAR(255)"/>
+            <column name="organization_code" type="VARCHAR(255)"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="refresh_token" type="VARCHAR(255)"/>
+            <column name="refresh_token_expiration_time" type="DATETIME"/>
+            <column name="user_type" type="VARCHAR(255)"/>
+            <column name="ad_user_info" type="VARCHAR(8888)"/>
+            <column name="organization_id" type="UUID"/>
+            <column name="rank_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-25" author="DatEm">
+        <createTable tableName="license">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_license"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="version" type="INT"/>
+            <column name="issued_date" type="DATETIME"/>
+            <column name="issued_by_name" type="VARCHAR(255)"/>
+            <column name="governing_body_name" type="VARCHAR(255)"/>
+            <column name="sign_date" type="DATETIME"/>
+            <column name="sign_name" type="VARCHAR(255)"/>
+            <column name="effective_date" type="DATETIME"/>
+            <column name="expiry_date" type="DATETIME"/>
+            <column name="license_number" type="VARCHAR(255)"/>
+            <column name="id_in_file_server" type="UUID"/>
+            <column name="license_file_name" type="VARCHAR(255)"/>
+            <column name="loai_hinh" type="VARCHAR(255)"/>
+            <column name="purpose" type="VARCHAR(4000)"/>
+            <column name="transportation_info" type="VARCHAR(255)"/>
+            <column name="im_export_start_date" type="DATETIME"/>
+            <column name="im_export_end_date" type="DATETIME"/>
+            <column name="im_export_number_of_times" type="INT"/>
+            <column name="im_export_date_and_number_of_times" type="VARCHAR(255)"/>
+            <column name="hinh_thuc" type="VARCHAR(255)"/>
+            <column name="loai_ho_so" type="VARCHAR(255)"/>
+            <column name="loai_giay_to_mua_ban" type="VARCHAR(255)"/>
+            <column name="so_huu_loai_giay_to_mua_ban" type="VARCHAR(255)"/>
+            <column name="contract_number" type="VARCHAR(255)"/>
+            <column name="contract_signed_date" type="DATETIME"/>
+            <column name="contract_company_name" type="VARCHAR(255)"/>
+            <column name="text_deligate_sign" type="VARCHAR(255)"/>
+            <column name="text_rank_sign" type="VARCHAR(255)"/>
+            <column name="address" type="VARCHAR(255)"/>
+            <column name="province_code" type="VARCHAR(255)"/>
+            <column name="district_code" type="VARCHAR(255)"/>
+            <column name="ward_code" type="VARCHAR(255)"/>
+            <column name="tax_code" type="VARCHAR(255)"/>
+            <column name="is_send_license" type="BOOLEAN"/>
+            <column name="is_edit_license" type="BOOLEAN"/>
+            <column name="is_retrieve_license" type="BOOLEAN"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="issued_by_id" type="UUID"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-26" author="DatEm">
+        <createTable tableName="license_border_gate">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_license_border_gate"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="licenses_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-27" author="DatEm">
+        <createTable tableName="license_drug_precursor">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_license_drug_precursor"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="stt" type="INT"/>
+            <column name="cas_code" type="VARCHAR(255)"/>
+            <column name="hs_code" type="VARCHAR(255)"/>
+            <column name="hs_code_mix" type="VARCHAR(255)"/>
+            <column name="viet_namese_name" type="VARCHAR(255)"/>
+            <column name="english_name" type="VARCHAR(255)"/>
+            <column name="iupac_name" type="VARCHAR(255)"/>
+            <column name="trace_name" type="VARCHAR(255)"/>
+            <column name="formula_chemical" type="VARCHAR(255)"/>
+            <column name="concentration" type="VARCHAR(255)"/>
+            <column name="concentration_min" type="DOUBLE"/>
+            <column name="concentration_max" type="DOUBLE"/>
+            <column name="stastus" type="VARCHAR(255)"/>
+            <column name="quantity" type="DOUBLE"/>
+            <column name="custom_quantity" type="DOUBLE"/>
+            <column name="remaining_quantity" type="DOUBLE"/>
+            <column name="quantity_unit_name" type="VARCHAR(255)"/>
+            <column name="quantity_unit_code" type="VARCHAR(255)"/>
+            <column name="describe" type="VARCHAR(4000)"/>
+            <column name="origin_country_name" type="VARCHAR(255)"/>
+            <column name="origin_country_code" type="VARCHAR(255)"/>
+            <column name="loai_giay_to_mua_ban" type="VARCHAR(255)"/>
+            <column name="so_huu_loai_giay_to_mua_ban" type="VARCHAR(255)"/>
+            <column name="contract_number" type="VARCHAR(255)"/>
+            <column name="contract_signed_date" type="DATETIME"/>
+            <column name="contract_company_name" type="VARCHAR(255)"/>
+            <column name="consignee" type="VARCHAR(255)"/>
+            <column name="license_id" type="UUID"/>
+            <column name="quantity_unit_id" type="UUID"/>
+            <column name="origin_country_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-28" author="DatEm">
+        <createTable tableName="license_history">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_license_history"/>
+            </column>
+            <column name="change_info" type="oid"/>
+            <column name="old_info" type="oid"/>
+            <column name="new_info" type="oid"/>
+            <column name="action" type="VARCHAR(255)"/>
+            <column name="title" type="VARCHAR(255)"/>
+            <column name="content" type="VARCHAR(255)"/>
+            <column name="action_time" type="DATETIME"/>
+            <column name="processor_name" type="VARCHAR(255)"/>
+            <column name="processor_code" type="VARCHAR(255)"/>
+            <column name="license_id" type="UUID"/>
+            <column name="processor_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-29" author="DatEm">
+        <createTable tableName="license_number_year">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_license_number_year"/>
+            </column>
+            <column name="year" type="INT"/>
+            <column name="document_type_code" type="VARCHAR(255)"/>
+            <column name="current_number" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-30" author="DatEm">
+        <createTable tableName="nsw_status">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_nsw_status"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-31" author="DatEm">
+        <createTable tableName="organization">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_organization"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="parent_id" type="UUID"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+            <column name="deleted_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-32" author="DatEm">
+        <createTable tableName="origin_country">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_origin_country"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-33" author="DatEm">
+        <createTable tableName="process">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_process"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="loai_quy_trinh" type="VARCHAR(255)"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+            <column name="deleted_id" type="UUID"/>
+            <column name="init_step_status_id" type="UUID"/>
+            <column name="initnswwith_draw_status_id" type="UUID"/>
+            <column name="approvenswwith_draw_status_id" type="UUID"/>
+            <column name="initnswedit_status_id" type="UUID"/>
+            <column name="approvenswedit_status_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-34" author="DatEm">
+        <createTable tableName="process_doc">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_process_doc"/>
+            </column>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="loai_quy_trinh" type="VARCHAR(255)"/>
+            <column name="init_step_status_id" type="UUID"/>
+            <column name="initnswwith_draw_status_id" type="UUID"/>
+            <column name="approvenswwith_draw_status_id" type="UUID"/>
+            <column name="initnswedit_status_id" type="UUID"/>
+            <column name="approvenswedit_status_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-35" author="DatEm">
+        <createTable tableName="province">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_province"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-36" author="DatEm">
+        <createTable tableName="quantity_unit">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_quantity_unit"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-37" author="DatEm">
+        <createTable tableName="rank">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rank"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="text_deligate_sign" type="VARCHAR(255)"/>
+            <column name="text_rank_sign" type="VARCHAR(255)"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+            <column name="deleted_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-38" author="DatEm">
+        <createTable tableName="rel_jhi_user__roles">
+            <column name="jhi_user_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_jhi_user__roles"/>
+            </column>
+            <column name="roles_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_jhi_user__roles"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-39" author="DatEm">
+        <createTable tableName="rel_jhi_user__user_groups">
+            <column name="jhi_user_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_jhi_user__user_groups"/>
+            </column>
+            <column name="user_groups_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_jhi_user__user_groups"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-40" author="DatEm">
+        <createTable tableName="rel_process__user_groups">
+            <column name="process_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_process__user_groups"/>
+            </column>
+            <column name="user_groups_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_process__user_groups"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-41" author="DatEm">
+        <createTable tableName="rel_process_doc__user_groups">
+            <column name="process_doc_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_process_doc__user_groups"/>
+            </column>
+            <column name="user_groups_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_process_doc__user_groups"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-42" author="DatEm">
+        <createTable tableName="rel_step__user_in_steps">
+            <column name="step_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_step__user_in_steps"/>
+            </column>
+            <column name="user_in_steps_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_step__user_in_steps"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-43" author="DatEm">
+        <createTable tableName="rel_step_doc__user_in_step_docs">
+            <column name="step_doc_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_step_doc__user_in_step_docs"/>
+            </column>
+            <column name="user_in_step_docs_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_step_doc__user_in_step_docs"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-44" author="DatEm">
+        <createTable tableName="rel_step_in_process__user_in_steps">
+            <column name="step_in_process_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_step_in_process__user_in_steps"/>
+            </column>
+            <column name="user_in_steps_id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_rel_step_in_process__user_in_steps"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-45" author="DatEm">
+        <createTable tableName="request_edit_doc">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_request_edit_doc"/>
+            </column>
+            <column name="receive_time" type="DATETIME"/>
+            <column name="step_doc_stt" type="INT"/>
+            <column name="reason" type="VARCHAR(2000)"/>
+            <column name="doc_data_edit" type="oid"/>
+            <column name="doc_data" type="oid"/>
+            <column name="change_info" type="oid"/>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="process_reason" type="VARCHAR(1000)"/>
+            <column name="process_time" type="DATETIME"/>
+            <column name="processor_name" type="VARCHAR(255)"/>
+            <column name="processor_code" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+            <column name="processor_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-46" author="DatEm">
+        <createTable tableName="request_edit_license">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_request_edit_license"/>
+            </column>
+            <column name="action" type="VARCHAR(255)"/>
+            <column name="stt_execution" type="INT"/>
+            <column name="request_user_id" type="UUID"/>
+            <column name="processing_time_request" type="DATETIME"/>
+            <column name="approve_user_id" type="UUID"/>
+            <column name="processing_time_approve" type="DATETIME"/>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="doc_data_edit" type="oid"/>
+            <column name="doc_data" type="oid"/>
+            <column name="document_data_edit" type="oid"/>
+            <column name="document_data" type="oid"/>
+            <column name="reason" type="VARCHAR(4000)"/>
+            <column name="document_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-47" author="DatEm">
+        <createTable tableName="request_retrieve_license">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_request_retrieve_license"/>
+            </column>
+            <column name="action" type="VARCHAR(255)"/>
+            <column name="stt_execution" type="INT"/>
+            <column name="request_user_id" type="UUID"/>
+            <column name="processing_time_request" type="DATETIME"/>
+            <column name="approve_user_id" type="UUID"/>
+            <column name="processing_time_approve" type="DATETIME"/>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="reason" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-48" author="DatEm">
+        <createTable tableName="request_withdraw_doc">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_request_withdraw_doc"/>
+            </column>
+            <column name="receive_time" type="DATETIME"/>
+            <column name="step_doc_stt" type="INT"/>
+            <column name="reason" type="VARCHAR(2000)"/>
+            <column name="status" type="VARCHAR(255)"/>
+            <column name="process_reason" type="VARCHAR(1000)"/>
+            <column name="process_time" type="DATETIME"/>
+            <column name="processor_name" type="VARCHAR(255)"/>
+            <column name="processor_code" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+            <column name="processor_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-49" author="DatEm">
+        <createTable tableName="retrieve_license_prodocss_history">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_retrieve_license_prodocss_history"/>
+            </column>
+            <column name="title" type="VARCHAR(255)"/>
+            <column name="content" type="VARCHAR(255)"/>
+            <column name="reason" type="VARCHAR(255)"/>
+            <column name="action" type="VARCHAR(255)"/>
+            <column name="stt_step" type="INT"/>
+            <column name="processing_time" type="DATETIME"/>
+            <column name="start_processing_time" type="DATETIME"/>
+            <column name="total_time_process" type="DOUBLE"/>
+            <column name="old_data" type="oid"/>
+            <column name="new_data" type="oid"/>
+            <column name="exception_message" type="VARCHAR(255)"/>
+            <column name="exception_detail" type="oid"/>
+            <column name="is_success" type="BOOLEAN"/>
+            <column name="request_retrieve_license_id" type="UUID"/>
+            <column name="processor_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-50" author="DatEm">
+        <createTable tableName="role">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_role"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+            <column name="deleted_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-51" author="DatEm">
+        <createTable tableName="signature_information">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_signature_information"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="image_width" type="FLOAT"/>
+            <column name="image_height" type="FLOAT"/>
+            <column name="image_sign_base_64" type="oid"/>
+            <column name="user_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-52" author="DatEm">
+        <createTable tableName="status">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_status"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-53" author="DatEm">
+        <createTable tableName="step">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_step"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="is_refuse_nsw_doc" type="BOOLEAN"/>
+            <column name="is_request_edit_nsw_doc" type="BOOLEAN"/>
+            <column name="is_receive_nsw_doc" type="BOOLEAN"/>
+            <column name="is_licensing_nsw_doc" type="BOOLEAN"/>
+            <column name="is_edit_license_nsw_doc" type="BOOLEAN"/>
+            <column name="is_retrieve_license_nsw_doc" type="BOOLEAN"/>
+            <column name="is_refuse_doc" type="BOOLEAN"/>
+            <column name="is_give_back_doc" type="BOOLEAN"/>
+            <column name="is_accept_doc" type="BOOLEAN"/>
+            <column name="is_assignment_doc" type="BOOLEAN"/>
+            <column name="is_signature_doc" type="BOOLEAN"/>
+            <column name="is_consult_doc" type="BOOLEAN"/>
+            <column name="is_prepare_license_doc" type="BOOLEAN"/>
+            <column name="is_view_license_doc" type="BOOLEAN"/>
+            <column name="is_refuse_request_er_license_doc" type="BOOLEAN"/>
+            <column name="deadline_time" type="DOUBLE"/>
+            <column name="is_final_step" type="BOOLEAN"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+            <column name="deleted_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-54" author="DatEm">
+        <createTable tableName="step_doc">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_step_doc"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="stt_in_process" type="INT"/>
+            <column name="is_refuse_nsw_doc" type="BOOLEAN"/>
+            <column name="status_refuse_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_refuse_nsw_doc" type="UUID"/>
+            <column name="is_request_edit_nsw_doc" type="BOOLEAN"/>
+            <column name="status_request_edit_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_request_edit_nsw_doc" type="UUID"/>
+            <column name="status_edit_as_required_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_edit_as_required_nsw_doc" type="UUID"/>
+            <column name="is_receive_nsw_doc" type="BOOLEAN"/>
+            <column name="status_receive_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_receive_nsw_doc" type="UUID"/>
+            <column name="is_licensing_nsw_doc" type="BOOLEAN"/>
+            <column name="status_licensing_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_licensing_nsw_doc" type="UUID"/>
+            <column name="is_edit_license_nsw_doc" type="BOOLEAN"/>
+            <column name="status_edit_license_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_edit_license_nsw_doc" type="UUID"/>
+            <column name="is_retrieve_license_nsw_doc" type="BOOLEAN"/>
+            <column name="status_retrieve_license_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_retrieve_license_nsw_doc" type="UUID"/>
+            <column name="is_refuse_doc" type="BOOLEAN"/>
+            <column name="status_refuse_doc" type="VARCHAR(255)"/>
+            <column name="status_id_refuse_doc" type="UUID"/>
+            <column name="is_give_back_doc" type="BOOLEAN"/>
+            <column name="status_give_back_doc" type="VARCHAR(255)"/>
+            <column name="status_id_give_back_doc" type="UUID"/>
+            <column name="stt_step_give_back_doc" type="INT"/>
+            <column name="is_accept_doc" type="BOOLEAN"/>
+            <column name="status_accept_doc" type="VARCHAR(255)"/>
+            <column name="status_id_accept_doc" type="UUID"/>
+            <column name="is_approve_doc" type="BOOLEAN"/>
+            <column name="status_approve_doc" type="VARCHAR(255)"/>
+            <column name="status_id_approve_doc" type="UUID"/>
+            <column name="is_assignment_doc" type="BOOLEAN"/>
+            <column name="status_assignment_doc" type="VARCHAR(255)"/>
+            <column name="status_id_assignment_doc" type="UUID"/>
+            <column name="is_signature_doc" type="BOOLEAN"/>
+            <column name="status_signature_doc" type="VARCHAR(255)"/>
+            <column name="status_id_signature_doc" type="UUID"/>
+            <column name="is_consult_doc" type="BOOLEAN"/>
+            <column name="status_consult_doc" type="VARCHAR(255)"/>
+            <column name="status_id_consult_doc" type="UUID"/>
+            <column name="is_prepare_license_doc" type="BOOLEAN"/>
+            <column name="status_prepare_license_doc" type="VARCHAR(255)"/>
+            <column name="status_id_prepare_license_doc" type="UUID"/>
+            <column name="is_view_license_doc" type="BOOLEAN"/>
+            <column name="status_view_license_doc" type="VARCHAR(255)"/>
+            <column name="status_id_view_license_doc" type="UUID"/>
+            <column name="is_refuse_request_er_license_doc" type="BOOLEAN"/>
+            <column name="status_refuse_request_er_license_doc" type="VARCHAR(255)"/>
+            <column name="status_id_refuse_request_er_license_doc" type="UUID"/>
+            <column name="is_export_cvc_04" type="BOOLEAN"/>
+            <column name="status_export_cvc_04" type="VARCHAR(255)"/>
+            <column name="status_id_export_cvc_04" type="UUID"/>
+            <column name="sign_user_id_export_cvc_04" type="UUID"/>
+            <column name="sign_name_export_cvc_04" type="VARCHAR(255)"/>
+            <column name="sign_rank_export_cvc_04" type="VARCHAR(255)"/>
+            <column name="sign_deligate_export_cvc_04" type="VARCHAR(255)"/>
+            <column name="is_recall_doc" type="BOOLEAN"/>
+            <column name="status_recall_doc" type="VARCHAR(255)"/>
+            <column name="status_id_recall_doc" type="UUID"/>
+            <column name="is_handle_nsw_request_edit" type="BOOLEAN"/>
+            <column name="deadline_time" type="DOUBLE"/>
+            <column name="is_final_step" type="BOOLEAN"/>
+            <column name="is_processing" type="BOOLEAN"/>
+            <column name="active_time" type="DATETIME"/>
+            <column name="completed_time" type="DATETIME"/>
+            <column name="is_action_completed" type="BOOLEAN"/>
+            <column name="executed_action_name" type="VARCHAR(255)"/>
+            <column name="default_user_id" type="UUID"/>
+            <column name="user_group_id" type="UUID"/>
+            <column name="process_doc_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-55" author="DatEm">
+        <createTable tableName="step_in_process">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_step_in_process"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="stt_in_process" type="INT"/>
+            <column name="is_refuse_nsw_doc" type="BOOLEAN"/>
+            <column name="status_refuse_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_refuse_nsw_doc" type="UUID"/>
+            <column name="is_request_edit_nsw_doc" type="BOOLEAN"/>
+            <column name="status_request_edit_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_request_edit_nsw_doc" type="UUID"/>
+            <column name="status_edit_as_required_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_edit_as_required_nsw_doc" type="UUID"/>
+            <column name="is_receive_nsw_doc" type="BOOLEAN"/>
+            <column name="status_receive_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_receive_nsw_doc" type="UUID"/>
+            <column name="is_licensing_nsw_doc" type="BOOLEAN"/>
+            <column name="status_licensing_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_licensing_nsw_doc" type="UUID"/>
+            <column name="is_edit_license_nsw_doc" type="BOOLEAN"/>
+            <column name="status_edit_license_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_edit_license_nsw_doc" type="UUID"/>
+            <column name="is_retrieve_license_nsw_doc" type="BOOLEAN"/>
+            <column name="status_retrieve_license_nsw_doc" type="VARCHAR(255)"/>
+            <column name="status_id_retrieve_license_nsw_doc" type="UUID"/>
+            <column name="is_refuse_doc" type="BOOLEAN"/>
+            <column name="status_refuse_doc" type="VARCHAR(255)"/>
+            <column name="status_id_refuse_doc" type="UUID"/>
+            <column name="is_give_back_doc" type="BOOLEAN"/>
+            <column name="status_give_back_doc" type="VARCHAR(255)"/>
+            <column name="status_id_give_back_doc" type="UUID"/>
+            <column name="stt_step_give_back_doc" type="INT"/>
+            <column name="is_accept_doc" type="BOOLEAN"/>
+            <column name="status_accept_doc" type="VARCHAR(255)"/>
+            <column name="status_id_accept_doc" type="UUID"/>
+            <column name="is_approve_doc" type="BOOLEAN"/>
+            <column name="status_approve_doc" type="VARCHAR(255)"/>
+            <column name="status_id_approve_doc" type="UUID"/>
+            <column name="is_assignment_doc" type="BOOLEAN"/>
+            <column name="status_assignment_doc" type="VARCHAR(255)"/>
+            <column name="status_id_assignment_doc" type="UUID"/>
+            <column name="is_signature_doc" type="BOOLEAN"/>
+            <column name="status_signature_doc" type="VARCHAR(255)"/>
+            <column name="status_id_signature_doc" type="UUID"/>
+            <column name="is_consult_doc" type="BOOLEAN"/>
+            <column name="status_consult_doc" type="VARCHAR(255)"/>
+            <column name="status_id_consult_doc" type="UUID"/>
+            <column name="is_prepare_license_doc" type="BOOLEAN"/>
+            <column name="status_prepare_license_doc" type="VARCHAR(255)"/>
+            <column name="status_id_prepare_license_doc" type="UUID"/>
+            <column name="is_view_license_doc" type="BOOLEAN"/>
+            <column name="status_view_license_doc" type="VARCHAR(255)"/>
+            <column name="status_id_view_license_doc" type="UUID"/>
+            <column name="is_refuse_request_er_license_doc" type="BOOLEAN"/>
+            <column name="status_refuse_request_er_license_doc" type="VARCHAR(255)"/>
+            <column name="status_id_refuse_request_er_license_doc" type="UUID"/>
+            <column name="is_export_cvc_04" type="BOOLEAN"/>
+            <column name="status_export_cvc_04" type="VARCHAR(255)"/>
+            <column name="status_id_export_cvc_04" type="UUID"/>
+            <column name="sign_user_id_export_cvc_04" type="UUID"/>
+            <column name="sign_name_export_cvc_04" type="VARCHAR(255)"/>
+            <column name="sign_rank_export_cvc_04" type="VARCHAR(255)"/>
+            <column name="sign_deligate_export_cvc_04" type="VARCHAR(255)"/>
+            <column name="is_recall_doc" type="BOOLEAN"/>
+            <column name="status_recall_doc" type="VARCHAR(255)"/>
+            <column name="status_id_recall_doc" type="UUID"/>
+            <column name="is_handle_nsw_request_edit" type="BOOLEAN"/>
+            <column name="deadline_time" type="DOUBLE"/>
+            <column name="is_final_step" type="BOOLEAN"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+            <column name="deleted_id" type="UUID"/>
+            <column name="process_id" type="UUID"/>
+            <column name="default_user_id" type="UUID"/>
+            <column name="user_group_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-56" author="DatEm">
+        <createTable tableName="step_status">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_step_status"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="description" type="VARCHAR(500)"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+            <column name="deleted_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-57" author="DatEm">
+        <createTable tableName="terms">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_terms"/>
+            </column>
+            <column name="content" type="oid"/>
+            <column name="description" type="VARCHAR(255)"/>
+            <column name="is_apply_in_nsw" type="BOOLEAN"/>
+            <column name="sync_nsw_user_name" type="VARCHAR(255)"/>
+            <column name="sync_nsw_time" type="DATETIME"/>
+            <column name="sync_nsw_schedule_time" type="DATETIME"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+            <column name="deleted_id" type="UUID"/>
+            <column name="syncnswuser_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-58" author="DatEm">
+        <createTable tableName="user_group">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_user_group"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="created_date" type="DATETIME"/>
+            <column name="created_name" type="VARCHAR(255)"/>
+            <column name="modified_date" type="DATETIME"/>
+            <column name="modified_name" type="VARCHAR(255)"/>
+            <column name="is_deleted" type="BOOLEAN"/>
+            <column name="deleted_date" type="DATETIME"/>
+            <column name="deleted_name" type="VARCHAR(255)"/>
+            <column name="is_activated" type="BOOLEAN"/>
+            <column name="created_id" type="UUID"/>
+            <column name="modified_id" type="UUID"/>
+            <column name="deleted_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-59" author="DatEm">
+        <createTable tableName="user_in_document">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_user_in_document"/>
+            </column>
+            <column name="document_nsw_code" type="VARCHAR(255)"/>
+            <column name="document_code" type="VARCHAR(255)"/>
+            <column name="user_full_name" type="VARCHAR(255)"/>
+            <column name="user_code" type="VARCHAR(255)"/>
+            <column name="loai_quy_trinh" type="VARCHAR(255)"/>
+            <column name="join_time" type="DATETIME"/>
+            <column name="document_id" type="UUID"/>
+            <column name="user_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-60" author="DatEm">
+        <createTable tableName="vehicle">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_vehicle"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-61" author="DatEm">
+        <createTable tableName="ward">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_ward"/>
+            </column>
+            <column name="stt" type="INT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="district_code" type="VARCHAR(255)"/>
+            <column name="district_id" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1748947461397-62" author="DatEm">
+        <addUniqueConstraint columnNames="tax_code" constraintName="uc_company_info_tax_code" tableName="company_info"/>
+    </changeSet>
+    <changeSet id="1748947461397-63" author="DatEm">
+        <addUniqueConstraint columnNames="document_id" constraintName="uc_document_content_document"
+                             tableName="document_content"/>
+    </changeSet>
+    <changeSet id="1748947461397-64" author="DatEm">
+        <addUniqueConstraint columnNames="edit_license_process_id" constraintName="uc_document_editlicenseprocess"
+                             tableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-65" author="DatEm">
+        <addUniqueConstraint columnNames="license_id" constraintName="uc_document_license" tableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-66" author="DatEm">
+        <addUniqueConstraint columnNames="nsw_code" constraintName="uc_document_nsw_code" tableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-67" author="DatEm">
+        <addUniqueConstraint columnNames="process_id" constraintName="uc_document_process" tableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-68" author="DatEm">
+        <addUniqueConstraint columnNames="retrieve_license_process_id"
+                             constraintName="uc_document_retrievelicenseprocess" tableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-69" author="DatEm">
+        <addUniqueConstraint columnNames="user_name" constraintName="uc_jhi_user_user_name" tableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-70" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="district_id" baseTableName="company_info"
+                                 constraintName="FK_COMPANY_INFO_ON_DISTRICT" referencedColumnNames="id"
+                                 referencedTableName="district"/>
+    </changeSet>
+    <changeSet id="1748947461397-71" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="province_id" baseTableName="company_info"
+                                 constraintName="FK_COMPANY_INFO_ON_PROVINCE" referencedColumnNames="id"
+                                 referencedTableName="province"/>
+    </changeSet>
+    <changeSet id="1748947461397-72" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="ward_id" baseTableName="company_info"
+                                 constraintName="FK_COMPANY_INFO_ON_WARD" referencedColumnNames="id"
+                                 referencedTableName="ward"/>
+    </changeSet>
+    <changeSet id="1748947461397-73" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="province_id" baseTableName="district"
+                                 constraintName="FK_DISTRICT_ON_PROVINCE" referencedColumnNames="id"
+                                 referencedTableName="province"/>
+    </changeSet>
+    <changeSet id="1748947461397-74" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_history_id" baseTableName="document_attachment_history"
+                                 constraintName="FK_DOCUMENT_ATTACHMENT_HISTORY_ON_DOCUMENTHISTORY"
+                                 referencedColumnNames="id" referencedTableName="document_history"/>
+    </changeSet>
+    <changeSet id="1748947461397-75" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="doc_attachment_type_id" baseTableName="document_attachment"
+                                 constraintName="FK_DOCUMENT_ATTACHMENT_ON_DOCATTACHMENTTYPE" referencedColumnNames="id"
+                                 referencedTableName="document_attachment_type"/>
+    </changeSet>
+    <changeSet id="1748947461397-76" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_attachment"
+                                 constraintName="FK_DOCUMENT_ATTACHMENT_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-77" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_border_gate"
+                                 constraintName="FK_DOCUMENT_BORDER_GATE_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-78" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_content"
+                                 constraintName="FK_DOCUMENT_CONTENT_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-79" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_custom_formality"
+                                 constraintName="FK_DOCUMENT_CUSTOM_FORMALITY_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-80" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_drug_precursor"
+                                 constraintName="FK_DOCUMENT_DRUG_PRECURSOR_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-81" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="origin_country_id" baseTableName="document_drug_precursor"
+                                 constraintName="FK_DOCUMENT_DRUG_PRECURSOR_ON_ORIGINCOUNTRY" referencedColumnNames="id"
+                                 referencedTableName="origin_country"/>
+    </changeSet>
+    <changeSet id="1748947461397-82" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="quantity_unit_id" baseTableName="document_drug_precursor"
+                                 constraintName="FK_DOCUMENT_DRUG_PRECURSOR_ON_QUANTITYUNIT" referencedColumnNames="id"
+                                 referencedTableName="quantity_unit"/>
+    </changeSet>
+    <changeSet id="1748947461397-83" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_history"
+                                 constraintName="FK_DOCUMENT_HISTORY_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-84" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="document_history"
+                                 constraintName="FK_DOCUMENT_HISTORY_ON_PROCESSOR" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-85" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="approve_edit_license_user_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_APPROVEEDITLICENSEUSER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-86" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="approve_retrieve_license_user_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_APPROVERETRIEVELICENSEUSER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-87" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="district_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_DISTRICT" referencedColumnNames="id"
+                                 referencedTableName="district"/>
+    </changeSet>
+    <changeSet id="1748947461397-88" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_type_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_DOCUMENTTYPE" referencedColumnNames="id"
+                                 referencedTableName="document_type"/>
+    </changeSet>
+    <changeSet id="1748947461397-89" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="edit_license_process_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_EDITLICENSEPROCESS" referencedColumnNames="id"
+                                 referencedTableName="process_doc"/>
+    </changeSet>
+    <changeSet id="1748947461397-90" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="expert_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_EXPERT" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-91" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="issued_by_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_ISSUEDBY" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-92" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="license_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_LICENSE" referencedColumnNames="id"
+                                 referencedTableName="license"/>
+    </changeSet>
+    <changeSet id="1748947461397-93" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="nsw_status_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_NSWSTATUS" referencedColumnNames="id"
+                                 referencedTableName="nsw_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-94" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="process_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_PROCESS" referencedColumnNames="id"
+                                 referencedTableName="process_doc"/>
+    </changeSet>
+    <changeSet id="1748947461397-95" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="production_district_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_PRODUCTIONDISTRICT" referencedColumnNames="id"
+                                 referencedTableName="district"/>
+    </changeSet>
+    <changeSet id="1748947461397-96" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="production_province_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_PRODUCTIONPROVINCE" referencedColumnNames="id"
+                                 referencedTableName="province"/>
+    </changeSet>
+    <changeSet id="1748947461397-97" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="production_ward_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_PRODUCTIONWARD" referencedColumnNames="id"
+                                 referencedTableName="ward"/>
+    </changeSet>
+    <changeSet id="1748947461397-98" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="province_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_PROVINCE" referencedColumnNames="id"
+                                 referencedTableName="province"/>
+    </changeSet>
+    <changeSet id="1748947461397-99" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="request_edit_license_user_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_REQUESTEDITLICENSEUSER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-100" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="request_retrieve_license_user_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_REQUESTRETRIEVELICENSEUSER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-101" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="retrieve_license_process_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_RETRIEVELICENSEPROCESS" referencedColumnNames="id"
+                                 referencedTableName="process_doc"/>
+    </changeSet>
+    <changeSet id="1748947461397-102" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="status_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_STATUS" referencedColumnNames="id"
+                                 referencedTableName="status"/>
+    </changeSet>
+    <changeSet id="1748947461397-103" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="step_status_id" baseTableName="document"
+                                 constraintName="FK_DOCUMENT_ON_STEPSTATUS" referencedColumnNames="id"
+                                 referencedTableName="step_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-104" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="ward_id" baseTableName="document" constraintName="FK_DOCUMENT_ON_WARD"
+                                 referencedColumnNames="id" referencedTableName="ward"/>
+    </changeSet>
+    <changeSet id="1748947461397-105" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="document_type"
+                                 constraintName="FK_DOCUMENT_TYPE_ON_CREATED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-106" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="document_type"
+                                 constraintName="FK_DOCUMENT_TYPE_ON_DELETED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-107" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="edit_license_process_id" baseTableName="document_type"
+                                 constraintName="FK_DOCUMENT_TYPE_ON_EDITLICENSEPROCESS" referencedColumnNames="id"
+                                 referencedTableName="process"/>
+    </changeSet>
+    <changeSet id="1748947461397-108" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="document_type"
+                                 constraintName="FK_DOCUMENT_TYPE_ON_MODIFIED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-109" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="process_id" baseTableName="document_type"
+                                 constraintName="FK_DOCUMENT_TYPE_ON_PROCESS" referencedColumnNames="id"
+                                 referencedTableName="process"/>
+    </changeSet>
+    <changeSet id="1748947461397-110" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="retrieve_license_process_id" baseTableName="document_type"
+                                 constraintName="FK_DOCUMENT_TYPE_ON_RETRIEVELICENSEPROCESS" referencedColumnNames="id"
+                                 referencedTableName="process"/>
+    </changeSet>
+    <changeSet id="1748947461397-111" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_vehicle"
+                                 constraintName="FK_DOCUMENT_VEHICLE_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-112" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="drug_precursor"
+                                 constraintName="FK_DRUG_PRECURSOR_ON_CREATED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-113" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="drug_precursor"
+                                 constraintName="FK_DRUG_PRECURSOR_ON_DELETED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-114" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="drug_precursor"
+                                 constraintName="FK_DRUG_PRECURSOR_ON_MODIFIED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-115" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="origin_country_id" baseTableName="drug_precursor"
+                                 constraintName="FK_DRUG_PRECURSOR_ON_ORIGINCOUNTRY" referencedColumnNames="id"
+                                 referencedTableName="origin_country"/>
+    </changeSet>
+    <changeSet id="1748947461397-116" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="edit_license_prodocss_history"
+                                 constraintName="FK_EDIT_LICENSE_PRODOCSS_HISTORY_ON_PROCESSOR"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-117" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="request_edit_license_id" baseTableName="edit_license_prodocss_history"
+                                 constraintName="FK_EDIT_LICENSE_PRODOCSS_HISTORY_ON_REQUEST_EDIT_LICENSE"
+                                 referencedColumnNames="id" referencedTableName="request_edit_license"/>
+    </changeSet>
+    <changeSet id="1748947461397-118" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="edit_pending_license"
+                                 constraintName="FK_EDIT_PENDING_LICENSE_ON_PROCESSOR" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-119" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="request_edit_license_id" baseTableName="edit_pending_license"
+                                 constraintName="FK_EDIT_PENDING_LICENSE_ON_REQUEST_EDIT_LICENSE"
+                                 referencedColumnNames="id" referencedTableName="request_edit_license"/>
+    </changeSet>
+    <changeSet id="1748947461397-120" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="give_back_request"
+                                 constraintName="FK_GIVE_BACK_REQUEST_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-121" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="processer_id" baseTableName="give_back_request"
+                                 constraintName="FK_GIVE_BACK_REQUEST_ON_PROCESSER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-122" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="sender_id" baseTableName="give_back_request"
+                                 constraintName="FK_GIVE_BACK_REQUEST_ON_SENDER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-123" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="organization_id" baseTableName="jhi_user"
+                                 constraintName="FK_JHI_USER_ON_ORGANIZATION" referencedColumnNames="id"
+                                 referencedTableName="organization"/>
+    </changeSet>
+    <changeSet id="1748947461397-124" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="rank_id" baseTableName="jhi_user" constraintName="FK_JHI_USER_ON_RANK"
+                                 referencedColumnNames="id" referencedTableName="rank"/>
+    </changeSet>
+    <changeSet id="1748947461397-125" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="licenses_id" baseTableName="license_border_gate"
+                                 constraintName="FK_LICENSE_BORDER_GATE_ON_LICENSES" referencedColumnNames="id"
+                                 referencedTableName="license"/>
+    </changeSet>
+    <changeSet id="1748947461397-126" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="license_id" baseTableName="license_drug_precursor"
+                                 constraintName="FK_LICENSE_DRUG_PRECURSOR_ON_LICENSE" referencedColumnNames="id"
+                                 referencedTableName="license"/>
+    </changeSet>
+    <changeSet id="1748947461397-127" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="origin_country_id" baseTableName="license_drug_precursor"
+                                 constraintName="FK_LICENSE_DRUG_PRECURSOR_ON_ORIGINCOUNTRY" referencedColumnNames="id"
+                                 referencedTableName="origin_country"/>
+    </changeSet>
+    <changeSet id="1748947461397-128" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="quantity_unit_id" baseTableName="license_drug_precursor"
+                                 constraintName="FK_LICENSE_DRUG_PRECURSOR_ON_QUANTITYUNIT" referencedColumnNames="id"
+                                 referencedTableName="quantity_unit"/>
+    </changeSet>
+    <changeSet id="1748947461397-129" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="license_id" baseTableName="license_history"
+                                 constraintName="FK_LICENSE_HISTORY_ON_LICENSE" referencedColumnNames="id"
+                                 referencedTableName="license"/>
+    </changeSet>
+    <changeSet id="1748947461397-130" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="license_history"
+                                 constraintName="FK_LICENSE_HISTORY_ON_PROCESSOR" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-131" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="license"
+                                 constraintName="FK_LICENSE_ON_CREATED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-132" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="issued_by_id" baseTableName="license"
+                                 constraintName="FK_LICENSE_ON_ISSUEDBY" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-133" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="license"
+                                 constraintName="FK_LICENSE_ON_MODIFIED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-134" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="organization"
+                                 constraintName="FK_ORGANIZATION_ON_CREATED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-135" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="organization"
+                                 constraintName="FK_ORGANIZATION_ON_DELETED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-136" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="organization"
+                                 constraintName="FK_ORGANIZATION_ON_MODIFIED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-137" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="approvenswedit_status_id" baseTableName="process_doc"
+                                 constraintName="FK_PROCESS_DOC_ON_APPROVENSWEDITSTATUS" referencedColumnNames="id"
+                                 referencedTableName="step_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-138" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="approvenswwith_draw_status_id" baseTableName="process_doc"
+                                 constraintName="FK_PROCESS_DOC_ON_APPROVENSWWITHDRAWSTATUS" referencedColumnNames="id"
+                                 referencedTableName="step_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-139" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="initnswedit_status_id" baseTableName="process_doc"
+                                 constraintName="FK_PROCESS_DOC_ON_INITNSWEDITSTATUS" referencedColumnNames="id"
+                                 referencedTableName="step_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-140" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="initnswwith_draw_status_id" baseTableName="process_doc"
+                                 constraintName="FK_PROCESS_DOC_ON_INITNSWWITHDRAWSTATUS" referencedColumnNames="id"
+                                 referencedTableName="step_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-141" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="init_step_status_id" baseTableName="process_doc"
+                                 constraintName="FK_PROCESS_DOC_ON_INITSTEPSTATUS" referencedColumnNames="id"
+                                 referencedTableName="step_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-142" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="approvenswedit_status_id" baseTableName="process"
+                                 constraintName="FK_PROCESS_ON_APPROVENSWEDITSTATUS" referencedColumnNames="id"
+                                 referencedTableName="step_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-143" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="approvenswwith_draw_status_id" baseTableName="process"
+                                 constraintName="FK_PROCESS_ON_APPROVENSWWITHDRAWSTATUS" referencedColumnNames="id"
+                                 referencedTableName="step_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-144" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="process"
+                                 constraintName="FK_PROCESS_ON_CREATED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-145" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="process"
+                                 constraintName="FK_PROCESS_ON_DELETED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-146" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="initnswedit_status_id" baseTableName="process"
+                                 constraintName="FK_PROCESS_ON_INITNSWEDITSTATUS" referencedColumnNames="id"
+                                 referencedTableName="step_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-147" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="initnswwith_draw_status_id" baseTableName="process"
+                                 constraintName="FK_PROCESS_ON_INITNSWWITHDRAWSTATUS" referencedColumnNames="id"
+                                 referencedTableName="step_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-148" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="init_step_status_id" baseTableName="process"
+                                 constraintName="FK_PROCESS_ON_INITSTEPSTATUS" referencedColumnNames="id"
+                                 referencedTableName="step_status"/>
+    </changeSet>
+    <changeSet id="1748947461397-149" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="process"
+                                 constraintName="FK_PROCESS_ON_MODIFIED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-150" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="rank" constraintName="FK_RANK_ON_CREATED"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-151" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="rank" constraintName="FK_RANK_ON_DELETED"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-152" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="rank" constraintName="FK_RANK_ON_MODIFIED"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-153" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="request_edit_doc"
+                                 constraintName="FK_REQUEST_EDIT_DOC_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-154" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="request_edit_doc"
+                                 constraintName="FK_REQUEST_EDIT_DOC_ON_PROCESSOR" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-155" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="approve_user_id" baseTableName="request_edit_license"
+                                 constraintName="FK_REQUEST_EDIT_LICENSE_ON_APPROVE_USER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-156" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="request_edit_license"
+                                 constraintName="FK_REQUEST_EDIT_LICENSE_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-157" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="request_user_id" baseTableName="request_edit_license"
+                                 constraintName="FK_REQUEST_EDIT_LICENSE_ON_REQUEST_USER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-158" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="approve_user_id" baseTableName="request_retrieve_license"
+                                 constraintName="FK_REQUEST_RETRIEVE_LICENSE_ON_APPROVE_USER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-159" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="request_retrieve_license"
+                                 constraintName="FK_REQUEST_RETRIEVE_LICENSE_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-160" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="request_user_id" baseTableName="request_retrieve_license"
+                                 constraintName="FK_REQUEST_RETRIEVE_LICENSE_ON_REQUEST_USER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-161" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="request_withdraw_doc"
+                                 constraintName="FK_REQUEST_WITHDRAW_DOC_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-162" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="request_withdraw_doc"
+                                 constraintName="FK_REQUEST_WITHDRAW_DOC_ON_PROCESSOR" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-163" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="request_retrieve_license_id"
+                                 baseTableName="retrieve_license_prodocss_history"
+                                 constraintName="FK_RETRIEVELICENSEPRODOCSSHISTORY_ON_REQUESTRETRIEVELICENSE"
+                                 referencedColumnNames="id" referencedTableName="request_retrieve_license"/>
+    </changeSet>
+    <changeSet id="1748947461397-164" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="processor_id" baseTableName="retrieve_license_prodocss_history"
+                                 constraintName="FK_RETRIEVE_LICENSE_PRODOCSS_HISTORY_ON_PROCESSOR"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-165" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="role" constraintName="FK_ROLE_ON_CREATED"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-166" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="role" constraintName="FK_ROLE_ON_DELETED"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-167" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="role" constraintName="FK_ROLE_ON_MODIFIED"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-168" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="signature_information"
+                                 constraintName="FK_SIGNATURE_INFORMATION_ON_USER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-169" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="default_user_id" baseTableName="step_doc"
+                                 constraintName="FK_STEP_DOC_ON_DEFAULTUSER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-170" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="process_doc_id" baseTableName="step_doc"
+                                 constraintName="FK_STEP_DOC_ON_PROCESSDOC" referencedColumnNames="id"
+                                 referencedTableName="process_doc"/>
+    </changeSet>
+    <changeSet id="1748947461397-171" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="user_group_id" baseTableName="step_doc"
+                                 constraintName="FK_STEP_DOC_ON_USERGROUP" referencedColumnNames="id"
+                                 referencedTableName="user_group"/>
+    </changeSet>
+    <changeSet id="1748947461397-172" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="step_in_process"
+                                 constraintName="FK_STEP_IN_PROCESS_ON_CREATED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-173" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="default_user_id" baseTableName="step_in_process"
+                                 constraintName="FK_STEP_IN_PROCESS_ON_DEFAULTUSER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-174" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="step_in_process"
+                                 constraintName="FK_STEP_IN_PROCESS_ON_DELETED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-175" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="step_in_process"
+                                 constraintName="FK_STEP_IN_PROCESS_ON_MODIFIED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-176" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="process_id" baseTableName="step_in_process"
+                                 constraintName="FK_STEP_IN_PROCESS_ON_PROCESS" referencedColumnNames="id"
+                                 referencedTableName="process"/>
+    </changeSet>
+    <changeSet id="1748947461397-177" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="user_group_id" baseTableName="step_in_process"
+                                 constraintName="FK_STEP_IN_PROCESS_ON_USERGROUP" referencedColumnNames="id"
+                                 referencedTableName="user_group"/>
+    </changeSet>
+    <changeSet id="1748947461397-178" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="step" constraintName="FK_STEP_ON_CREATED"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-179" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="step" constraintName="FK_STEP_ON_DELETED"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-180" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="step" constraintName="FK_STEP_ON_MODIFIED"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-181" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="step_status"
+                                 constraintName="FK_STEP_STATUS_ON_CREATED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-182" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="step_status"
+                                 constraintName="FK_STEP_STATUS_ON_DELETED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-183" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="step_status"
+                                 constraintName="FK_STEP_STATUS_ON_MODIFIED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-184" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="terms" constraintName="FK_TERMS_ON_CREATED"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-185" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="terms" constraintName="FK_TERMS_ON_DELETED"
+                                 referencedColumnNames="id" referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-186" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="terms"
+                                 constraintName="FK_TERMS_ON_MODIFIED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-187" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="syncnswuser_id" baseTableName="terms"
+                                 constraintName="FK_TERMS_ON_SYNCNSWUSER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-188" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="created_id" baseTableName="user_group"
+                                 constraintName="FK_USER_GROUP_ON_CREATED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-189" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="deleted_id" baseTableName="user_group"
+                                 constraintName="FK_USER_GROUP_ON_DELETED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-190" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="modified_id" baseTableName="user_group"
+                                 constraintName="FK_USER_GROUP_ON_MODIFIED" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-191" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="user_in_document"
+                                 constraintName="FK_USER_IN_DOCUMENT_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1748947461397-192" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="user_in_document"
+                                 constraintName="FK_USER_IN_DOCUMENT_ON_USER" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-193" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="district_id" baseTableName="ward" constraintName="FK_WARD_ON_DISTRICT"
+                                 referencedColumnNames="id" referencedTableName="district"/>
+    </changeSet>
+    <changeSet id="1748947461397-194" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="roles_id" baseTableName="rel_jhi_user__roles"
+                                 constraintName="fk_reljhiuserol_on_role" referencedColumnNames="id"
+                                 referencedTableName="role"/>
+    </changeSet>
+    <changeSet id="1748947461397-195" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="jhi_user_id" baseTableName="rel_jhi_user__roles"
+                                 constraintName="fk_reljhiuserol_on_user" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-196" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="jhi_user_id" baseTableName="rel_jhi_user__user_groups"
+                                 constraintName="fk_reljhiuseusegro_on_user" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-197" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="user_groups_id" baseTableName="rel_jhi_user__user_groups"
+                                 constraintName="fk_reljhiuseusegro_on_user_group" referencedColumnNames="id"
+                                 referencedTableName="user_group"/>
+    </changeSet>
+    <changeSet id="1748947461397-198" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="process_doc_id" baseTableName="rel_process_doc__user_groups"
+                                 constraintName="fk_relprodocusegro_on_process_doc" referencedColumnNames="id"
+                                 referencedTableName="process_doc"/>
+    </changeSet>
+    <changeSet id="1748947461397-199" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="user_groups_id" baseTableName="rel_process_doc__user_groups"
+                                 constraintName="fk_relprodocusegro_on_user_group" referencedColumnNames="id"
+                                 referencedTableName="user_group"/>
+    </changeSet>
+    <changeSet id="1748947461397-200" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="process_id" baseTableName="rel_process__user_groups"
+                                 constraintName="fk_relprousegro_on_process" referencedColumnNames="id"
+                                 referencedTableName="process"/>
+    </changeSet>
+    <changeSet id="1748947461397-201" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="user_groups_id" baseTableName="rel_process__user_groups"
+                                 constraintName="fk_relprousegro_on_user_group" referencedColumnNames="id"
+                                 referencedTableName="user_group"/>
+    </changeSet>
+    <changeSet id="1748947461397-202" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="step_doc_id" baseTableName="rel_step_doc__user_in_step_docs"
+                                 constraintName="fk_relstedocuseinstedoc_on_step_doc" referencedColumnNames="id"
+                                 referencedTableName="step_doc"/>
+    </changeSet>
+    <changeSet id="1748947461397-203" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="user_in_step_docs_id" baseTableName="rel_step_doc__user_in_step_docs"
+                                 constraintName="fk_relstedocuseinstedoc_on_user" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-204" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="step_in_process_id" baseTableName="rel_step_in_process__user_in_steps"
+                                 constraintName="fk_relsteinprouseinste_on_step_in_process" referencedColumnNames="id"
+                                 referencedTableName="step_in_process"/>
+    </changeSet>
+    <changeSet id="1748947461397-205" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="user_in_steps_id" baseTableName="rel_step_in_process__user_in_steps"
+                                 constraintName="fk_relsteinprouseinste_on_user" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+    <changeSet id="1748947461397-206" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="step_id" baseTableName="rel_step__user_in_steps"
+                                 constraintName="fk_relsteuseinste_on_step" referencedColumnNames="id"
+                                 referencedTableName="step"/>
+    </changeSet>
+    <changeSet id="1748947461397-207" author="DatEm">
+        <addForeignKeyConstraint baseColumnNames="user_in_steps_id" baseTableName="rel_step__user_in_steps"
+                                 constraintName="fk_relsteuseinste_on_user" referencedColumnNames="id"
+                                 referencedTableName="jhi_user"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,711 @@
+<form action="" [formGroup]="giayPhepForm" class="flex flex-col items-center">
+    <div
+        class="w-[21cm] min-h-[29.7cm] pt-[2cm] pb-[2cm] pl-[3cm] pr-[1.5cm] border text-[14pt]"
+        style="font-family: 'Times New Roman', Times, serif"
+    >
+        <table class="w-fulll">
+            <tr class="relative">
+                <td
+                    [width]="'30%'"
+                    [align]="'top'"
+                    class="align-top text-center top-0"
+                >
+                    <div class="text-center w-full text-xl uppercase">
+                        <p>{{ "BCT" | transloco | uppercase }}</p>
+                        <p class="font-bold">
+                            {{ "cucHoaChat" | transloco | uppercase }}
+                        </p>
+                    </div>
+                    <div class="flex justify-center">
+                        <div
+                            class="w-1/2 border-b mt-4 mb-2 border-black"
+                        ></div>
+                    </div>
+                    <div class="text-center flex gap-2 mt-2 text-[13pt]">
+                        {{ "so" | transloco }}:
+                        <!-- <mat-form-field class="fuse-mat-dense -mt-2">
+                            <input
+                                matInput
+                                type="text"
+                                formControlName="soKyHieu"
+                                [value]="license?.licenseNumber"
+                                (blur)="blurAll()"
+                                [maxlength]="250"
+                            />
+                        </mat-form-field> -->
+                        {{ license?.licenseNumber }}
+                    </div>
+                </td>
+                <td [width]="'70%'" [align]="'top'" class="absolute top-0">
+                    <div [align]="'center'">
+                        <div class="w-full font-bold uppercase text-xl">
+                            {{ "CHXHCNVN" | transloco }}
+                        </div>
+                        <div class="w-full font-bold text-center">
+                            {{ "DL-TD-HP" | transloco }}
+                        </div>
+                        <div class="flex justify-center">
+                            <div
+                                class="flex justify-center w-2/5 border-b border-black mt-4 mb-2"
+                            ></div>
+                        </div>
+                        <div class="w-full justify-end flex italic text-[13pt]">
+                            <!-- {{ document?.provinceName }}, -->
+                            Hà Nội,
+                            {{ "ngay" | transloco }}
+                            {{ document?.receiveTime | date : "dd" }}
+                            {{ "thang" | transloco }}
+                            {{ document?.receiveTime | date : "MM" }}
+                            {{ "nam" | transloco }}
+                            {{ document?.receiveTime | date : "yyyy" }}
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <div class="flex justify-center mt-2">
+            <div class="text-cennter">
+                <p class="text-3xl font-bold uppercase">
+                    {{ "giayPhepNhapKhau" | transloco }}
+                </p>
+                <p class="font-bold text-xl text-center">
+                    {{ "tienChatCongNghiep" | transloco }}
+                </p>
+            </div>
+        </div>
+        <div class="flex justify-center mt-6">
+            <div class="w-1/3 border-b-2"></div>
+        </div>
+        <div
+            class="mt-4 uppercase flex justify-center text-2xl font-bold italic"
+        >
+            {{ "cucTruongCucHoaChat" | transloco }}
+        </div>
+        <div class="mt-6">
+            <div class="indent-8 leading-6">
+                {{ "canCuNghiDinh" | transloco }}
+            </div>
+            <div class="indent-8 leading-6 mt-2">
+                {{ "canCuQuyetDinh" | transloco }}
+            </div>
+            <div class="indent-8 leading-6 mt-2">
+                {{ "canCuThongTu" | transloco }}
+            </div>
+
+            <div class="indent-8 leading-6 mt-2">
+                {{ "xetDeNghiNhapKhau" | transloco }}
+                {{ document?.nswCode }}
+                {{ "ngay" | transloco }}
+                {{ document?.receiveTime | date : "dd" }}
+                {{ "thang" | transloco }}
+                {{ document?.receiveTime | date : "MM" }}
+                {{ "nam" | transloco }}
+                {{ document?.receiveTime | date : "yyy" }}
+                của
+                <!-- <mat-form-field class="fuse-mat-dense -mt-2 pt-2 w-3/5">
+                    <input
+                        matInput
+                        type="text"
+                        [(ngModel)]="companyNameCtrl"
+                        [ngModelOptions]="{ standalone: true }"
+                        (blur)="blurAll()"
+                        [maxlength]="250"
+                    /> </mat-form-field
+                >. -->
+                {{ document?.companyName }}.
+            </div>
+
+            <div class="indent-8 leading-6 mt-2">
+                {{ "loiDeNghi" | transloco }}.
+            </div>
+        </div>
+        <div class="mt-6">
+            <div class="flex justify-center font-bold uppercase text-2xl">
+                {{ "quyetDinh" | transloco }}:
+            </div>
+            <div class="mt-6 indent-10">
+                <span class="font-bold">{{ "dieu1" | transloco }}.</span>
+                <!-- <mat-form-field class="fuse-mat-dense -mt-2 w-3/5">
+                    <input
+                        matInput
+                        type="text"
+                        [(ngModel)]="companyNameCtrl"
+                        [ngModelOptions]="{ standalone: true }"
+                        (blur)="blurAll()"
+                        [maxlength]="250"
+                    />
+                </mat-form-field> -->
+                {{ document?.companyName }}, trụ sở tại
+                <!-- <mat-form-field class="fuse-mat-dense -mt-2 w-2/5">
+                    <input
+                        matInput
+                        type="text"
+                        formControlName="address"
+                        (blur)="blurAll()"
+                        [maxlength]="250"
+                    />
+                </mat-form-field> -->
+                {{ document?.address }}, điện thoại
+                <!-- <mat-form-field class="fuse-mat-dense -mt-2">
+                    <input
+                        matInput
+                        type="text"
+                        formControlName="companyPhoneNumber"
+                        (blur)="blurAll()"
+                        [maxlength]="250"
+                    />
+                </mat-form-field> -->
+                {{ document?.companyPhoneNumber }}, fax
+                <!-- <mat-form-field class="fuse-mat-dense -mt-2">
+                    <input
+                        matInput
+                        type="text"
+                        formControlName="companyFax"
+                        (blur)="blurAll()"
+                        [maxlength]="250"
+                    />
+                </mat-form-field> -->
+                {{ document?.companyFax }},
+                {{ "soGiayChungNhan" | transloco }}
+                <!-- <mat-form-field class="fuse-mat-dense -mt-2">
+                    <input
+                        matInput
+                        type="text"
+                        formControlName="certBussinessRegistryNumber"
+                        (blur)="blurAll()"
+                        [maxlength]="250"
+                    />
+                </mat-form-field> -->
+                {{ document?.certBussinessRegistryNumber }}, do
+                <!-- <mat-form-field class="fuse-mat-dense -mt-2">
+                    <input
+                        matInput
+                        type="text"
+                        formControlName="certBussinessRegistryIssuedBy"
+                        (blur)="blurAll()"
+                        [maxlength]="250"
+                    />
+                </mat-form-field> -->
+                {{ document?.certBussinessRegistryIssuedBy }}
+                cấp ngày
+                <!-- <mat-form-field class="fuse-mat-dense -mt-2">
+                    <input
+                        matInput
+                        type="text"
+                        formControlName="certBussinessRegistryIssuedDateDay"
+                        [value]="
+                            document?.certBussinessRegistryIssuedDate
+                                | date : 'dd'
+                        "
+                        (blur)="blurAll()"
+                        (keydown)="preventNegativeQuantity($event)"
+                        [maxlength]="250"
+                    />
+                </mat-form-field> -->
+                {{ document?.certBussinessRegistryIssuedDate | date : "dd" }}
+                tháng
+                <!-- <mat-form-field class="fuse-mat-dense -mt-2">
+                    <input
+                        matInput
+                        type="text"
+                        formControlName="certBussinessRegistryIssuedDateMonth"
+                        [value]="
+                            document?.certBussinessRegistryIssuedDate
+                                | date : 'MM'
+                        "
+                        (blur)="blurAll()"
+                        (keydown)="preventNegativeQuantity($event)"
+                        [maxlength]="250"
+                    />
+                </mat-form-field> -->
+                {{ document?.certBussinessRegistryIssuedDate | date : "MM" }}
+                năm
+                <!-- <mat-form-field class="fuse-mat-dense -mt-2">
+                    <input
+                        matInput
+                        type="text"
+                        formControlName="certBussinessRegistryIssuedDateYear"
+                        [value]="
+                            document?.certBussinessRegistryIssuedDate
+                                | date : 'yyyy'
+                        "
+                        (blur)="blurAll()"
+                        (keydown)="preventNegativeQuantity($event)"
+                        [maxlength]="250"
+                    />
+                </mat-form-field> -->
+                {{ document?.certBussinessRegistryIssuedDate | date : "yyyy" }},
+                được phép:
+            </div>
+
+            <div class="mt-6 indent-10">
+                <div>
+                    1. Nhập khẩu
+                    {{ "honHopHoaChat" | transloco }}.
+                </div>
+                <div>
+                    2. {{ "mucDichNhapKhau" | transloco }}:
+                    <mat-form-field class="fuse-mat-dense -mt-2 w-3/5">
+                        <input
+                            matInput
+                            type="text"
+                            formControlName="purpose"
+                            (blur)="blurAll()"
+                            [maxlength]="250"
+                        />
+                    </mat-form-field>
+                    <!-- {{ document.purpose }} -->
+                    .
+                </div>
+                <div>
+                    3. {{ "cuaKhauNhap" | transloco }}:
+                    <span>
+                        <mat-form-field class="fuse-mat-dense -mt-2 w-3/5">
+                            <mat-select
+                                formControlName="borderGates"
+                                multiple
+                                (selectionChange)="blurAll()"
+                            >
+                                <mat-option
+                                    *ngFor="let option of allBorderGates"
+                                    [value]="option.code"
+                                >
+                                    {{ option.name }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </span>
+                    <!-- <span *ngFor="let item of borderGates; let i = index">
+                        {{ item?.name }}
+                        <span *ngIf="i > 0 && i < borderGates.length - 1"
+                            >,</span
+                        >
+                        <span *ngIf="i > 0 && i == borderGates.length - 1">
+                            .
+                        </span>
+                    </span> -->
+                </div>
+                <div>
+                    4. {{ "phuongTienVaDieuKienVanChuyen" | transloco }}:
+                    <span>
+                        <mat-form-field class="fuse-mat-dense -mt-2 w-3/5">
+                            <mat-select
+                                formControlName="vehicles"
+                                multiple
+                                (selectionChange)="blurAll()"
+                            >
+                                <mat-option
+                                    *ngFor="let option of allVehicles"
+                                    [value]="option.code"
+                                >
+                                    {{ option.name }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        <mat-form-field class="fuse-mat-dense -mt-2 pl-2">
+                            <input
+                                matInput
+                                type="text"
+                                formControlName="transportationInfo"
+                                (blur)="blurAll()"
+                                [maxlength]="250"
+                            />
+                        </mat-form-field>
+                    </span>
+                </div>
+                <div>
+                    5. {{ "thoiGianVaSoLanThucHienNhapKhau" | transloco }}: Theo
+                    {{ "tuNgay" | transloco }}
+                    <mat-form-field class="fuse-mat-dense w-1/3 inline-flex">
+                        <input
+                            matInput
+                            [matDatepicker]="pickerStart"
+                            formControlName="imExportStartDate"
+                            (blur)="
+                                blurDate(
+                                    $event,
+                                    'giayPhepForm',
+                                    'imExportStartDate',
+                                    'arrChangeFormat'
+                                )
+                            "
+                        />
+                        <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="pickerStart"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker
+                            #pickerStart
+                            (closed)="
+                                blurDate(
+                                    $event,
+                                    'giayPhepForm',
+                                    'imExportStartDate',
+                                    'arrChangeFormat'
+                                )
+                            "
+                        ></mat-datepicker>
+                    </mat-form-field>
+
+                    {{ "denNgay" | transloco }}
+
+                    <mat-form-field class="fuse-mat-dense w-1/3 inline-flex">
+                        <input
+                            matInput
+                            [matDatepicker]="pickerEnd"
+                            formControlName="imExportEndDate"
+                            (blur)="
+                                blurDate(
+                                    $event,
+                                    'giayPhepForm',
+                                    'imExportEndDate',
+                                    'arrChangeFormat'
+                                )
+                            "
+                        />
+                        <mat-datepicker-toggle
+                            matIconSuffix
+                            [for]="pickerEnd"
+                        ></mat-datepicker-toggle>
+                        <mat-datepicker
+                            #pickerEnd
+                            (closed)="
+                                blurDate(
+                                    $event,
+                                    'giayPhepForm',
+                                    'imExportEndDate',
+                                    'arrChangeFormat'
+                                )
+                            "
+                        ></mat-datepicker>
+                    </mat-form-field>
+                    <!-- {{ document?.imExportEndDate | date : "dd/MM/yyyy" }} -->
+                    {{ "soLanThucHien" | transloco }} :
+                    <mat-form-field class="fuse-mat-dense -mt-2">
+                        <input
+                            matInput
+                            type="text"
+                            formControlName="imExportNumberOfTimes"
+                            (blur)="blurAll()"
+                            [maxlength]="250"
+                        />
+                    </mat-form-field>
+                    <!-- {{ document?.imExportNumberOfTimes }} -->
+                    lần.
+                </div>
+            </div>
+            <div class="mt-6 indent-10">
+                <span class="font-bold">{{ "dieu2" | transloco }}.</span>
+                <!-- <mat-form-field class="fuse-mat-dense -mt-2 w-3/5">
+                    <input
+                        matInput
+                        type="text"
+                        [(ngModel)]="companyNameCtrl"
+                        [ngModelOptions]="{ standalone: true }"
+                        (blur)="blurAll()"
+                        [maxlength]="250"
+                    />
+                </mat-form-field> -->
+                {{ document?.companyName }}
+                phải thực hiện đúng các quy định của Nghị định số 58/2003/NĐ-CP,
+                Nghị định số 113/2017/NĐ-CP, Thông tư số 42/2013/TT-BCT và Thông
+                tư số 32/2017/TT-BCT.
+            </div>
+            <div class="mt-6 indent-10">
+                <span class="font-bold">{{ "dieu3" | transloco }}.</span>
+                Giấy phép này có giá trị đến hết ngày
+                <mat-form-field class="fuse-mat-dense w-1/3 inline-flex">
+                    <input
+                        matInput
+                        [matDatepicker]="picker"
+                        formControlName="expiryDate"
+                        (blur)="
+                            blurDate(
+                                $event,
+                                'giayPhepForm',
+                                'expiryDate',
+                                'arrChangeFormat'
+                            )
+                        "
+                    />
+                    <mat-datepicker-toggle
+                        matIconSuffix
+                        [for]="picker"
+                    ></mat-datepicker-toggle>
+                    <mat-datepicker
+                        #picker
+                        (closed)="
+                            blurDate(
+                                $event,
+                                'giayPhepForm',
+                                'expiryDate',
+                                'arrChangeFormat'
+                            )
+                        "
+                    ></mat-datepicker>
+                </mat-form-field>
+            </div>
+        </div>
+        <div class="flex mt-[1.5cm] w-full">
+            <div class="w-full pl-6 text-base">
+                <div class="leading-6">
+                    <b><i>Nơi nhận:</i></b>
+                </div>
+                <p class="leading-6">- Như Điều 2;</p>
+                <p class="leading-6">- Cục Tham mưu Cảnh sát, Bộ Công an;</p>
+                <p class="leading-6">- Tổng cục Hải quan, Bộ Tài chính;</p>
+                <p class="leading-6">- Chi cục Hải quan cửa khẩu;</p>
+                <p class="leading-6">- Lưu: VT, QLHC.</p>
+            </div>
+            <div class="text-center w-full">
+                <div class="leading-6 text-2xl font-bold uppercase">
+                    KT. Cục Trưởng
+                </div>
+                <p class="leading-6 uppercase text-2xl font-bold">
+                    Phó Cục Trưởng
+                </p>
+                <p class="uppercase font-bold text-2xl mt-14">
+                    {{ license?.signName }}
+                </p>
+            </div>
+        </div>
+        <br />
+        <br />
+        <br />
+    </div>
+    <div
+        class="w-[29.7cm] min-h-[21cm] pt-[2cm] pb-[2cm] pl-[3cm] pr-[1.5cm] border text-[14pt] mt-4"
+        style="font-family: 'Times New Roman', Times, serif"
+    >
+        <div class="mt-2">
+            <p class="text-center font-bold">
+                {{ "phuLuc" | transloco }}
+            </p>
+            <p class="text-center font-bold uppercase">
+                {{ "danhMucHoaChatChuaTienChat" | transloco }}
+            </p>
+            <p class="italic text-center">
+                ({{ "giayPhepKemTheo" | transloco }}:
+
+                {{
+                    license?.licenseNumber ??
+                        giayPhepForm.get("soKyHieu")?.value ??
+                        "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+                }}
+                {{ "ngay" | transloco }}
+                {{ document?.receiveTime | date : "dd" }}
+                {{ "thang" | transloco }}
+                {{ document?.receiveTime | date : "MM" }}
+                {{ "nam" | transloco }}
+                {{ document?.receiveTime | date : "yyyy" }})
+            </p>
+            <div>
+                <table class="">
+                    <thead>
+                        <tr class="border border-collapse border-b-0">
+                            <!-- <th class="border border-collapse border-b-0"></th> -->
+                            <th class="border border-collapse border-b-0"></th>
+                            <th class="border border-collapse border-b-0"></th>
+                            <th colspan="4" class="border border-collapse">
+                                <p>Thông tin hóa chất/ tên thành phần</p>
+                            </th>
+                            <th class="border border-collapse border-b-0"></th>
+                            <th class="border border-collapse border-b-0"></th>
+                            <th class="border border-collapse border-b-0"></th>
+                        </tr>
+                        <tr class="border border-collapse border-t-0">
+                            <th class="border border-collapse border-t-0"></th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "stt" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "traceName" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "tenTienChat" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "casCode" | transloco }}
+                            </th>
+                            <th
+                                class="border border-collapse border-t-0 truncate"
+                                style="width: 50x"
+                            >
+                                {{ "formulaChemical" | transloco }}
+                            </th>
+                            <th
+                                class="border border-collapse border-t-0 w-[70px]"
+                            >
+                                {{ "concentration" | transloco }}
+                            </th>
+                            <th
+                                class="border border-collapse border-t-0 w-[70px]"
+                            >
+                                {{ "quantityUnitName" | transloco }}
+                            </th>
+                            <th
+                                class="border border-collapse border-t-0 w-[70px]"
+                            >
+                                {{ "quantity" | transloco }}
+                            </th>
+                            <th
+                                class="border border-collapse border-t-0 w-[70px]"
+                            >
+                                {{
+                                    "theoHopDongHoaDonPOSo"
+                                        | transloco
+                                        | capitalize
+                                }}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            *ngFor="
+                                let element of drugPrecursors;
+                                let i = index
+                            "
+                            class="border border-collapse"
+                        >
+                            <td class="border border-collapse p-1 text-center">
+                                <mat-checkbox
+                                    (click)="
+                                        handleToggleSelection($event, element)
+                                    "
+                                    [checked]="selection.isSelected(element.id)"
+                                ></mat-checkbox>
+                            </td>
+                            <td class="border border-collapse p-1 text-center">
+                                {{ element.stt }}
+                            </td>
+                            <td class="border border-collapse p-1">
+                                <!-- {{ element.traceName }} -->
+                                <mat-form-field class="fuse-mat-dense">
+                                    <input
+                                        type="text"
+                                        matInput
+                                        class="truncate"
+                                        (keyup)="
+                                            element.traceName =
+                                                $event.target.value;
+                                            blurAll()
+                                        "
+                                        [value]="element.traceName"
+                                    />
+                                </mat-form-field>
+                            </td>
+                            <td class="border border-collapse p-1">
+                                {{ element.englishName }}
+                            </td>
+                            <td class="border border-collapse p-1 text-center">
+                                {{ element.casCode }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center truncate"
+                            >
+                                {{ element.formulaChemical }}
+                            </td>
+                            <td class="border border-collapse p-1 text-center">
+                                <mat-form-field
+                                    class="fuse-mat-dense -my-2 w-[70px]"
+                                >
+                                    <input
+                                        type="text"
+                                        class="truncate"
+                                        matInput
+                                        (keyup)="
+                                            element.concentration =
+                                                $event.target.value;
+                                            blurAll()
+                                        "
+                                        [value]="element.concentration"
+                                        (keydown)="preventNegative($event)"
+                                    />
+                                </mat-form-field>
+                                <!-- {{ element.concentration }} -->
+                            </td>
+                            <!-- <td class="border border-collapse p-1 text-center">
+                            <mat-form-field
+                                class="fuse-mat-dense -my-2"
+                            >
+                                <input
+                                    type="text"
+                                    matInput
+                                    (keyup)="
+                                        element.quantity =
+                                            $event.target.value;
+                                            blurAll()
+                                    "
+                                    [value]="element.quantityUnitName"
+                                />
+                            </mat-form-field>
+                        </td> -->
+                            <td class="border border-collapse p-1 text-center">
+                                <mat-form-field
+                                    class="fuse-mat-dense -my-2 w-[70px]"
+                                >
+                                    <mat-select
+                                        [(value)]="element.quantityUnitName"
+                                        (selectionChange)="
+                                            onQuantityUnitChange(
+                                                element,
+                                                $event.value
+                                            )
+                                        "
+                                    >
+                                        <mat-option
+                                            *ngFor="
+                                                let unit of allQuantityUnits
+                                            "
+                                            [value]="unit.name"
+                                        >
+                                            {{ unit.name }}
+                                        </mat-option>
+                                    </mat-select>
+                                </mat-form-field>
+                            </td>
+                            <td class="border border-collapse p-1 text-center">
+                                <mat-form-field
+                                    class="fuse-mat-dense -my-2 w-[70px]"
+                                >
+                                    <input
+                                        type="text"
+                                        class="truncate"
+                                        matInput
+                                        (keyup)="
+                                            element.quantity =
+                                                $event.target.value;
+                                            blurAll()
+                                        "
+                                        [value]="element.quantity"
+                                        (keydown)="
+                                            preventNegativeQuantity($event)
+                                        "
+                                    />
+                                </mat-form-field>
+                                <!-- {{ element.quantity }} -->
+                            </td>
+                            <td class="border border-collapse p-1 text-center">
+                                <mat-form-field class="fuse-mat-dense -my-2">
+                                    <input
+                                        type="text"
+                                        class="truncate text-lg"
+                                        matInput
+                                        (click)="
+                                            clickToEditDescribe(
+                                                i,
+                                                element.describe
+                                            )
+                                        "
+                                        [value]="element.describe"
+                                        (keydown)="preventNegative($event)"
+                                    />
+                                </mat-form-field>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</form>

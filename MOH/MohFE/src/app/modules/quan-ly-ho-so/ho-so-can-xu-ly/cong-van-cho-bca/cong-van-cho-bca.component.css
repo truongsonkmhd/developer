@@ -1,0 +1,200 @@
+* {
+    font-family: "Times New Roman", Times, serif !important;
+    font-size: 16px !important;
+}
+.flex {
+    display: flex;
+}
+.font-serif {
+    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif !important;
+}
+.max-w-50 {
+    max-width: 12.5rem /* 200px */ !important;
+}
+.min-w-50 {
+    min-width: 12.5rem /* 200px */ !important;
+}
+.border {
+    border-width: 1px !important;
+}
+.border-b-2 {
+    border-bottom-width: 2px !important;
+}
+.border-b-0 {
+    border-bottom-width: 0px !important;
+}
+.border-t-0 {
+    border-top-width: 0px !important;
+}
+.border-b {
+    border-bottom-width: 1px !important;
+}
+.border-collapse {
+    border-collapse: collapse !important;
+}
+th.border-collapse {
+    border-collapse: collapse !important;
+}
+td.border-collapse {
+    border-collapse: collapse !important;
+}
+.border-black {
+    --tw-border-opacity: 1 !important;
+    border-color: rgb(0 0 0 / var(--tw-border-opacity)) !important;
+}
+.break-words {
+    overflow-wrap: break-word !important;
+}
+.whitespace-pre-wrap {
+    white-space: pre-wrap !important;
+}
+.whitespace-nowrap {
+    white-space: nowrap !important;
+}
+.flex-nowrap {
+    flex-wrap: nowrap !important;
+}
+.grid {
+    display: grid;
+}
+.block {
+    display: block !important;
+}
+.underline {
+    text-decoration-line: underline !important;
+}
+.grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
+.grid-cols-6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+}
+.grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+}
+.col-span-2 {
+    grid-column: span 2 / span 2 !important;
+}
+.col-span-3 {
+    grid-column: span 3 / span 3 !important;
+}
+.col-span-6 {
+    grid-column: span 6 / span 6 !important;
+}
+.col-span-10 {
+    grid-column: span 10 / span 10 !important;
+}
+.col-span-4 {
+    grid-column: span 4 / span 4 !important;
+}
+.col-span-1 {
+    grid-column: span 1 / span 1 !important;
+}
+.col-start-4 {
+    grid-column-start: 4 !important;
+}
+.col-start-3 {
+    grid-column-start: 3 !important;
+}
+.h-fit {
+    height: fit-content !important;
+}
+.w-full {
+    width: 100% !important;
+}
+.w-52 {
+    width: 13rem /* 208px */ !important;
+}
+.indent-2 {
+    text-indent: 0.5rem !important;
+}
+.indent-4 {
+    text-indent: 1rem !important;
+}
+.items-center {
+    align-items: center !important;
+}
+.justify-center {
+    justify-content: center !important;
+}
+.justify-start {
+    justify-content: flex-start !important;
+}
+.justify-end {
+    justify-content: flex-end !important;
+}
+.justify-between {
+    justify-content: space-between !important;
+}
+.justify-items-center {
+    justify-items: center !important;
+}
+.leading-6 {
+    line-height: 1.5rem /* 24px */ !important;
+}
+.px-20 {
+    padding-left: 5rem !important;
+    padding-right: 5rem !important;
+}
+.pl-2 {
+    padding-left: 0.5rem !important;
+}
+.pl-1 {
+    padding-left: 0.25rem !important;
+}
+.text-center {
+    text-align: center !important;
+}
+.text-2xl {
+    font-size: 1.25rem !important;
+}
+.text-base {
+    font-size: 0.875rem /* 14px */ !important;
+}
+.text-lg {
+    font-size: 1rem /* 16px */ !important;
+}
+.my-1 {
+    margin-top: 0.25rem /* 4px */ !important;
+    margin-bottom: 0.25rem /* 4px */ !important;
+}
+.mt-3 {
+    margin-top: 0.75rem /* 12px */ !important;
+}
+.mt-4 {
+    margin-top: 1rem /* 12px */ !important;
+}
+.mt-8 {
+    margin-top: 2rem /* 32px */ !important;
+}
+.mt-2 {
+    margin-top: 0.5rem !important;
+}
+.mb-2 {
+    margin-bottom: 0.5rem /* 8px */ !important;
+}
+.mb-14 {
+    margin-bottom: 3.5rem /* 56px */ !important;
+}
+.uppercase {
+    text-transform: uppercase !important;
+}
+.m-0 {
+    margin: 0 !important;
+}
+.font-bold {
+    font-weight: 700 !important;
+}
+.-mt-2 {
+    margin-top: -0.5rem !important;
+}
+.my-1 {
+    margin-top: 0.25rem !important;
+    margin-bottom: 0.25rem !important;
+}

@@ -1,0 +1,538 @@
+<div class="flex flex-col items-center">
+    <div
+        class="mt-2 w-[21cm] min-h-[29.7cm] border text-[14pt] pagebreak"
+        style="
+            font-family: 'Times New Roman', Times, serif;
+            padding-top: 1.5cm !important;
+            padding-bottom: 2cm !important;
+            padding-right: 1.5cm !important;
+            padding-left: 2cm !important;
+            font-size: 14pt !important;
+        "
+    >
+        <table class="w-fulll">
+            <tr>
+                <td
+                    [width]="'40%'"
+                    class="align-top text-center"
+                    style="vertical-align: top !important"
+                >
+                    <div class="text-center w-full text-xl uppercase">
+                        <p>{{ "BCT" | transloco }}</p>
+                        <p class="font-bold">
+                            {{ "cucHoaChat" | transloco }}
+                        </p>
+                    </div>
+                    <div class="flex justify-center">
+                        <div
+                            class="border-b mt-4 mb-2 border-black"
+                            style="
+                                border-bottom: 1px solid !important;
+                                width: 50% !important;
+                            "
+                        ></div>
+                    </div>
+                    <div
+                        class="text-center flex gap-2 justify-center"
+                        style="font-size: 13pt !important"
+                    >
+                        {{ "so" | transloco | capitalize }}:
+                        {{ soCongVan }}
+                    </div>
+                    <div class="w-full text-base">
+                        {{ "bca_veViec" | transloco | capitalize }}
+                    </div>
+                </td>
+                <td
+                    [width]="'60%'"
+                    class="align-top"
+                    style="vertical-align: top !important"
+                >
+                    <div [align]="'center'">
+                        <div class="w-full font-bold uppercase text-xl">
+                            {{ "CHXHCNVN" | transloco }}
+                        </div>
+                        <div class="w-full font-bold">
+                            {{ "DL-TD-HP" | transloco }}
+                        </div>
+                        <div class="flex justify-center">
+                            <div
+                                class="flex justify-center w-2/5 border-b border-black mt-4 mb-2"
+                                style="
+                                    border-bottom: 1px solid !important;
+                                    width: 40% !important;
+                                "
+                            ></div>
+                        </div>
+                        <div
+                            class="w-full justify-end flex italic"
+                            style="font-size: 13pt !important"
+                        >
+                            {{ "haNoi" | transloco | capitalize }},
+                            {{ "ngay" | transloco }}
+                            {{ nowDate | date : "dd" }}
+                            {{ "thang" | transloco }}
+                            {{ nowDate | date : "MM" }}
+                            {{ "nam" | transloco }}
+                            {{ nowDate | date : "yyyy" }}
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <div
+            class="flex justify-center indent-4 text-[14pt]"
+            style="margin-top: 0.5cm !important"
+        >
+            {{ "kinhGui" | transloco }}:
+            {{ "cucCanhSatMaTuy" | transloco | capitalize }}
+        </div>
+        <div class="w-full" style="margin-top: 0.25cm !important">
+            <div class="indent-8" style="text-align: justify">
+                {{ "cucHoaChatNhandon" | transloco | capitalize }}
+                {{ document?.nswCode }} {{ "ngay" | transloco }}
+                {{ document?.receiveTime | date : "dd" }}
+                {{ "thang" | transloco }}
+                {{ document?.receiveTime | date : "MM" }}
+                {{ "nam" | transloco }}
+                {{ document?.receiveTime | date : "yyyy" }}
+                {{ "cua" | transloco }}
+                {{ document?.companyName }}.
+                {{ "nd105/2021" | transloco | capitalize }}
+                {{ "noiDungNhuSau" | transloco }}
+            </div>
+
+            <div class="w-full">
+                <div class="w-full indent-8">
+                    1. {{ "tenDonViXuatKhau" | transloco | capitalize }}:
+                    {{ document?.companyName }}.
+                </div>
+                <div class="w-full indent-8">
+                    2. {{ "tenDonViNhapKhau" | transloco | capitalize }}:
+                    {{
+                        dataSource[dataSource.length - 1]?.contractCompanyName
+                    }}.
+                </div>
+                <div class="w-full indent-8">
+                    3. {{ "chiTietTienChat" | transloco | capitalize }}
+                </div>
+                <div class="indent-8">
+                    {{ "tranTrong" | transloco | capitalize }}
+                </div>
+            </div>
+            <div class="grid grid-cols-12 mt-8">
+                <div class="col-span-6">
+                    <div class="w-full pl-6 text-base">
+                        <div class="indent-4">
+                            <b><i>Nơi nhận:</i></b>
+                        </div>
+                        <p class="indent-4">- Như trên;</p>
+                        <p class="indent-4">- Cục trưởng (để báo cáo);</p>
+                        <p class="indent-4">- Lưu: VT, QLHC.</p>
+                    </div>
+                </div>
+                <div class="col-span-6 flex justify-center text-center">
+                    <div class="mb-14">
+                        <div class="indent-4 text-2xl font-bold uppercase">
+                            {{ deligateName }}
+                        </div>
+                        <p class="indent-4 uppercase text-2xl font-bold">
+                            {{ rankName }}
+                        </p>
+                        <p class="uppercase font-bold text-2xl mt-14">
+                            {{ signName }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div
+        class="mt-2 w-[29.7cm] min-h-[21cm] border text-[14pt] pagebreak"
+        style="
+            font-family: 'Times New Roman', Times, serif;
+            padding-top: 1.5cm !important;
+            padding-bottom: 2cm !important;
+            padding-right: 1cm !important;
+            padding-left: 1cm !important;
+            font-size: 14pt !important;
+        "
+    >
+        <div class="w-full text-center">
+            <div class="font-bold">
+                {{ "phuLuc" | transloco | capitalize }}
+            </div>
+            <div class="uppercase font-bold">
+                {{ "danhMucTienChatVaHonHop" | transloco }}
+            </div>
+            <div class="italic">
+                ({{ "kemTheoCV" | transloco | capitalize }}
+                {{ soCongVan }}
+                {{ "ngay" | transloco }}
+                {{ nowDate | date : "dd" }}
+                {{ "thang" | transloco }}
+                {{ nowDate | date : "MM" }}
+                {{ "nam" | transloco }}
+                {{ nowDate | date : "yyyy" }})
+            </div>
+        </div>
+        <div>
+            <table class="w-full">
+                <thead>
+                    <tr class="">
+                        <th class="" style="border: 1px solid black !important">
+                            <div>
+                                {{ "stt" | transloco | capitalize }}
+                            </div>
+                        </th>
+                        <th class="" style="border: 1px solid black !important">
+                            <div>
+                                {{ "tenThuongMai" | transloco | capitalize }}
+                            </div>
+                        </th>
+                        <th class="" style="border: 1px solid black !important">
+                            <div>
+                                {{ "tenTienChat" | transloco | capitalize }}
+                            </div>
+                        </th>
+                        <th class="" style="border: 1px solid black !important">
+                            <div>
+                                {{
+                                    "thanhPhanNongDoHamLuong"
+                                        | transloco
+                                        | capitalize
+                                }}
+                            </div>
+                        </th>
+                        <th class="" style="border: 1px solid black !important">
+                            <div>
+                                {{ "donViTinh" | transloco | capitalize }}
+                            </div>
+                        </th>
+                        <th class="" style="border: 1px solid black !important">
+                            <div>
+                                {{ "quantity" | transloco | capitalize }}
+                            </div>
+                        </th>
+                        <th class="" style="border: 1px solid black !important">
+                            <div>
+                                {{ "hopDongHoaDonSo" | transloco | capitalize }}
+                            </div>
+                        </th>
+                        <th class="" style="border: 1px solid black !important">
+                            <div>
+                                {{ "cuaKhauXuatCang" | transloco | capitalize }}
+                            </div>
+                        </th>
+                        <th class="" style="border: 1px solid black !important">
+                            <div>
+                                {{ "chiCucDangKy" | transloco | capitalize }}
+                            </div>
+                        </th>
+                        <th class="" style="border: 1px solid black !important">
+                            <div>
+                                {{ "endCustomer" | transloco | capitalize }}
+                            </div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let element of dataSource; let i = index">
+                        <td
+                            class="p-2"
+                            style="border: 1px solid black !important"
+                        >
+                            <div>
+                                {{ i + 1 }}
+                            </div>
+                        </td>
+                        <td
+                            class="p-2"
+                            style="border: 1px solid black !important"
+                        >
+                            <div>
+                                {{ element.traceName }}
+                            </div>
+                        </td>
+                        <td
+                            class="p-2"
+                            style="border: 1px solid black !important"
+                        >
+                            <div>
+                                {{ element.englishName }}
+                            </div>
+                        </td>
+                        <td
+                            class="p-2"
+                            style="border: 1px solid black !important"
+                        >
+                            <div>
+                                {{ element.englishName }} -
+                                {{
+                                    element.concentration
+                                        ? element.concentration + "%"
+                                        : ""
+                                }}
+                            </div>
+                        </td>
+                        <td
+                            class="p-2"
+                            style="border: 1px solid black !important"
+                        >
+                            <div>
+                                {{ element.quantityUnitName }}
+                            </div>
+                        </td>
+                        <td
+                            class="p-2"
+                            style="border: 1px solid black !important"
+                        >
+                            <div>
+                                {{ element.quantity }}
+                            </div>
+                        </td>
+                        <td
+                            class="p-2"
+                            style="border: 1px solid black !important"
+                        >
+                            <div>
+                                {{ element.describe }}
+                            </div>
+                        </td>
+                        <td
+                            class="p-2"
+                            style="border: 1px solid black !important"
+                        >
+                            <div>
+                                <span
+                                    *ngFor="
+                                        let item of borderGates;
+                                        let i = index
+                                    "
+                                >
+                                    {{ item?.name
+                                    }}<span
+                                        *ngIf="
+                                            i >= 0 && i < borderGates.length - 1
+                                        "
+                                        >,</span
+                                    >
+                                </span>
+                            </div>
+                        </td>
+                        <td
+                            class="p-2"
+                            style="border: 1px solid black !important"
+                        >
+                            <div>
+                                <span
+                                    *ngFor="
+                                        let item of customFormalitys;
+                                        let i = index
+                                    "
+                                >
+                                    {{ item?.name
+                                    }}<span
+                                        *ngIf="
+                                            i >= 0 &&
+                                            i < customFormalitys.length - 1
+                                        "
+                                        >,</span
+                                    >
+                                </span>
+                            </div>
+                        </td>
+                        <td
+                            class="p-2"
+                            style="border: 1px solid black !important"
+                        >
+                            <div>
+                                {{ element?.consignee }}
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <!-- <table mat-table [dataSource]="dataSource" class="w-full">
+                <ng-container matColumnDef="stt">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        class="md:max-w-[5vw] text-center border border-collapse set-font"
+                    >
+                        {{ "stt" | transloco | capitalize }}
+                    </th>
+                    <td
+                        mat-cell
+                        *matCellDef="let element; let i = index"
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ i + 1 }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="traceName">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ "tenThuongMai" | transloco | capitalize }}
+                    </th>
+                    <td
+                        mat-cell
+                        *matCellDef="let element; let i = index"
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ element.traceName }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="englishName">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ "tenTienChat" | transloco | capitalize }}
+                    </th>
+                    <td
+                        mat-cell
+                        *matCellDef="let element; let i = index"
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ element.englishName }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="thanhPhan">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ "thanhPhanNongDoHamLuong" | transloco | capitalize }}
+                    </th>
+                    <td
+                        mat-cell
+                        *matCellDef="let element; let i = index"
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ element.casCode }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="quantityUnitName">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ "donViTinh" | transloco | capitalize }}
+                    </th>
+                    <td
+                        mat-cell
+                        *matCellDef="let element; let i = index"
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ element.quantityUnitName }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="remainingQuantity">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ "quantity" | transloco | capitalize }}
+                    </th>
+                    <td
+                        mat-cell
+                        *matCellDef="let element; let i = index"
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ element.quantity }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="describe">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ "hopDongHoaDonSo" | transloco | capitalize }}
+                    </th>
+                    <td
+                        mat-cell
+                        *matCellDef="let element; let i = index"
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ element.describe }}
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="borderGate">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ "cuaKhauXuatCang" | transloco | capitalize }}
+                    </th>
+                    <td
+                        mat-cell
+                        *matCellDef="let element; let i = index"
+                        class="text-center border border-collapse set-font"
+                    >
+                        <span *ngFor="let item of borderGates; let i = index">
+                            {{ item?.name
+                            }}<span *ngIf="i >= 0 && i < borderGates.length - 1"
+                                >,</span
+                            >
+                        </span>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="cus">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ "chiCucDangKy" | transloco | capitalize }}
+                    </th>
+                    <td
+                        mat-cell
+                        *matCellDef="let element; let i = index"
+                        class="text-center border border-collapse set-font"
+                    >
+                        <span
+                            *ngFor="let item of customFormalitys; let i = index"
+                        >
+                            {{ item?.name
+                            }}<span
+                                *ngIf="
+                                    i >= 0 && i < customFormalitys.length - 1
+                                "
+                                >,</span
+                            >
+                        </span>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="customer">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        class="text-center border border-collapse set-font"
+                    >
+                        {{ "endCustomer" | transloco | capitalize }}
+                    </th>
+                    <td
+                        mat-cell
+                        *matCellDef="let element; let i = index"
+                        class="text-center border border-collapse set-font"
+                    >
+                    </td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayColumn"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayColumn"></tr>
+            </table> -->
+        </div>
+    </div>
+</div>

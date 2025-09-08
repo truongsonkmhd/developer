@@ -1,0 +1,35 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041310"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "đơn vị",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "id đơn vị cấp trên",
+      "fieldName": "parentId",
+      "fieldType": "UUID"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "Organization",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,36 @@
+export interface IDrugPrecursorModel {
+    id?: string;
+    name?: any;
+    code?: any;
+    stt?: number;
+    casCode?: string;
+    hsCode?: string;
+    hsCodeMix?: string;
+    vietNameseName?: string;
+    englishName?: string;
+    iupacName?: string;
+    traceName?: string;
+    formulaChemical?: string;
+    concentration?: string;
+    stastus?: string;
+    isDeleted?: boolean;
+    quantity?: number;
+    customQuantity?: number;
+    remainingQuantity?: number;
+    quantityUnitName?: string;
+    quantityUnitCode?: string;
+    describe?: string;
+    originCountryName?: string;
+    drugPrecursorType?: string;
+    originCountryCode?: string;
+    document?: Document;
+    originCountry?: any;
+    quantityUnit?: any;
+    concentrationMax?: any;
+    concentrationMin?: any;
+    loaiGiayToMuaBan?: any;
+    soHuuLoaiGiayToMuaBan?: any;
+    contractCompanyName?: any;
+    contractNumber?: any;
+    contractSignedDate?: any;
+}

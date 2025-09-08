@@ -1,0 +1,188 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="DuowngTora (generated)" id="1717060426295-58">
+        <addColumn tableName="document">
+            <column name="is_nsw_withdraw" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-59">
+        <dropTable tableName="orgin_country"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-60">
+        <dropColumn columnName="is_nsw_recall" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-61">
+        <dropSequence sequenceName="sequence_generator"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-1">
+        <setTableRemarks tableName="border_gate"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-2">
+        <setTableRemarks tableName="custom_formality"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-3">
+        <setTableRemarks tableName="district"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-4">
+        <setTableRemarks tableName="document_attachment"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-5">
+        <setTableRemarks tableName="document_attachment_type"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-6">
+        <setTableRemarks tableName="document_border_gate"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-7">
+        <setTableRemarks tableName="document_custom_formality"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-8">
+        <setTableRemarks tableName="document_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-9">
+        <setTableRemarks tableName="document_vehicle"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-10">
+        <setTableRemarks tableName="drug_precursor"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-11">
+        <setTableRemarks tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-12">
+        <setTableRemarks tableName="license_border_gate"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-13">
+        <setTableRemarks tableName="license_drug_precursor"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-14">
+        <setTableRemarks tableName="license_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-15">
+        <setTableRemarks tableName="nsw_status"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-16">
+        <setTableRemarks tableName="organization"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-17">
+        <setTableRemarks tableName="origin_country"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-18">
+        <setTableRemarks tableName="process_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-19">
+        <setTableRemarks tableName="province"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-20">
+        <setTableRemarks tableName="quantity_unit"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-21">
+        <setTableRemarks tableName="request_edit_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-22">
+        <setTableRemarks tableName="request_withdraw_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-23">
+        <setTableRemarks tableName="status"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-24">
+        <setTableRemarks tableName="step_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-25">
+        <setTableRemarks tableName="vehicle"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-26">
+        <setTableRemarks tableName="ward"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-27">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="action_time" tableName="license_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-28">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="active_time" tableName="step_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-29">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="cert_bussiness_registry_issued_date" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-30">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="completed_time" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-31">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="completed_time" tableName="step_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-32">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="contract_signed_date" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-33">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="effective_date" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-34">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="expiry_date" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-35">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-36">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="document_type"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-37">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="process"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-38">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="role"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-39">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="step"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-40">
+        <setColumnRemarks columnDataType="uuid" columnName="id" tableName="step_in_process"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-41">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="im_export_end_date" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-42">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="im_export_end_date" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-43">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="im_export_start_date" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-44">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="im_export_start_date" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-45">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="issued_date" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-46">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="last_modified_time" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-47">
+        <setColumnRemarks columnDataType="uuid" columnName="old_nsw_status_id" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-48">
+        <setColumnRemarks columnDataType="uuid" columnName="old_status_id" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-49">
+        <setColumnRemarks columnDataType="uuid" columnName="parent_id" tableName="organization"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-50">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="process_time" tableName="request_edit_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-51">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="process_time" tableName="request_withdraw_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-52">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="processing_time" tableName="document_history"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-53">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="receive_time" tableName="document"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-54">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="receive_time" tableName="request_edit_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-55">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="receive_time" tableName="request_withdraw_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-56">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="sign_date" tableName="license"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1717060426295-57">
+        <setColumnRemarks columnDataType="timestamp(6)" columnName="start_processing_time" tableName="document_history"/>
+    </changeSet>
+</databaseChangeLog>

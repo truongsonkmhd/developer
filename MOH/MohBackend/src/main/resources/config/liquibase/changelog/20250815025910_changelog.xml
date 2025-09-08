@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="ADMIN (generated)" id="1755226785725-1">
+<createTable tableName="payment_receipt">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="payment_receiptPK"/>
+</column>
+<column name="amount" type="FLOAT(53)"/>
+<column name="amount_name" type="VARCHAR(255)"/>
+<column name="code" type="VARCHAR(255)"/>
+<column name="company_address" type="VARCHAR(255)"/>
+<column name="company_code" type="VARCHAR(255)"/>
+<column name="company_name" type="VARCHAR(255)"/>
+<column name="form_pay" type="VARCHAR(255)"/>
+<column name="money_collector" type="VARCHAR(255)"/>
+<column name="nsw_code" type="VARCHAR(255)"/>
+<column name="pay_receipt_date" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226785725-2">
+<addColumn tableName="document">
+<column name="company_name_symbol" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+</databaseChangeLog>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.24.xsd"
+    objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1752637971627-2" author="Datem">
+        <createTable tableName="payment_infor">
+            <column name="id" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="pk_payment_infor"/>
+            </column>
+            <column name="id_in_file_server" type="UUID"/>
+            <column name="file_name" type="VARCHAR(255)"/>
+            <column name="document_id" type="UUID"/>
+            <column name="bank_name" type="VARCHAR(255)"/>
+            <column name="bank_account_name" type="VARCHAR(255)"/>
+            <column name="bank_account_number" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1752637971627-3" author="Datem">
+        <addColumn tableName="invoice">
+            <column name="payment_infor_id" type="UUID"/>
+        </addColumn>
+    </changeSet>
+    <changeSet id="1752637971627-4" author="Datem">
+        <addForeignKeyConstraint baseColumnNames="payment_infor_id" baseTableName="invoice"
+                                 constraintName="FK_INVOICE_ON_PAYMENTINFOR" referencedColumnNames="id"
+                                 referencedTableName="payment_infor"/>
+    </changeSet>
+    <changeSet id="1752637971627-5" author="Datem">
+        <addForeignKeyConstraint baseColumnNames="document_id" baseTableName="payment_infor"
+                                 constraintName="FK_PAYMENT_INFOR_ON_DOCUMENT" referencedColumnNames="id"
+                                 referencedTableName="document"/>
+    </changeSet>
+    <changeSet id="1752637971627-11" author="Datem">
+        <dropColumn columnName="bank_account_name" tableName="invoice"/>
+
+        <dropColumn columnName="bank_account_number" tableName="invoice"/>
+
+        <dropColumn columnName="bank_name" tableName="invoice"/>
+
+        <dropColumn columnName="document_id" tableName="invoice"/>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity StepDoc.
+    -->
+    <changeSet id="20240524041328-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="process_doc_id"
+                                 baseTableName="step_doc"
+                                 constraintName="fk_step_doc__process_doc_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="process_doc"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="document_id"
+                                 baseTableName="step_doc"
+                                 constraintName="fk_step_doc__document_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="document"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="step_doc_id"
+                                 baseTableName="rel_step_doc__user_in_step_docs"
+                                 constraintName="fk_rel_step_doc__user_in_step_docs__step_doc_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="step_doc"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="user_in_step_docs_id"
+                                 baseTableName="rel_step_doc__user_in_step_docs"
+                                 constraintName="fk_rel_step_doc__user_in_step_docs__user_in_step_docs_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="jhi_user"
+                                 />
+    </changeSet>
+</databaseChangeLog>

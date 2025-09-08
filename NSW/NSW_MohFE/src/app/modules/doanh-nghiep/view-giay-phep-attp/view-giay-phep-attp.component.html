@@ -1,0 +1,207 @@
+<div class="flex justify-center">
+    <div
+        class="w-[60%] flex flex-col mx-auto bg-card rounded-lg font-['Times_New_Roman',serif]"
+    >
+        <div class="bg-card pt-[1.5cm] pb-[3cm] pl-[2.5cm] pr-[1cm]">
+            <div class="align-center">
+                <div class="text-center uppercase font-bold text-base">
+                    <p class="text-2xl">
+                        {{ "CHXHCNVN" | transloco | capitalize }}
+                    </p>
+                    <span class="normal-case text-xl font-semibold">
+                        {{ "DL-TD-HP" | transloco }}
+                    </span>
+                </div>
+                <div class="text-center italic text-sm mb-4">
+                    -----------------------
+                </div>
+                <div class="text-center text-xl font-bold mt-6 mb-6">
+                    <p class="text-2xl">ĐƠN ĐỀ NGHỊ</p>
+                    <br />
+                    Cấp Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm đạt
+                    yêu cầu Thực hành sản<br />
+                    xuất tốt (GMP) thực phẩm bảo vệ sức khỏe
+                </div>
+                <div class="text-[18.67px] text-center">
+                    <span
+                        >{{ "kinhGui" | transloco | capitalize }}: Cục An toàn
+                        thực phẩm</span
+                    >
+                </div>
+            </div>
+
+            <div
+                class="flex flex-col space-y-4 text-[18.67px] leading-relaxed mt-4"
+            >
+                <!-- Tên tổ chức -->
+                <div class="flex">
+                    Tên tổ chức:
+                    {{ editItem.document?.companyName }}
+                </div>
+
+                <!-- Địa chỉ -->
+                <div class="flex">
+                    Địa chỉ:
+                    {{ editItem.document?.address }}
+                </div>
+
+                <div class="flex space-x-6">
+                    <div class="flex items-center w-full gap-4">
+                        {{ "ward" | transloco | capitalize }}:
+                        {{ editItem?.document?.ward?.name }}
+                    </div>
+                    <div class="flex items-center w-full gap-4">
+                        {{ "province" | transloco | capitalize }}:
+                        {{ editItem?.document?.province?.name }}
+                    </div>
+                </div>
+
+                <!-- Mã số doanh nghiệp -->
+                <div class="flex">
+                    Mã số doanh nghiệp:
+                    {{ editItem.document?.companyCode }}
+                </div>
+
+                <!-- Thông tin nhà sản xuất -->
+                <div class="flex">
+                    Thông tin nhà sản xuất:
+                    {{ editItem.document?.productionAddress }}
+                </div>
+
+                <div class="flex space-x-6">
+                    <div class="flex items-center w-full gap-4">
+                        {{ "ward" | transloco | capitalize }}:
+                        {{ editItem?.document?.productionWard?.name }}
+                    </div>
+                    <div class="flex items-center w-full gap-4">
+                        {{ "province" | transloco | capitalize }}:
+                        {{ editItem?.document?.productionProvince?.name }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="py-6">
+                <p class="italic text-[17.67px] text-gray-600 mb-4 font-['Times_New_Roman',serif]">
+                    Các tài liệu có dấu * yêu cầu bắt buộc phải tải lên, dung
+                    lượng và định dạng file tải lên theo yêu cầu của từng tài
+                    liệu!
+                </p>
+
+                <table
+                    mat-table
+                    [dataSource]="documents"
+                    class="custom-mat-table mat-elevation-z0"
+                >
+                    <!-- Tên giấy tờ -->
+                    <ng-container matColumnDef="title">
+                        <th
+                            mat-header-cell
+                            *matHeaderCellDef
+                            class="w-[60%] bg-gray-100 p-3 text-[18.67px] font-['Times_New_Roman',serif]"
+                        >
+                            Tên giấy tờ
+                        </th>
+                        <td
+                            mat-cell
+                            *matCellDef="let doc; let i = index"
+                            class="w-[60%] p-3 align-top font-['Times_New_Roman',serif]"
+                        >
+                            <div class="font-medium">
+                                {{ i + 1 }}. {{ doc.title }}
+                                <span *ngIf="doc.required" class="text-red-500"
+                                    >*</span
+                                >
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="fileName">
+                        <th
+                            mat-header-cell
+                            *matHeaderCellDef
+                            class="w-[20%] bg-gray-100 p-3 text-[18.67px] font-['Times_New_Roman',serif]"
+                        >
+                            Tải lên
+                        </th>
+
+                        <td
+                            mat-cell
+                            *matCellDef="let doc; let i = index"
+                            class="p-3 font-['Times_New_Roman',serif]"
+                        >
+                            <ng-container
+                                *ngIf="editItem?.document?.docAttachmentLists"
+                            >
+                                <ng-container
+                                    *ngFor="
+                                        let file of editItem.document
+                                            .docAttachmentLists
+                                    "
+                                >
+                                    <div
+                                        class="cursor-pointer"
+                                        *ngIf="
+                                            file.docAttachmentTypeCode ===
+                                            doc.id
+                                        "
+                                        (click)="clickToPreview(file)"
+                                    >
+                                        {{ file.fileName }}
+                                    </div>
+                                </ng-container>
+                            </ng-container>
+                        </td>
+                    </ng-container>
+
+                    <!-- Header & Row Declarations -->
+                    <tr
+                        mat-header-row
+                        *matHeaderRowDef="displayedColumns"
+                        class="bg-gray-100"
+                    ></tr>
+                    <tr
+                        mat-row
+                        *matRowDef="let row; columns: displayedColumns"
+                    ></tr>
+                </table>
+            </div>
+            <div class="grid grid-cols-12 mt-4">
+                <div class="col-start-8 col-span-4 text-center">
+                    <p class="w-full italic font-['Times_New_Roman',serif]">
+                        {{ editItem?.document?.signPlace ?? "...." }}, ngày
+                        {{ day ?? "...." }} tháng {{ month ?? "...." }} năm
+                        {{ year ?? "...." }}
+                    </p>
+                    <div class="text-xl font-bold">
+                        <p>ĐẠI DIỆN TỔ CHỨC, CÁ NHÂN</p>
+                        <div class="italic text-sm">
+                            Ký tên (Ghi họ tên đầy đủ, chức danh)
+                            <br />
+                            Đóng dấu
+                        </div>
+                        <div class="relative">
+                            <img
+                                *ngIf="signatureImg"
+                                [src]="signatureImg"
+                                class="object-contain absolute left-1/2 -translate-x-1/2 top-1 z-0 w-auto h-auto"
+                                [style.width.px]="signatureWidth"
+                                [style.height.px]="signatureHeight"
+                            />
+
+                            <div class="flex justify-center relative z-10">
+                                <div class="w-full text-center">
+                                    <p class="uppercase">
+                                        {{ editItem?.document?.signerPosition }}
+                                    </p>
+                                    <p class="uppercase">
+                                        {{ editItem?.document?.signer }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

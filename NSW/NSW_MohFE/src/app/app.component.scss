@@ -1,0 +1,137 @@
+:host {
+    display: flex;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+}
+
+/* Áp font/cỡ chữ cho toàn bộ bảng */
+:host ::ng-deep .custom-mat-table {
+    border: 1px solid #cbd5e1;
+    border-collapse: collapse;
+    width: 100%;
+    font-family: 'Times New Roman', serif;
+    font-size: 0.9 !important;
+    line-height: 1.2rem !important;
+
+}
+
+/* Chỉ áp dụng cho cột đầu tiên (Tên giấy tờ) */
+:host ::ng-deep .custom-mat-table .mat-mdc-cell:first-child,
+:host ::ng-deep .custom-mat-table .mat-mdc-header-cell:first-child,
+:host ::ng-deep .custom-mat-table .mdc-data-table__cell:first-child,
+:host ::ng-deep .custom-mat-table .mdc-data-table__header-cell:first-child {
+    text-align: left !important;
+    padding-left: 16px !important;
+    /* tuỳ chỉnh thêm nếu muốn đẹp hơn */
+}
+
+
+//======== TABLE
+/* BẮT BUỘC: override trực tiếp vào cell/header của MDC */
+/* Existing table styles */
+:host ::ng-deep .custom-mat-table .mat-mdc-cell,
+:host ::ng-deep .custom-mat-table .mat-mdc-header-cell,
+:host ::ng-deep .custom-mat-table .mdc-data-table__cell,
+:host ::ng-deep .custom-mat-table .mdc-data-table__header-cell {
+    font-family: 'Times New Roman', Times, serif !important;
+    font-size: 18.67px !important;
+    line-height: 1.5rem !important;
+    border-right: 1px solid #cbd5e1;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    text-align: center;
+}
+
+/* Explicitly style the No Data row */
+:host ::ng-deep .custom-mat-table .mat-row[mat-no-data-row] .mat-cell {
+    font-family: 'Times New Roman', Times, serif !important;
+    font-size: 18.67px !important;
+    line-height: 1.5rem !important;
+    text-align: center !important;
+    padding: 8px 12px !important;
+}
+
+/* Existing styles for header and row */
+:host ::ng-deep .custom-mat-table .mat-mdc-row,
+:host ::ng-deep .custom-mat-table .mat-mdc-header-row {
+    border-bottom: none !important;
+}
+
+:host ::ng-deep .custom-mat-table .mat-mdc-header-cell,
+:host ::ng-deep .custom-mat-table .mdc-data-table__header-cell {
+    font-weight: 700 !important;
+    text-align: center;
+    background-color: #f8fafc;
+}
+
+:host ::ng-deep .custom-mat-table .mat-mdc-header-cell:first-child,
+:host ::ng-deep .custom-mat-table .mat-mdc-cell:first-child {
+    text-align: center;
+    width: 64px;
+}
+
+/* Trigger & placeholder & value */
+:host ::ng-deep .roman-select .mat-mdc-select-trigger,
+:host ::ng-deep .roman-select .mat-mdc-select-value,
+:host ::ng-deep .roman-select .mat-mdc-select-placeholder,
+:host ::ng-deep .roman-select .mat-mdc-select-value-text {
+    font-family: 'Times New Roman', serif !important;
+    font-size: 1rem !important;
+    line-height: 1.5rem !important;
+}
+
+/* Dropdown panel (nằm trong cdk-overlay, cần panelClass) */
+:host ::ng-deep .roman-panel,
+:host ::ng-deep .roman-panel .mat-mdc-option,
+:host ::ng-deep .roman-panel .mdc-list-item__primary-text,
+:host ::ng-deep .roman-panel .mat-mdc-option .mdc-list-item__primary-text {
+    font-family: 'Times New Roman', serif !important;
+    font-size: 1rem !important;
+    line-height: 1.5rem !important;
+}
+
+/* Ô tìm kiếm */
+:host ::ng-deep .roman-panel input[type="text"] {
+    font-family: 'Times New Roman', serif !important;
+    font-size: 1rem !important;
+    line-height: 1.5rem !important;
+}
+
+/* Disabled option */
+:host ::ng-deep .roman-panel .mat-mdc-option.mdc-list-item--disabled {
+    font-style: italic;
+}
+
+/* (Tuỳ chọn) icon mũi tên cũng đổi font/size cho đồng bộ */
+:host ::ng-deep .roman-select .mat-mdc-select-arrow {
+    font-family: 'Times New Roman', serif !important;
+}
+
+
+::ng-deep .larger-icon {
+    font-size: 50px !important;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+}
+
+
+/* Style cho mat-select */
+:host ::ng-deep .roman-select .mat-mdc-select-value,
+:host ::ng-deep .roman-select .mat-mdc-select-placeholder {
+    font-family: 'Times New Roman', Times, serif !important;
+    font-size: 18px;
+}
+
+/* Style cho panel dropdown */
+:host ::ng-deep .roman-panel .mat-mdc-option {
+    font-family: 'Times New Roman', Times, serif !important;
+    font-size: 18px;
+}
+
+/* Style cho ô input tìm kiếm trong option đầu */
+:host ::ng-deep .roman-panel input {
+    font-family: 'Times New Roman', Times, serif !important;
+    font-size: 16px;
+}

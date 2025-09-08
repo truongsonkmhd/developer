@@ -1,0 +1,139 @@
+<div class="">
+    <div class="flex mb-4">
+        <div class="w-full text-center text-2xl font-bold">
+            {{ "processPayment" | transloco | capitalize }}
+        </div>
+        <button mat-icon-button (click)="closePopup()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <div class="mt-4 w-full flex justify-center items-center gap-4">
+        <div class="">
+            <img [src]="'/assets/images/qrThanhToan.jpg'" style="width: 100%; height: auto; max-width: 200px" />
+        </div>
+        <div class="text-xl">
+            <p>
+                {{ "bankName" | transloco | capitalize }}:<b> {{ bankName }}</b>
+            </p>
+            <p>
+                {{ "bankAccountName" | transloco | capitalize }}:
+                <b>{{ bankAccountName }}</b>
+            </p>
+            <p>
+                {{ "bankAccountNumber" | transloco | capitalize }}:
+                <b>{{ bankAccountNumber }}</b>
+            </p>
+        </div>
+    </div>
+    <p class="text-sm text-red-500 italic">
+        *{{ "yeuCauThanhToan" | transloco }}
+    </p>
+    <div class="" *ngIf="isNotPreview; else preview">
+        <div class="text-xl font-bold">
+            {{ "historyTrade" | transloco | capitalize }}
+        </div>
+        <table mat-table [dataSource]="paymentHistory" class="w-full" matSort>
+            <ng-container matColumnDef="STT">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                    {{ "stt" | transloco }}
+                </th>
+                <td mat-cell *matCellDef="let item; let i = index">
+                    {{ i + 1 }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="nguoiXuLy">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                    {{ "nguoiXuLy" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let item">
+                    {{ item.handler }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="lyDo">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                    {{ "reason" | transloco }}
+                </th>
+                <td mat-cell *matCellDef="let item">{{ item.message }}</td>
+            </ng-container>
+            <!-- Cột Tên -->
+            <ng-container matColumnDef="tenAnh">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                    {{ "tenAnh" | transloco }}
+                </th>
+                <td mat-cell *matCellDef="let item">{{ item.fileName }}</td>
+            </ng-container>
+
+            <!-- Cột Ngày cấp -->
+            <ng-container matColumnDef="ngayThanhToan">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                    {{ "ngayThanhToan" | transloco }}
+                </th>
+                <td mat-cell *matCellDef="let item">
+                    {{ item.paymentDate | date : "dd/MM/yyyy" }}
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="thaoTac">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>
+                    {{ "thaoTac" | transloco | capitalize }}
+                </th>
+                <td mat-cell *matCellDef="let item">
+                    <div class="flex" *ngIf="item.fileName">
+                        <button mat-icon-button (click)="clickToPreview(item)"
+                            [matTooltip]="'view' | transloco | capitalize">
+                            <mat-icon svgIcon="feather:eye"></mat-icon>
+                        </button>
+                        <button mat-icon-button (click)="clickToDownload(item.id, item.fileName)"
+                            [matTooltip]="'download' | transloco | capitalize">
+                            <mat-icon> cloud_download</mat-icon>
+                        </button>
+                    </div>
+                </td>
+            </ng-container>
+
+            <!-- Header & Body -->
+            <tr mat-header-row *matHeaderRowDef="displayedPaymentHistoryColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedPaymentHistoryColumns"></tr>
+        </table>
+
+        <!-- Paginator -->
+        <mat-paginator [showFirstLastButtons]="true" [length]="lengthPaymentHistory" [pageSize]="10"
+            [pageSizeOptions]="[10]" [hidePageSize]="true" [pageIndex]="pageIndexPaymentHistory"
+            (page)="onPageChangePaymentHistory($event)" [showFirstLastButtons]="true">
+        </mat-paginator>
+    </div>
+    <ng-template #preview>
+        <div class="flex justify-end">
+            <button mat-stroked-button (click)="isNotPreview = !isNotPreview" class="rounded">
+                {{ "close" | transloco | capitalize }}
+            </button>
+        </div>
+        <ng-container *ngIf="isShowImage; else elseTemplate">
+            <div class="flex justify-center">
+                <img [src]="'data:image/png;base64,' + base64Pdf" style="
+                        height: 50%;
+                        width: 50%;
+                        max-height: 1000px;
+                        max-width: 500px;
+                    " />
+            </div>
+        </ng-container>
+        <ng-template #elseTemplate>
+            <app-view-pdf [isShowClose]="false" [base64Pdf]="base64Pdf"></app-view-pdf>
+        </ng-template>
+    </ng-template>
+    <div class="flex mt-4 justify-end">
+        <button *ngIf="isAblePaymented()" mat-flat-button color="primary" class="rounded border no-wrap mr-2"
+            (click)="openUploadDialog()">
+            {{ "confirmPayment" | transloco | capitalize }}
+        </button>
+
+        <button mat-flat-button class="rounded receipt-btn" *ngIf="
+                document?.status?.code ===
+                'ACCEPTED_SCHEDULING_RETURN_APPOINTMENT'
+            " class="rounded bg-gray-300" (click)="btnXemBienLai()">
+            <mat-icon>receipt</mat-icon>
+            {{ "receipt" | transloco | capitalize }}
+        </button>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Từ Chối",
+    "code": "REFUSE"
+  },
+  {
+    "name": "Trả Lại",
+    "code": "GIVEBACK"
+  },
+  {
+    "name": "Đồng Ý",
+    "code": "ACCEPT"
+  },
+  {
+    "name": "Phân Công",
+    "code": "ASSIGNMENT"
+  },
+  {
+    "name": "Ký Số",
+    "code": "SIGNATURE"
+  },
+  {
+    "name": "Thẩm Định Hồ Sơ",
+    "code": "APPRAISE_DOC"
+  },
+  {
+    "name": "Xin Ý Kiến",
+    "code": "CONSULT"
+  },
+  {
+    "name": "Yêu Cầu Điều Chỉnh Giấy Phép",
+    "code": "REQUEST_EDIT_LICENSE_NSW_DOC"
+  },
+  {
+    "name": "Yêu Cầu Thu Hồi Giấy Phép",
+    "code": "REQUEST_RETRIEVE_LICENSE_NSW_DOC"
+  },
+  {
+    "name": "Xác Nhận Đã Thanh Toán",
+    "code": "ACCEPT_PAYMENT_RESULT_NSW_DOC"
+  },
+  {
+    "name": "Đề Nghị Doanh Nghiệp Kiểm Tra Lại Thanh Toán",
+    "code": "REFUSE_PAYMENT_RESULT_NSW_DOC"
+  },
+  {
+    "name": "Đã Gửi Kết Quả",
+    "code": "SEND_RESULT_NSW_DOC"
+  },
+  {
+    "name": "Đã Ký Số",
+    "code": "SIGNATURE"
+  },
+  {
+    "name": "Phê Duyệt Kết Quả Thẩm Xét Hồ Sơ",
+    "code": "APPROVE_APPRAISE_DOC"
+  },
+  {
+    "name": "Yêu cầu khắc phục",
+    "code": "REMEDY_REQUEST"
+  }
+]

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="ADMIN (generated)" id="1755749633861-1">
+<addColumn tableName="step_doc">
+<column name="is_remedy_request_nsw_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755749633861-2">
+<addColumn tableName="step_in_process">
+<column name="is_remedy_request_nsw_doc" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755749633861-3">
+<addColumn tableName="step_doc">
+<column name="status_edit_as_remedy_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755749633861-4">
+<addColumn tableName="step_in_process">
+<column name="status_edit_as_remedy_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755749633861-5">
+<addColumn tableName="step_doc">
+<column name="status_id_edit_as_remedy_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755749633861-6">
+<addColumn tableName="step_in_process">
+<column name="status_id_edit_as_remedy_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755749633861-7">
+<addColumn tableName="step_doc">
+<column name="status_id_remedy_request_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755749633861-8">
+<addColumn tableName="step_in_process">
+<column name="status_id_remedy_request_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755749633861-9">
+<addColumn tableName="step_doc">
+<column name="status_remedy_request_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755749633861-10">
+<addColumn tableName="step_in_process">
+<column name="status_remedy_request_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+</databaseChangeLog>

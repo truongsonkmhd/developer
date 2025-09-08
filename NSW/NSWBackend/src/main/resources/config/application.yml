@@ -1,0 +1,317 @@
+# ===================================================================
+# Spring Boot configuration.
+#
+# This configuration will be overridden by the Spring profile you use,
+# for example application-dev.yml if you use the "dev" profile.
+#
+# More information on profiles: https://www.jhipster.tech/profiles/
+# More information on configuration properties: https://www.jhipster.tech/common-application-properties/
+# ===================================================================
+
+# ===================================================================
+# Standard Spring Boot properties.
+# Full reference is available at:
+# http://docs.spring.io/spring-boot/docs/current/reference/html/common-application-properties.html
+# ===================================================================
+
+---
+# Conditionally disable springdoc on missing api-docs profile
+spring:
+  config:
+    activate:
+      on-profile: '!api-docs'
+springdoc:
+  api-docs:
+    enabled: false
+---
+feign:
+  circuitbreaker:
+    enabled: true
+  # client:
+  #   config:
+  #     default:
+  #       connectTimeout: 5000
+  #       readTimeout: 5000
+management:
+  endpoints:
+    web:
+      base-path: /management
+      exposure:
+        include:
+          - configprops
+          - env
+          - health
+          - info
+          - jhimetrics
+          - jhiopenapigroups
+          - logfile
+          - loggers
+          - prometheus
+          - threaddump
+          - liquibase
+  endpoint:
+    health:
+      show-details: when_authorized
+      roles: 'ROLE_ADMIN'
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,db
+    jhimetrics:
+      enabled: true
+  info:
+    git:
+      mode: full
+    env:
+      enabled: true
+  health:
+    mail:
+      enabled: false # When using the MailService, configure an SMTP server and set this to true
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+        step: 60
+  observations:
+    key-values:
+      application: ${spring.application.name}
+  metrics:
+    enable:
+      http: true
+      jvm: true
+      logback: true
+      process: true
+      system: true
+    distribution:
+      percentiles-histogram:
+        all: true
+      percentiles:
+        all: 0, 0.5, 0.75, 0.95, 0.99, 1.0
+    data:
+      repository:
+        autotime:
+          enabled: true
+
+spring:
+  application:
+    name: bctBackend
+  profiles:
+    # The commented value for `active` can be replaced with valid Spring profiles to load.
+    # Otherwise, it will be filled in by maven when building the JAR file
+    # Either way, it can be overridden by `--spring.profiles.active` value passed in the commandline or `-Dspring.profiles.active` set in `JAVA_OPTS`
+    active: 'dev'
+    group:
+      dev:
+        - dev
+        - api-docs
+        # Uncomment to activate TLS for the dev profile
+        #- tls
+  jmx:
+    enabled: false
+  data:
+    jpa:
+      repositories:
+        bootstrap-mode: deferred
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.timezone.default_storage: NORMALIZE
+      hibernate.type.preferred_instant_jdbc_type: TIMESTAMP
+      hibernate.id.new_generator_mappings: true
+      hibernate.connection.provider_disables_autocommit: true
+      hibernate.cache.use_second_level_cache: false
+      hibernate.cache.use_query_cache: false
+      hibernate.generate_statistics: false
+      # modify batch size as necessary
+      hibernate.jdbc.batch_size: 25
+      hibernate.order_inserts: true
+      hibernate.order_updates: true
+      hibernate.query.fail_on_pagination_over_collection_fetch: true
+      hibernate.query.in_clause_parameter_padding: true
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+        implicit-strategy: org.springframework.boot.orm.jpa.hibernate.SpringImplicitNamingStrategy
+  messages:
+    basename: i18n/messages
+  main:
+    allow-bean-definition-overriding: true
+  mvc:
+    problemdetails:
+      enabled: true
+  task:
+    execution:
+      thread-name-prefix: bct-backend-task-
+      pool:
+        core-size: 2
+        max-size: 50
+        queue-capacity: 10000
+    scheduling:
+      thread-name-prefix: bct-backend-scheduling-
+      pool:
+        size: 2
+  thymeleaf:
+    mode: HTML
+  output:
+    ansi:
+      console-available: true
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+
+server:
+  servlet:
+    session:
+      cookie:
+        http-only: true
+
+springdoc:
+  show-actuator: true
+
+# Properties to be exposed on the /info management endpoint
+info:
+  # Comma separated list of profiles that will trigger the ribbon to show
+  display-ribbon-on-profiles: 'dev'
+
+# ===================================================================
+# JHipster specific properties
+#
+# Full reference is available at: https://www.jhipster.tech/common-application-properties/
+# ===================================================================
+
+jhipster:
+  clientApp:
+    name: 'bctBackendApp'
+  # By default CORS is disabled. Uncomment to enable.
+  # cors:
+  #   allowed-origins: "http://localhost:8100,http://localhost:9000"
+  #   allowed-methods: "*"
+  #   allowed-headers: "*"
+  #   exposed-headers: "Authorization,Link,X-Total-Count,X-${jhipster.clientApp.name}-alert,X-${jhipster.clientApp.name}-error,X-${jhipster.clientApp.name}-params"
+  #   allow-credentials: true
+  #   max-age: 1800
+  mail:
+    from: bctBackend@localhost
+  api-docs:
+    default-include-pattern: /api/**
+    management-include-pattern: /management/**
+    title: Bct Backend API
+    description: Bct Backend API documentation
+    version: 0.0.1
+    terms-of-service-url:
+    contact-name:
+    contact-url:
+    contact-email:
+    license: unlicensed
+    license-url:
+  security:
+# ===================================================================
+# Application specific properties
+# Add your own application properties here, see the ApplicationProperties class
+# to have type-safe configuration, like in the JHipsterProperties above
+#
+# More documentation is available at:
+# https://www.jhipster.tech/common-application-properties/
+# ===================================================================
+
+# application:
+admin-user-default:
+  username: ADMIN
+  password: ADMIN
+  fullName: ADMIN
+  email: admin@moit.gov.vn
+  phone-number: 0987654321
+document-type-default:
+  import:
+    code: BCT0600098
+    name: Cấp Giấy Phép Nhập Khẩu Tiền Chất Sử Dụng Trong Lĩnh Vực Công Nghiệp
+  export:
+    code: BCT0600099
+    name: Cấp Giấy Phép Xuất Khẩu Tiền Chất Sử Dụng Trong Lĩnh Vực Công Nghiệp
+
+default-status:
+  default-nsw-status-data-file: 'wdata/defaultData/nswStatusDefault.json'
+  default-status-data-file: 'wdata/defaultData/StatusDefault.json'
+  default-province-data-file: 'wdata/defaultData/danh_sach_tinh.json'
+  default-ward-data-file: 'wdata/defaultData/dm_xa.json'
+
+license-template:
+  nhap-khau: './templates/giayPhepNhapKhau/Template_GiayPhepNhapKhau.docx'
+  xuat-khau: './templates/giayPhepXuatKhau/Template_GiayPhepXuatKhau.docx'
+
+temp-folder-path: '.\temp\'
+
+security:
+  jwt:
+    refresh-token-validity-in-seconds: 2592000
+    refresh-token-validity-in-seconds-for-remember-me: 25920000
+  while-list-ip: >          # danh sách những IP có thể làm truy cập api mà không cần đăng nhập (mặc định đăng nhập với ADMIN: đang dùng cho WebService)
+    127.0.0.1,
+    192.168.100.14
+  internal-app-token: eyJhbGciOiJIUzI1NiJ9.eyJmdWxsTmFtZSI6IlNVUFBFUl9BRE1JTiIsImlkIjoiOGU2ODg2NGItNWM4Yi00MWQzLWJjOTgtNTljNmJlZmQyZGUzIiwic3ViIjoiU1VQUEVSX0FETUlOIiwiaWF0IjoxNzIxMTE3Mzk1LCJleHAiOjE3MjM3MDkzOTV9.EKEwjGuzNAvvch5QMfWyFkUohPFltqPx1RPNp98hNhc
+                            # token dành cho các app nội bộ call đến (mặc định đăng nhập bằng ADMIN: đang dùng cho WebService)
+
+process-document:
+  day-word: >        # dánh sách ngày làm việc trong tuần
+    Monday,
+    Tuesday,
+    Wednesday,
+    Thursday,
+    Friday
+
+web-service-util:
+  call-api:
+    base-url: 'http://192.168.100.34:8097/api'
+    timeout: 88       # thời gian call api timeout của BctService (tính theo seconds)
+
+file-server-util:
+  call-api:
+    base-url: 'http://192.168.100.14:8081/api'
+
+mail-server-util:
+  call-api:
+    base-url: 'http://192.168.100.14:8102/api'
+
+executor:
+  thread-pool: 5      # số luồng chạy song song tối đa
+
+ad-authentication:
+  ldap:
+    url: ldap://192.168.100.253:389
+    user-dn: CN=Administrator,CN=Users,DC=2bs,DC=system,DC=vn
+    user-password: 123456aA@
+    user-info-mapping:
+      cn: cn
+      sn: sn
+      fullName: name
+      email: mail
+      phoneNumber: phone
+      sAMAccountName: sAMAccountName
+
+excel-report:
+  template-report-import-export: ./templates/temp.xlsx
+
+back-end-util:
+#  base-url: 'http://192.168.100.28:8099/api'
+#  base-url: 'http://192.168.100.14:8096/api'
+  base-url: 'http://192.168.100.99:8098/api'
+  app-token: eyJhbGciOiJIUzI1NiJ9.eyJmdWxsTmFtZSI6IlNVUFBFUl9BRE1JTiIsImlkIjoiOGU2ODg2NGItNWM4Yi00MWQzLWJjOTgtNTljNmJlZmQyZGUzIiwic3ViIjoiU1VQUEVSX0FETUlOIiwiaWF0IjoxNzIxMTE3Mzk1LCJleHAiOjE3MjM3MDkzOTV9.EKEwjGuzNAvvch5QMfWyFkUohPFltqPx1RPNp98hNhc
+  call-api:
+    timeout: 88
+
+eid-dvc-byt:
+  base-url: 'https://qasso-dichvucong.moh.gov.vn/auth/realms/moh/protocol/openid-connect'
+  call-api:
+    timeout: 88
+
+
+queue:
+  main_exchange: "main_exchange"
+  dvc: "dvc"

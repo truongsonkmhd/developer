@@ -1,0 +1,12 @@
+.ellipsis-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wrap-option-text {
+  white-space: normal !important;
+  word-wrap: break-word;
+  line-height: 1.4;
+}

@@ -1,0 +1,8 @@
+ ::ng-deep .mat-flat-button.bg-gray-300 {
+  background-color: #cdcdce !important; // xám đậm
+  color: #fff !important;
+}
+
+::ng-deep .mat-flat-button.bg-gray-300:hover {
+  background-color: #1f2937 !important; // xám hơn khi hover
+}

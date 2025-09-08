@@ -1,0 +1,191 @@
+<div class="w-full">
+    <div class="flex justify-end">
+        <button mat-icon-button (click)="closeModal()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <mat-drawer-container class="w-full bg-card">
+        <mat-drawer
+            #drawerUser
+            class="md:w-3/5"
+            [mode]="drawerMode"
+            [position]="'end'"
+        >
+            <div class="w-full" #step2>
+                <div class="w-full text-center font-bold text-2xl">
+                    {{ "nguoiXuLyMacDinh" | transloco | capitalize }}
+                </div>
+                <div class="w-full">
+                    <table mat-table [dataSource]="dataSource">
+                        <ng-container matColumnDef="select">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "select" | transloco | capitalize }}
+                            </th>
+                            <td
+                                mat-cell
+                                *matCellDef="let element"
+                                [ngClass]="{
+                                    'bg-[#E7E7E7]':
+                                        selectedUser?.id == element.id
+                                }"
+                            >
+                                <mat-radio-button
+                                    [checked]="selectedUser?.id == element.id"
+                                >
+                                </mat-radio-button>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="stt">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "stt" | transloco | capitalize }}
+                            </th>
+                            <td
+                                mat-cell
+                                *matCellDef="let element"
+                                [ngClass]="{
+                                    'bg-[#E7E7E7]':
+                                        selectedUser?.id == element.id
+                                }"
+                            >
+                                {{ element.stt }}
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="userName">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "name" | transloco | capitalize }}
+                            </th>
+                            <td
+                                mat-cell
+                                *matCellDef="let element"
+                                [ngClass]="{
+                                    'bg-[#E7E7E7]':
+                                        selectedUser?.id == element.id
+                                }"
+                            >
+                                {{ element.fullName }}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="email">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "email" | transloco | capitalize }}
+                            </th>
+                            <td
+                                mat-cell
+                                *matCellDef="let element"
+                                [ngClass]="{
+                                    'bg-[#E7E7E7]':
+                                        selectedUser?.id == element.id
+                                }"
+                            >
+                                {{ element.email }}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="phoneNumber">
+                            <th mat-header-cell *matHeaderCellDef>
+                                {{ "phoneNumber" | transloco | capitalize }}
+                            </th>
+                            <td
+                                mat-cell
+                                *matCellDef="let element"
+                                [ngClass]="{
+                                    'bg-[#E7E7E7]':
+                                        selectedUser?.id == element.id
+                                }"
+                            >
+                                {{ element.phoneNumber }}
+                            </td>
+                        </ng-container>
+
+                        <tr
+                            mat-header-row
+                            *matHeaderRowDef="displayColumn"
+                        ></tr>
+                        <tr
+                            mat-row
+                            *matRowDef="let row; columns: displayColumn"
+                            (click)="selectUser(row)"
+                        ></tr>
+                    </table>
+                    <mat-paginator
+                        [showFirstLastButtons]="true"
+                        #paginator
+                        [pageSizeOptions]="[10]"
+                        [length]="lengthUsers"
+                        (page)="searchAllUserByUserGroup($event)"
+                        [hidePageSize]="true"
+                    >
+                    </mat-paginator>
+                </div>
+            </div>
+        </mat-drawer>
+        <mat-drawer-content>
+            <div class="w-full" #step1>
+                <div class="w-full text-center font-bold text-2xl">
+                    {{ "userGroups" | transloco | capitalize }}
+                </div>
+                <div class="w-full">
+                    <mat-radio-group [(ngModel)]="selectedUserGroup">
+                        <table mat-table [dataSource]="userGroups">
+                            <ng-container matColumnDef="name">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    <!-- {{ "name" | transloco | capitalize }} -->
+                                </th>
+                                <td
+                                    mat-cell
+                                    *matCellDef="let element"
+                                    class="hover:bg-[#C7C7C7C7]"
+                                    [ngClass]="{
+                                        'bg-[#E7E7E7]':
+                                            selectedUserGroup?.id == element.id
+                                    }"
+                                >
+                                    {{ element.name }}
+                                </td>
+                            </ng-container>
+                            <tr
+                                mat-header-row
+                                *matHeaderRowDef="displayColumnUserGroup"
+                            ></tr>
+                            <tr
+                                mat-row
+                                *matRowDef="
+                                    let row;
+                                    columns: displayColumnUserGroup
+                                "
+                                (click)="selectUserGroup(row)"
+                            ></tr>
+                        </table>
+                    </mat-radio-group>
+                    <mat-paginator
+                        [showFirstLastButtons]="true"
+                        [pageSizeOptions]="[10]"
+                        [length]="lengthUserGroups"
+                        [hidePageSize]="true"
+                        (page)="searchAllUserGroup($event)"
+                    >
+                    </mat-paginator>
+                </div>
+            </div>
+        </mat-drawer-content>
+    </mat-drawer-container>
+    <div class="flex justify-end gap-2">
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="btnSave()"
+            class="rounded"
+        >
+            {{ "save" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="warn"
+            (click)="closeModal()"
+            class="rounded"
+        >
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>

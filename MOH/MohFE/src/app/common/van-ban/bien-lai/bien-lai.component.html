@@ -1,0 +1,91 @@
+<div class="bien-lai">
+    <!-- HEADER: Trái – Giữa – Phải -->
+    <div class="bl-header">
+        <!-- Trái: Logo + cơ quan -->
+        <div class="h-left">
+            <div class="h-left-row">
+                <img src="./assets/images/logo/logo-attp.png" class="vfa-logo" alt="VFA" />
+                <div class="org">
+                    <div class="org-line org-name">Cục An toàn Thực phẩm</div>
+                    <div class="org-line">MST: 0101037609</div>
+                    <div class="org-line">
+                        Địa chỉ: 138A Giảng Võ - Ba Đình - Hà Nội
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Giữa: Quốc hiệu & tiêu ngữ -->
+        <div class="h-center">
+            <div class="nation upper bold">
+                CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+            </div>
+            <div class="motto underline italic">
+                Độc lập - Tự do - Hạnh phúc
+            </div>
+        </div>
+
+        <!-- Phải: Mẫu số / Ký hiệu / Số (căn phải) -->
+        <div class="h-right">
+            <div class="r-line">Mẫu số: {{ bienLaiData.maSo }}</div>
+            <div class="r-line">Ký hiệu: {{ bienLaiData.kyHieu }}</div>
+            <div class="r-line">Số: {{ bienLaiData.so }}</div>
+        </div>
+    </div>
+
+    <!-- TIÊU ĐỀ -->
+    <div class="title-wrap">
+        <div class="title upper bold">BIÊN LAI THU TIỀN THUẾ, PHÍ, LỆ PHÍ</div>
+        <div class="subtitle italic">Bản thể hiện của biên lai điện tử</div>
+    </div>
+
+    <!-- THÔNG TIN PHÍ -->
+    <div class="tax-block">
+        <div class="line center">
+            <span class="label normal">Tên loại thuế, phí, lệ phí: </span>
+            <span class="value bold">
+                Nộp phí thẩm định hồ sơ: {{ bienLaiData.tenLoaiThue }}
+            </span>
+        </div>
+        <div class="line italic center">Ngày {{ bienLaiData.ngayThang }}</div>
+    </div>
+
+    <!-- THÔNG TIN ĐƠN VỊ -->
+    <div class="info-block">
+        <div class="line">
+            <span class="label">Tên đơn vị hoặc người nộp tiền:</span>
+            <span class="value bold upper">{{ bienLaiData.tenDonVi }}</span>
+        </div>
+        <div class="line">
+            <span class="label">Mã số thuế:</span>
+            <span class="value">{{ bienLaiData.maSoThue }}</span>
+        </div>
+        <div class="line">
+            <span class="label">Địa chỉ:</span>
+            <span class="value">{{ bienLaiData.diaChi }}</span>
+        </div>
+        <div class="line">
+            <span class="label">Số tiền:</span>
+            <span class="value bold">{{ bienLaiData.soTien }}</span>
+        </div>
+        <div class="line">
+            <span class="label">Viết bằng chữ:</span>
+            <span class="value italic">{{ bienLaiData.vietBangChu }}.</span>
+        </div>
+        <div class="line">
+            <span class="label">Hình thức thanh toán:</span>
+            <span class="value">{{ bienLaiData.hinhThucThanhToan }}</span>
+        </div>
+    </div>
+
+    <!-- CHỮ KÝ (góc phải) -->
+    <div class="signature-wrap">
+        <div class="sign">
+            <div class="bold">Người thu tiền</div>
+            <div class="italic">(Ký, ghi rõ họ tên)</div>
+            <div class="sign-valid">Signature valid</div>
+            <div class="sign-red bold">Ký bởi CỤC AN TOÀN THỰC PHẨM</div>
+            <div class="sign-red">Ký ngày {{ bienLaiData.kyNgay }}</div>
+        </div>
+    </div>
+</div>

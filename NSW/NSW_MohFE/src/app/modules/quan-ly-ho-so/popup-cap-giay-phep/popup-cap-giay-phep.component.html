@@ -1,0 +1,366 @@
+<div class="w-full">
+    <div class="flex justify-between bg-card">
+        <button
+            *ngIf="isEditLicense && !isViewButtonXemGiayPhepGoc"
+            mat-flat-button
+            class="text-lg rounded"
+            color="primary"
+            (click)="btnToggleLicense()"
+        >
+            {{ "xemGiayPhepDieuChinh" | transloco | capitalize }}
+        </button>
+        <button
+            *ngIf="isEditLicense && isViewButtonXemGiayPhepGoc"
+            mat-flat-button
+            class="text-lg rounded"
+            color="primary"
+            (click)="btnToggleLicense()"
+        >
+            {{ "xemGiayPhepGoc" | transloco | capitalize }}
+        </button>
+        <div></div>
+        <button mat-icon-button (click)="closePopup()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <div class="flex mt-2 justify-center">
+        <div *ngIf="isView; else soanThao" class="w-full">
+            <!-- [base64Src]="fileBase64" -->
+            <ngx-extended-pdf-viewer
+                *ngIf="!isEditLicense"
+                [src]="urlLicense"
+                [height]="'100%'"
+                [showHandToolButton]="false"
+                [showPresentationModeButton]="false"
+                [showOpenFileButton]="false"
+                [imageResourcesPath]="false"
+                [showStampEditor]="false"
+                [showFreeFloatingBar]="false"
+                [contentEditable]="false"
+                [showDrawEditor]="false"
+                [showTextEditor]="false"
+                [showHighlightEditor]="false"
+                [showSecondaryToolbarButton]="false"
+                useBrowserLocale="true"
+                [showUnverifiedSignatures]="true"
+                [authorization]="'Bearer ' + token"
+            >
+            </ngx-extended-pdf-viewer>
+            <app-cap-giay-phep
+                *ngIf="isEditLicense"
+                [document]="document"
+                [borderGates]="borderGates"
+                [drugPrecursors]="drugPrecursors"
+                [vehicles]="vehicles"
+                [license]="license"
+                [isViewButtonXemGiayPhepGoc]="isViewButtonXemGiayPhepGoc"
+                [hightLightKey]="hightLightKey"
+                [_changeInfoLicense]="changeInfors"
+                [_changeInfoLicenseName]="_changeInfoLicense"
+                [oldValueStringDocumentCustomFormality]="
+                    oldValueStringDocumentCustomFormality
+                "
+                [newValueStringDocumentCustomFormality]="
+                    newValueStringDocumentCustomFormality
+                "
+                [changeAllFors]="changeAllFors"
+                [customFormalitys]="customFormalitys"
+                [drugPrecursorChanges]="drugPrecursorChanges"
+                [isViewBorberGate]="isViewBorberGate"
+                [isViewVehicle]="isViewVehicle"
+                [isViewCustomFormality]="isViewCustomFormality"
+                (saveDataEmit)="getDataFromForm($event)"
+            ></app-cap-giay-phep>
+            <app-phu-luc-cap-giay-phep
+                *ngIf="isEditLicense"
+                [document]="document"
+                [borderGates]="borderGates"
+                [drugPrecursors]="drugPrecursors"
+                [vehicles]="vehicles"
+                [license]="license"
+                [isViewButtonXemGiayPhepGoc]="isViewButtonXemGiayPhepGoc"
+                [hightLightKey]="hightLightKey"
+                [_changeInfoLicense]="changeInfors"
+                [_changeInfoLicenseName]="_changeInfoLicense"
+                [oldValueStringDocumentCustomFormality]="
+                    oldValueStringDocumentCustomFormality
+                "
+                [newValueStringDocumentCustomFormality]="
+                    newValueStringDocumentCustomFormality
+                "
+                [changeAllFors]="changeAllFors"
+                [customFormalitys]="customFormalitys"
+                [drugPrecursorChanges]="drugPrecursorChanges"
+                [isViewBorberGate]="isViewBorberGate"
+                [isViewVehicle]="isViewVehicle"
+                [isViewCustomFormality]="isViewCustomFormality"
+                (saveDataEmit)="getDataFromForm($event)"
+            ></app-phu-luc-cap-giay-phep>
+        </div>
+        <ng-template #soanThao class="w-full flex justify-center text-lg">
+            <div *ngIf="document.hinhThuc == hinhThuc.NHAPKHAU; else xuatKhau">
+                <app-giay-phep-nhap-khau
+                    [document]="document"
+                    [borderGates]="borderGates"
+                    [drugPrecursors]="drugPrecursors"
+                    [license]="license"
+                    [vehicles]="vehicles"
+                    (saveDataEmit)="getDataFromForm($event)"
+                ></app-giay-phep-nhap-khau>
+            </div>
+            <ng-template #xuatKhau>
+                <app-giay-phep-xuat-khau
+                    [document]="document"
+                    [borderGates]="borderGates"
+                    [drugPrecursors]="drugPrecursors"
+                    [vehicles]="vehicles"
+                    [customFormalitys]="customFormalitys"
+                    [license]="license"
+                    (saveDataEmit)="getDataFromForm($event)"
+                ></app-giay-phep-xuat-khau>
+            </ng-template>
+        </ng-template>
+
+        <div class="bg-card mt-2 absolute top-18 right-5 z-50 overflow-y-auto ml-[23cm]" *ngIf="showTableChangeInfo">
+            <div class="grid grid-cols-5">
+                <div
+                    class="col-span-1 border border-collapse p-1 text-center font-bold"
+                >
+                    {{ "keyName" | transloco | capitalize }}
+                </div>
+                <div
+                    class="col-span-2 border border-collapse p-1 text-center font-bold"
+                >
+                    {{ "oldValue" | transloco | capitalize }}
+                </div>
+                <div
+                    class="col-span-2 border border-collapse p-1 text-center font-bold"
+                >
+                    {{ "newValue" | transloco | capitalize }}
+                </div>
+            </div>
+            <ng-container *ngIf="changeAllFors.length">
+                <div
+                    class="grid grid-cols-5"
+                    *ngFor="let item of changeAllFors"
+                >
+                    <div
+                        *ngIf="
+                            item.fieldName && shouldDisplayField(item.fieldName)
+                        "
+                        class="col-span-1 border border-collapse p-1"
+                    >
+                        <div *ngIf="item.fieldName">
+                            {{ 
+                                (item.fieldName | transloco | capitalize)
+                            }}
+                        </div>
+                    </div>
+                    <div
+                        *ngIf="
+                            item.fieldName && shouldDisplayField(item.fieldName)
+                        "
+                        class="col-span-2 border border-collapse p-1"
+                    >
+                        <div *ngIf="item.oldValue">
+                            <span
+                                *ngIf="
+                                    item.fieldName.endsWith('Date');
+                                    else viewText
+                                "
+                            >
+                                {{ item.oldValue | date : "dd/MM/yyyy" }}
+                            </span>
+                            <ng-template #viewText>
+                                {{ item.oldValue }}
+                            </ng-template>
+                        </div>
+                    </div>
+                    <div
+                        *ngIf="
+                            item.fieldName && shouldDisplayField(item.fieldName)
+                        "
+                        class="col-span-2 border border-collapse p-1"
+                    >
+                        <div *ngIf="item.newValue">
+                            <span
+                                *ngIf="
+                                    item.fieldName.endsWith('Date');
+                                    else viewText
+                                "
+                            >
+                                {{ item.newValue | date : "dd/MM/yyyy" }}
+                            </span>
+                            <ng-template #viewText>
+                                {{ item.newValue }}
+                            </ng-template>
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-container>
+                <div
+                    class="grid grid-cols-5"
+                    *ngIf="
+                        _changeInfoLicense.includes('documentVehicleDTOList') &&
+                        isViewVehicle
+                    "
+                >
+                    <div class="col-span-1 border border-collapse p-1">
+                        <div>
+                            {{
+                                "documentVehicleDTOList_name"
+                                    | transloco
+                                    | capitalize
+                            }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ oldValueStringVehicle }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ newValueStringVehicle }}
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="grid grid-cols-5"
+                    *ngIf="
+                        _changeInfoLicense.includes('borderGateLists') &&
+                        isViewBorberGate
+                    "
+                >
+                    <div class="col-span-1 border border-collapse p-1">
+                        <div>
+                            {{
+                                "borderGateLists_name" | transloco | capitalize
+                            }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ oldValueString }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ newValueString }}
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="grid grid-cols-5"
+                    *ngIf="
+                        _changeInfoLicense.includes(
+                            'documentCustomFormalityDTOList'
+                        ) &&
+                        isViewCustomFormality
+                    "
+                >
+                    <div class="col-span-1 border border-collapse p-1">
+                        <div>
+                            {{ "noiLamThuTucHaiQuan" | transloco | capitalize }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ oldValueStringDocumentCustomFormality }}
+                        </div>
+                    </div>
+                    <div class="col-span-2 border border-collapse p-1">
+                        <div>
+                            {{ newValueStringDocumentCustomFormality }}
+                        </div>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+    <div class="flex justify-end gap-4 mt-2">
+        <button
+            mat-flat-button
+            color="primary"
+            *ngIf="isEdit"
+            class="rounded"
+            (click)="btnXuLyDieuChinhThuHoi(true)"
+        >
+            {{ "yeuCauDieuChinh" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="primary"
+            *ngIf="actionKey == actionCode.PHEDUYET"
+            class="rounded"
+            (click)="btnPheDuyet()"
+        >
+            {{ "pheDuyet" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="primary"
+            *ngIf="isRetrive"
+            class="rounded"
+            (click)="btnXuLyDieuChinhThuHoi()"
+        >
+            {{ "yeuCauThuHoi" | transloco | capitalize }}
+        </button>
+        <button
+            *ngIf="!isView && !isEdit && !isRetrive"
+            mat-flat-button
+            color="primary"
+            (click)="btnSave(true)"
+            class="rounded"
+        >
+            {{ "saveAndSend" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="primary"
+            *ngIf="
+                actionKey != actionCode.XEMGIAYPHEP &&
+                !isEdit &&
+                !isRetrive &&
+                !isView
+            "
+            (click)="btnSave()"
+            class="rounded"
+        >
+            {{ "save" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="primary"
+            *ngIf="
+                actionKey != actionCode.XEMGIAYPHEP &&
+                actionKey != actionCode.PHEDUYET &&
+                !isEdit &&
+                !isRetrive &&
+                isView
+            "
+            (click)="btnCapPhep()"
+            class="rounded"
+        >
+            <span>
+                {{ "capPhep" | transloco | capitalize }}
+            </span>
+        </button>
+
+        <button
+            mat-flat-button
+            color="warn"
+            (click)="closePopup()"
+            class="rounded"
+        >
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>
+<div
+    class="w-full h-full absolute top-0 left-0 flex justify-center items-center bg-[#fefefe] opacity-30 z-10"
+    *ngIf="isLoading"
+>
+    <mat-spinner class=""></mat-spinner>
+</div>

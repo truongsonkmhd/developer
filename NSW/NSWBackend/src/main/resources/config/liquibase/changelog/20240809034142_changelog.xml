@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="DuowngTora (generated)" id="1723174934687-1">
+<addColumn tableName="step_doc">
+<column name="is_export_cvc_04" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-2">
+<addColumn tableName="step_in_process">
+<column name="is_export_cvc_04" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-3">
+<addColumn tableName="document">
+<column name="is_send_gpc_04" type="boolean"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-4">
+<addColumn tableName="document">
+<column name="old_step_status_name" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-5">
+<addColumn tableName="document">
+<column name="reason_cvc_04" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-6">
+<addColumn tableName="step_doc">
+<column name="status_accept_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-7">
+<addColumn tableName="step_in_process">
+<column name="status_accept_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-8">
+<addColumn tableName="step_doc">
+<column name="status_assignment_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-9">
+<addColumn tableName="step_in_process">
+<column name="status_assignment_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-10">
+<addColumn tableName="step_doc">
+<column name="status_consult_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-11">
+<addColumn tableName="step_in_process">
+<column name="status_consult_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-12">
+<addColumn tableName="step_doc">
+<column name="status_edit_license_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-13">
+<addColumn tableName="step_in_process">
+<column name="status_edit_license_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-14">
+<addColumn tableName="step_doc">
+<column name="status_export_cvc_04" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-15">
+<addColumn tableName="step_in_process">
+<column name="status_export_cvc_04" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-16">
+<addColumn tableName="step_doc">
+<column name="status_give_back_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-17">
+<addColumn tableName="step_in_process">
+<column name="status_give_back_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-18">
+<addColumn tableName="step_doc">
+<column name="status_licensing_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-19">
+<addColumn tableName="step_in_process">
+<column name="status_licensing_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-20">
+<addColumn tableName="step_doc">
+<column name="status_prepare_license_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-21">
+<addColumn tableName="step_in_process">
+<column name="status_prepare_license_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-22">
+<addColumn tableName="step_doc">
+<column name="status_receive_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-23">
+<addColumn tableName="step_in_process">
+<column name="status_receive_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-24">
+<addColumn tableName="step_doc">
+<column name="status_refuse_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-25">
+<addColumn tableName="step_in_process">
+<column name="status_refuse_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-26">
+<addColumn tableName="step_doc">
+<column name="status_refuse_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-27">
+<addColumn tableName="step_in_process">
+<column name="status_refuse_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-28">
+<addColumn tableName="step_doc">
+<column name="status_refuse_request_er_license_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-29">
+<addColumn tableName="step_in_process">
+<column name="status_refuse_request_er_license_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-30">
+<addColumn tableName="step_doc">
+<column name="status_request_edit_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-31">
+<addColumn tableName="step_in_process">
+<column name="status_request_edit_nsw_docc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-32">
+<addColumn tableName="step_doc">
+<column name="status_retrieve_license_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-33">
+<addColumn tableName="step_in_process">
+<column name="status_retrieve_license_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-34">
+<addColumn tableName="document">
+<column name="status_send_cvc_04" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-35">
+<addColumn tableName="step_doc">
+<column name="status_signature_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-36">
+<addColumn tableName="step_in_process">
+<column name="status_signature_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-37">
+<addColumn tableName="step_doc">
+<column name="status_view_license_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-38">
+<addColumn tableName="step_in_process">
+<column name="status_view_license_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-39">
+<addColumn tableName="document">
+<column name="step_status_name" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-40">
+<dropTable tableName="jhi_date_time_wrapper"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-41">
+<dropColumn columnName="processing_step_name" tableName="document"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1723174934687-42">
+<dropSequence sequenceName="sequence_generator"/>
+</changeSet>
+</databaseChangeLog>

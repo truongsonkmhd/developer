@@ -1,0 +1,24 @@
+<div class="w-full h-full">
+
+  <div class="flex">
+    <div class="w-full text-center font-bold custom-text-size">
+        {{ title | capitalize }}
+    </div>
+    <button mat-icon-button (click)="closePopup()">
+        <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="w-full mt-2 h-[96%]">
+    <div class="onlyoffice-container">
+      <div 
+        id="onlyoffice-editor" 
+        [class.loading]="isLoading">
+      </div>
+      
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </div>
+    </div>
+  </div>
+</div>

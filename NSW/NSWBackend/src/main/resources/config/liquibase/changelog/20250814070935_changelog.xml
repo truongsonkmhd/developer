@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="shinn (generated)" id="1755155412456-2">
+<dropForeignKeyConstraint baseTableName="advertising_products" constraintName="fk_advertising_products_on_document03"/>
+</changeSet>
+<changeSet author="shinn (generated)" id="1755155412456-1">
+<addColumn tableName="document_03">
+<column name="advertising_products" type="oid"/>
+</addColumn>
+</changeSet>
+<changeSet author="shinn (generated)" id="1755155412456-3">
+<dropTable tableName="advertising_products"/>
+</changeSet>
+<changeSet author="shinn (generated)" id="1755155412456-4">
+<dropColumn columnName="production_address" tableName="document_04"/>
+</changeSet>
+</databaseChangeLog>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="ADMIN (generated)" id="1750044896312-14">
+<dropForeignKeyConstraint baseTableName="document_01" constraintName="FKnb5o8a29jw84hdu4hjhecfgrk"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-1">
+<createTable tableName="bank_infomation">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="bank_infomationPK"/>
+</column>
+<column name="amount_re_payable" type="VARCHAR(255)"/>
+<column name="bank_account_name" type="VARCHAR(255)"/>
+<column name="bank_account_number" type="VARCHAR(255)"/>
+<column name="bank_name" type="VARCHAR(255)"/>
+<column name="currency_code" type="VARCHAR(10)"/>
+<column name="currency_name" type="VARCHAR(255)"/>
+<column name="document_type_code" type="VARCHAR(255)"/>
+<column name="document_type_name" type="VARCHAR(255)"/>
+<column name="is_activated" type="BOOLEAN"/>
+<column name="payment_code" type="VARCHAR(255)"/>
+<column name="payment_name" type="VARCHAR(255)"/>
+</createTable>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-2">
+<addColumn tableName="document_payment_info">
+<column name="amount_re_payable" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-3">
+<addColumn tableName="document_01">
+<column name="circulars_of_ministries_and_branches" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-4">
+<addColumn tableName="document_payment_info">
+<column name="currency_code" type="varchar(10)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-5">
+<addColumn tableName="document_payment_info">
+<column name="currency_name" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-6">
+<addColumn tableName="document_01">
+<column name="international_standards" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-7">
+<addColumn tableName="document">
+<column name="loai_thu_tuc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-8">
+<addColumn tableName="document_01">
+<column name="local_technical_standards" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-9">
+<addColumn tableName="document_01">
+<column name="manufacturer_standards" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-10">
+<addColumn tableName="document_01">
+<column name="national_standard" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-11">
+<addColumn tableName="document_01">
+<column name="national_technical_regulations" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-12">
+<addColumn tableName="document_01">
+<column name="product_announcement_number" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-13">
+<addColumn tableName="document">
+<column name="ten_thu_tuc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-15">
+<dropUniqueConstraint constraintName="uc_document_01document_attachment_id_col" tableName="document_01"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1750044896312-16">
+<dropColumn columnName="document_attachment_id" tableName="document_01"/>
+</changeSet>
+</databaseChangeLog>

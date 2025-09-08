@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="shinn (generated)" id="1755483232415-1">
+<addColumn tableName="signature_information">
+<column name="extension" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="shinn (generated)" id="1755483232415-2">
+<addColumn tableName="signature_information">
+<column name="file_name" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="shinn (generated)" id="1755483232415-3">
+<addColumn tableName="signature_information">
+<column name="id_in_file_server" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="shinn (generated)" id="1755483232415-4">
+<addColumn tableName="document">
+<column name="signature_id_in_file_server" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="shinn (generated)" id="1755483232415-5">
+<addColumn tableName="signature_information">
+<column name="stt" type="integer"/>
+</addColumn>
+</changeSet>
+<changeSet author="shinn (generated)" id="1755483232415-6">
+<dropTable tableName="document_supplement_req"/>
+</changeSet>
+<changeSet author="shinn (generated)" id="1755483232415-7">
+<dropColumn columnName="image_sign_base_64" tableName="signature_information"/>
+</changeSet>
+</databaseChangeLog>

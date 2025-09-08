@@ -1,0 +1,67 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041334"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "lịch sử giấy phép",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "documentation": "thông tin thay đổi dạng JSON",
+      "fieldName": "changeInfo",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "documentation": "thông tin cũ",
+      "fieldName": "oldInfo",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "documentation": "thông tin mới",
+      "fieldName": "newInfo",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "documentation": "Hành Động (Cấp mới, Thu Hồi, Điều Chỉnh)",
+      "fieldName": "action",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "tiêu đề lịch sử",
+      "fieldName": "title",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "content: nội dung ghi chú",
+      "fieldName": "content",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "thời gian thực hiện",
+      "fieldName": "actionTime",
+      "fieldType": "Instant"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "LicenseHistory",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "license",
+      "relationshipName": "license",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

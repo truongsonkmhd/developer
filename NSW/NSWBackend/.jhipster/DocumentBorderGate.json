@@ -1,0 +1,37 @@
+{
+  "annotations": {
+    "changelogDate": "20240527064732"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "danh sách cửa khẩu trong Document",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "documentation": "số thứ tự (1,2,3,...) trên hồ sơ",
+      "fieldName": "stt",
+      "fieldType": "Integer"
+    },
+    {
+      "documentation": "tên cửa khẩu",
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã cửa khẩu",
+      "fieldName": "code",
+      "fieldType": "String"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "DocumentBorderGate",
+  "pagination": "pagination",
+  "relationships": [],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

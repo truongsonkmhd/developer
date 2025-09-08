@@ -1,0 +1,119 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041331"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "documentation": "lịch sử sử lý hồ sơ",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "documentation": "tiêu đề",
+      "fieldName": "title",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "nội dung",
+      "fieldName": "content",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "lý do",
+      "fieldName": "reason",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "loại action",
+      "fieldName": "action",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "cờ đánh dấu có thực hiện call tới NSW hay không",
+      "fieldName": "isCallNsw",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "nội dung bản tin giao tiếp với NSW",
+      "fieldName": "messageContent",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "thời gian thực hiện",
+      "fieldName": "processingTime",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "thời gian bắt đầu xử lý của bước",
+      "fieldName": "startProcessingTime",
+      "fieldType": "Instant"
+    },
+    {
+      "documentation": "tổng thời gian xử lý tính từ lúc chuyển đến bước (tính bằng giờ)",
+      "fieldName": "totalTimeProcess",
+      "fieldType": "Double"
+    },
+    {
+      "documentation": "dữ liệu cũ",
+      "fieldName": "oldData",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "documentation": "dữ liệu mới",
+      "fieldName": "newData",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    },
+    {
+      "documentation": "tên người thực hiện",
+      "fieldName": "processorName",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "mã người thực hiện",
+      "fieldName": "processorCode",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "cờ đánh dấu thực hiện thành công hay thất bại",
+      "fieldName": "isSuccess",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "exception message",
+      "fieldName": "exceptionMessage",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "exception detail",
+      "fieldName": "exceptionDetail",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "DocumentHistory",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "document",
+      "otherEntityRelationshipName": "histories",
+      "relationshipName": "document",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "processor",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

@@ -1,0 +1,56 @@
+<div>
+    <div class="flex justify-end">
+        <button mat-icon-button (click)="btnClose()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <div class="text-lg">
+        <form action="" [formGroup]="qualityIndicatorsForm">
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label>
+                    {{ "nameQualityIndicators" | transloco | capitalize }}
+                </mat-label>
+                <input type="text" matInput formControlName="name" />
+            </mat-form-field>
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label>
+                    {{ "unit" | transloco | capitalize }}
+                </mat-label>
+                <input
+                    type="text"
+                    matInput
+                    formControlName="unit"
+                    appNoNumber
+                />
+            </mat-form-field>
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label>
+                    {{ "declaredValue" | transloco | capitalize }}
+                </mat-label>
+                <input
+                    type="text"
+                    matInput
+                    formControlName="declaredValue"
+                />
+            </mat-form-field>
+        </form>
+    </div>
+    <div class="flex gap-4 justify-end">
+        <button
+            mat-flat-button
+            class="rounded"
+            color="primary"
+            (click)="btnSave()"
+        >
+            {{ "save" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            class="rounded"
+            color="warn"
+            (click)="btnClose()"
+        >
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>

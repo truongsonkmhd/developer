@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root>
+    <GiayPhepNhapKhau>
+        <SoGiayPhep></SoGiayPhep>
+        <TenThanhPho></TenThanhPho>
+		<NgayCapGiayPhep></NgayCapGiayPhep>
+		<ThangCapGiayPhep></ThangCapGiayPhep>
+		<NamCapGiayPhep></NamCapGiayPhep>
+		<SoCongVan></SoCongVan>
+		<NgayThangNamNhanCongVan></NgayThangNamNhanCongVan>
+		<TenCongTy></TenCongTy>
+		<DiaChiCongTy></DiaChiCongTy>
+		<SoDienThoaiCongTy></SoDienThoaiCongTy>
+		<SoFaxCongTy></SoFaxCongTy>
+		<SoGiayChungNhanKinhDoanh></SoGiayChungNhanKinhDoanh>
+		<CoQuanCapGiayChungNhanKinhDoanh></CoQuanCapGiayChungNhanKinhDoanh>
+		<NgayThangNamCapChungNhanKinhDoanh></NgayThangNamCapChungNhanKinhDoanh>
+		<HinhThucHoSo></HinhThucHoSo>
+		<LoaiGiayToMuaBan></LoaiGiayToMuaBan>
+		<SoGiayToMuaBan></SoGiayToMuaBan>
+		<NgayThangNamMuaBan></NgayThangNamMuaBan>
+		<LoaiSoHuuMuaBan></LoaiSoHuuMuaBan>
+		<TenCongTyMuaBan></TenCongTyMuaBan>
+		<MucDichNhapKhau></MucDichNhapKhau>
+		<CuaKhau></CuaKhau>
+    </GiayPhepNhapKhau>
+</root>

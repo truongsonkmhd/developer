@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity Document.
+    -->
+    <changeSet id="20240524041316-1" author="jhipster">
+        <createTable tableName="document" remarks="thông tin hồ sơ">
+            <column name="id" type="${uuidType}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="code" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="nsw_code" type="varchar(255)">
+                <constraints nullable="true" unique="true" uniqueConstraintName="ux_document__nsw_code" />
+            </column>
+            <column name="receive_time" type="${datetimeType}" remarks="thời gian tiếp nhận hồ sơ">
+                <constraints nullable="true" />
+            </column>
+            <column name="last_modified_time" type="${datetimeType}" remarks="thời gian chỉnh sửa hồ sơ lần cuối">
+                <constraints nullable="true" />
+            </column>
+            <column name="status_name" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="status_code" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="old_status_id" type="${uuidType}" remarks="id trạng thái cũ">
+                <constraints nullable="true" />
+            </column>
+            <column name="nsw_status_name" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="nsw_status_code" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="old_nsw_status_id" type="${uuidType}" remarks="id trạng thái NSW cũ">
+                <constraints nullable="true" />
+            </column>
+            <column name="document_type_code" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="document_type_name" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="tax_code" type="varchar(255)" remarks="mã số thuế">
+                <constraints nullable="true" />
+            </column>
+            <column name="company_name" type="varchar(255)" remarks="tên doanh nghiệp">
+                <constraints nullable="true" />
+            </column>
+            <column name="address" type="varchar(255)" remarks="địa chỉ">
+                <constraints nullable="true" />
+            </column>
+            <column name="company_phone_number" type="varchar(255)" remarks="số điện thoại danh nghiệp">
+                <constraints nullable="true" />
+            </column>
+            <column name="company_fax" type="varchar(255)" remarks="fax doanh nghiệp">
+                <constraints nullable="true" />
+            </column>
+            <column name="company_email" type="varchar(255)" remarks="email doanh nghiệp">
+                <constraints nullable="true" />
+            </column>
+            <column name="province_code" type="varchar(255)" remarks="mã tỉnh thành địa chỉ trụ sở chính">
+                <constraints nullable="true" />
+            </column>
+            <column name="province_name" type="varchar(255)" remarks="tên tỉnh thành địa chỉ trụ sở chính">
+                <constraints nullable="true" />
+            </column>
+            <column name="district_code" type="varchar(255)" remarks="mã quận huyện địa chỉ trụ sở chính">
+                <constraints nullable="true" />
+            </column>
+            <column name="district_name" type="varchar(255)" remarks="tên quận huyện địa chỉ trụ sở chính">
+                <constraints nullable="true" />
+            </column>
+            <column name="ward_code" type="varchar(255)" remarks="mã phường xã địa chỉ trụ sở chính">
+                <constraints nullable="true" />
+            </column>
+            <column name="ward_name" type="varchar(255)" remarks="tên phưỡng xã địa chỉ trụ sở chính">
+                <constraints nullable="true" />
+            </column>
+            <column name="representative_name" type="varchar(255)" remarks="tên người đại diện">
+                <constraints nullable="true" />
+            </column>
+            <column name="contact_name" type="varchar(255)" remarks="tên người liên hệ">
+                <constraints nullable="true" />
+            </column>
+            <column name="contact_email" type="varchar(255)" remarks="email người liên hệ">
+                <constraints nullable="true" />
+            </column>
+            <column name="contact_phone_number" type="varchar(255)" remarks="số điện thoại người liên hệ">
+                <constraints nullable="true" />
+            </column>
+            <column name="cert_bussiness_registry_number" type="varchar(255)" remarks="số giấy chứng nhận đăng ký kinh doanh">
+                <constraints nullable="true" />
+            </column>
+            <column name="cert_bussiness_registry_issued_by" type="varchar(255)" remarks="nơi cấp giấy chứng nhận đăng ký kinh doanh">
+                <constraints nullable="true" />
+            </column>
+            <column name="cert_bussiness_registry_issued_date" type="${datetimeType}" remarks="ngày cấp giấy chứng nhận đăng ký kinh doanh">
+                <constraints nullable="true" />
+            </column>
+            <column name="loai_hinh" type="varchar(255)" remarks="loại hình">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_address" type="varchar(255)" remarks="địa chỉ cơ sở sản xuất">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_phone_number" type="varchar(255)" remarks="số điện thoại sản xuất">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_fax" type="varchar(255)" remarks="fax sản xuất">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_email" type="varchar(255)" remarks="email sản xuất">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_province_code" type="varchar(255)" remarks="mã tỉnh thành địa chỉ cơ sở sản xuất">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_province_name" type="varchar(255)" remarks="tên tỉnh thành địa chỉ cơ sở sản xuất">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_district_code" type="varchar(255)" remarks="mã quận huyện địa chỉ cơ sở sản xuất">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_district_name" type="varchar(255)" remarks="tên quận huyện địa chỉ cơ sở sản xuất">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_ward_code" type="varchar(255)" remarks="mã phường xã địa chỉ cơ sở sản xuất">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_ward_name" type="varchar(255)" remarks="tên phưỡng xã địa chỉ cơ sở sản xuất">
+                <constraints nullable="true" />
+            </column>
+            <column name="purpose" type="varchar(255)" remarks="mục đích">
+                <constraints nullable="true" />
+            </column>
+            <column name="im_export_start_date" type="${datetimeType}" remarks="thời gian xuất nhập khẩu từ">
+                <constraints nullable="true" />
+            </column>
+            <column name="im_export_end_date" type="${datetimeType}" remarks="thời gian xuất nhập khẩu đến">
+                <constraints nullable="true" />
+            </column>
+            <column name="im_export_number_of_times" type="integer" remarks="số lần thực hiện">
+                <constraints nullable="true" />
+            </column>
+            <column name="hinh_thuc" type="varchar(255)" remarks="hình thức hồ sơ (hồ sơ cấp mới/hồ sơ gia hạn)">
+                <constraints nullable="true" />
+            </column>
+            <column name="loai_ho_so" type="varchar(255)" remarks="loại hồ sơ (xuất khẩu/nhập khẩu)">
+                <constraints nullable="true" />
+            </column>
+            <column name="licensed_number" type="varchar(255)" remarks="số giấy phép đã cấp">
+                <constraints nullable="true" />
+            </column>
+            <column name="extension_reason" type="varchar(255)" remarks="lý do gia hạn">
+                <constraints nullable="true" />
+            </column>
+            <column name="loai_giay_to_mua_ban" type="varchar(255)" remarks="loại giấy tờ mua bán">
+                <constraints nullable="true" />
+            </column>
+            <column name="contract_number" type="varchar(255)" remarks="số hợp đồng, hóa đơn, thỏa thuận, ...">
+                <constraints nullable="true" />
+            </column>
+            <column name="contract_signed_date" type="${datetimeType}" remarks="ngày hợp đồng, hóa đơn, thỏa thuận mua bán, ...">
+                <constraints nullable="true" />
+            </column>
+            <column name="contract_company_name" type="varchar(255)" remarks="công ty xuất nhập khẩu">
+                <constraints nullable="true" />
+            </column>
+            <column name="process_deadline_time" type="${datetimeType}" remarks="hạn trả kết quả của hồ sơ (tính toán từ khi nhận được hồ sơ và cấu hình &apos;thời hạn trả hồ sơ&apos; trong DocumentType)">
+                <constraints nullable="true" />
+            </column>
+            <column name="completed_time" type="${datetimeType}" remarks="thời gian hoàn thành xử lý">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_completed" type="boolean" remarks="cờ đánh dấu hồ sơ đã hoàn thành hay chưa">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_licensed" type="boolean" remarks="cờ đánh dấu hồ sơ đã cấp phép hay chưa">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_edit_license" type="boolean" remarks="cờ đánh dấu hồ sơ đã điều chỉnh giấy phép chưa">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_retrieve_license" type="boolean" remarks="cờ đánh dấu hồ sơ hồ sơ đã thu hồi giấy phép hay chưa">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_nsw_request_edit" type="boolean" remarks="cờ đánh dấu hồ cơ có đang có yêu cầu chỉnh sửa từ DN hay không">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_nsw_withdraw" type="boolean" remarks="cờ đánh dấu hồ sơ có đang có yêu cầu xin rút từ DN hay không">
+                <constraints nullable="true" />
+            </column>
+            <column name="step_stt" type="integer" remarks="số thứ tự của bước hiện tại">
+                <constraints nullable="true" />
+            </column>
+            <column name="expert_name" type="varchar(255)" remarks="tên chuyên viên xử lý">
+                <constraints nullable="true" />
+            </column>
+            <column name="expert_code" type="varchar(255)" remarks="mã chuyên viên xử lý">
+                <constraints nullable="true" />
+            </column>
+            <column name="expert_process_date" type="${datetimeType}" remarks="ngày xử lý(ngày tiếp nhận / từ chối hồ sơ)">
+                <constraints nullable="true" />
+            </column>
+            <column name="issued_by_name" type="varchar(255)" remarks="tên người cấp phép">
+                <constraints nullable="true" />
+            </column>
+            <column name="issued_by_code" type="varchar(255)" remarks="mã người cấp phép">
+                <constraints nullable="true" />
+            </column>
+            <column name="issued_date" type="${datetimeType}" remarks="ngày cấp phép(ngày cấp giấy phép)">
+                <constraints nullable="true" />
+            </column>
+            <column name="modified_date" type="${datetimeType}" remarks="thời gian tác động lần gần nhất">
+                <constraints nullable="true" />
+            </column>
+            <column name="process_doc_id" type="${uuidType}">
+                <constraints nullable="true" unique="true" uniqueConstraintName="ux_document__process_doc_id" />
+            </column>
+            <column name="license_id" type="${uuidType}">
+                <constraints nullable="true" unique="true" uniqueConstraintName="ux_document__license_id" />
+            </column>
+            <column name="document_type_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="expert_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="issued_by_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="status_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="nsw_status_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="province_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="district_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="ward_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_province_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_district_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="production_ward_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="document" columnName="receive_time" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="document" columnName="last_modified_time" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="document" columnName="cert_bussiness_registry_issued_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="document" columnName="im_export_start_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="document" columnName="im_export_end_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="document" columnName="contract_signed_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="document" columnName="process_deadline_time" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="document" columnName="completed_time" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="document" columnName="expert_process_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="document" columnName="issued_date" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="document" columnName="modified_date" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20240524041316-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/document.csv"
+                  separator=";"
+                  tableName="document"
+                  usePreparedStatements="true">
+            <column name="id" type="${uuidType}"/>
+            <column name="name" type="string"/>
+            <column name="code" type="string"/>
+            <column name="nsw_code" type="string"/>
+            <column name="receive_time" type="date"/>
+            <column name="last_modified_time" type="date"/>
+            <column name="status_name" type="string"/>
+            <column name="status_code" type="string"/>
+            <column name="old_status_id" type="${uuidType}"/>
+            <column name="nsw_status_name" type="string"/>
+            <column name="nsw_status_code" type="string"/>
+            <column name="old_nsw_status_id" type="${uuidType}"/>
+            <column name="document_type_code" type="string"/>
+            <column name="document_type_name" type="string"/>
+            <column name="tax_code" type="string"/>
+            <column name="company_name" type="string"/>
+            <column name="address" type="string"/>
+            <column name="company_phone_number" type="string"/>
+            <column name="company_fax" type="string"/>
+            <column name="company_email" type="string"/>
+            <column name="province_code" type="string"/>
+            <column name="province_name" type="string"/>
+            <column name="district_code" type="string"/>
+            <column name="district_name" type="string"/>
+            <column name="ward_code" type="string"/>
+            <column name="ward_name" type="string"/>
+            <column name="representative_name" type="string"/>
+            <column name="contact_name" type="string"/>
+            <column name="contact_email" type="string"/>
+            <column name="contact_phone_number" type="string"/>
+            <column name="cert_bussiness_registry_number" type="string"/>
+            <column name="cert_bussiness_registry_issued_by" type="string"/>
+            <column name="cert_bussiness_registry_issued_date" type="date"/>
+            <column name="loai_hinh" type="string"/>
+            <column name="production_address" type="string"/>
+            <column name="production_phone_number" type="string"/>
+            <column name="production_fax" type="string"/>
+            <column name="production_email" type="string"/>
+            <column name="production_province_code" type="string"/>
+            <column name="production_province_name" type="string"/>
+            <column name="production_district_code" type="string"/>
+            <column name="production_district_name" type="string"/>
+            <column name="production_ward_code" type="string"/>
+            <column name="production_ward_name" type="string"/>
+            <column name="purpose" type="string"/>
+            <column name="im_export_start_date" type="date"/>
+            <column name="im_export_end_date" type="date"/>
+            <column name="im_export_number_of_times" type="numeric"/>
+            <column name="hinh_thuc" type="string"/>
+            <column name="loai_ho_so" type="string"/>
+            <column name="licensed_number" type="string"/>
+            <column name="extension_reason" type="string"/>
+            <column name="loai_giay_to_mua_ban" type="string"/>
+            <column name="contract_number" type="string"/>
+            <column name="contract_signed_date" type="date"/>
+            <column name="contract_company_name" type="string"/>
+            <column name="process_deadline_time" type="date"/>
+            <column name="completed_time" type="date"/>
+            <column name="is_completed" type="boolean"/>
+            <column name="is_licensed" type="boolean"/>
+            <column name="is_edit_license" type="boolean"/>
+            <column name="is_retrieve_license" type="boolean"/>
+            <column name="is_nsw_request_edit" type="boolean"/>
+            <column name="is_nsw_withdraw" type="boolean"/>
+            <column name="step_stt" type="numeric"/>
+            <column name="expert_name" type="string"/>
+            <column name="expert_code" type="string"/>
+            <column name="expert_process_date" type="date"/>
+            <column name="issued_by_name" type="string"/>
+            <column name="issued_by_code" type="string"/>
+            <column name="issued_date" type="date"/>
+            <column name="modified_date" type="date"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

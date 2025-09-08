@@ -1,0 +1,64 @@
+<div>
+    <div class="flex justify-end">
+        <button mat-icon-button (click)="btnClose()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <div class="text-lg">
+        <form action="" [formGroup]="productForm">
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label>
+                    {{ "tenSanPham" | transloco | capitalize }}
+                </mat-label>
+                <input type="text" matInput formControlName="productName" />
+            </mat-form-field>
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label>
+                    {{ "soKyHieuGiayTiepNhan" | transloco | capitalize }}
+                </mat-label>
+                <input
+                    type="text"
+                    matInput
+                    formControlName="cerCodeOfProdDeclaration"
+                />
+            </mat-form-field>
+            <mat-form-field class="w-full fuse-mat-dense">
+                <mat-label>
+                    {{ "ngayTiepNhanDangKy" | transloco | capitalize }}
+                </mat-label>
+                <input
+                    type="text"
+                    matInput
+                    formControlName="cerDateOfProdDeclaration"
+                    [matDatepicker]="picker"
+                    (focus)="picker.open()"
+                    (click)="picker.open()"
+                    readonly
+                />
+                <mat-datepicker-toggle
+                    matIconSuffix
+                    [for]="picker"
+                ></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+        </form>
+    </div>
+    <div class="flex gap-4 justify-end">
+        <button
+            mat-flat-button
+            class="rounded"
+            color="primary"
+            (click)="btnSave()"
+        >
+            {{ "save" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            class="rounded"
+            color="warn"
+            (click)="btnClose()"
+        >
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>

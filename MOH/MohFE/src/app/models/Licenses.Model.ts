@@ -1,0 +1,56 @@
+import { IDocumentModel } from './Document.Model';
+
+export interface ILicenseModel {
+    id?: string;
+    name?: string;
+    code?: string;
+    version?: number;
+    issuedDate?: string;
+    issuedByName?: string;
+    governingBodyName?: string; //tên cơ quan chủ quản
+    description?: string;
+    signName?: string;
+    effectiveDate?: string;
+    expiryDate?: string;
+    licenseFileName?: string;
+    licenseFileContent?: string;
+    loaiHinh?: string;
+    purpose?: string;
+    transportationInfo?: string;
+    licenseNumber?: string;
+    address?: string;
+    imExportDate?: string;
+    imExportNumberOfTimes?: number;
+    imExportDateAndNumberOfTimes?: string;
+    hinhThuc?: string;
+    loaiHoSo?: string;
+    isSendLicense?: boolean;
+    isEditLicense?: boolean;
+    isRetrieveLicense?: boolean;
+    document?: IDocumentModel;
+    issuedBy?: any;
+    borderGateLists?: any[];
+    drugPrecursorLists?: any[];
+    reasonEdit?: string;
+    imExportStartDate?: string;
+    imExportEndDate?: string;
+    signDate?: string;
+    loaiGiayToMuaBan?: string;
+    contractNumber?: string;
+    contractSignedDate?: string;
+    contractCompanyName?: string;
+    idInFileServer?: string;
+    createdDate?: string;
+    createdName?: string;
+    modifiedDate?: string;
+    modifiedName?: string;
+    soHuuLoaiGiayToMuaBan?: string;
+    taxCode?: string;
+    textDeligateSign?: string;
+    textRankSign?: string;
+    provinceCode?: string;
+    districtCode?: string;
+    wardCode?: string;
+    created?: any;
+    modified?: any;
+}

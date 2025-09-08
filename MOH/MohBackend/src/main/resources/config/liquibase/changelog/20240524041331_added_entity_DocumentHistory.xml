@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity DocumentHistory.
+    -->
+    <changeSet id="20240524041331-1" author="jhipster">
+        <createTable tableName="document_history" remarks="lịch sử sử lý hồ sơ">
+            <column name="id" type="${uuidType}">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="title" type="varchar(255)" remarks="tiêu đề">
+                <constraints nullable="true" />
+            </column>
+            <column name="content" type="varchar(255)" remarks="nội dung">
+                <constraints nullable="true" />
+            </column>
+            <column name="reason" type="varchar(255)" remarks="lý do">
+                <constraints nullable="true" />
+            </column>
+            <column name="action" type="varchar(255)" remarks="loại action">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_call_nsw" type="boolean" remarks="cờ đánh dấu có thực hiện call tới NSW hay không">
+                <constraints nullable="true" />
+            </column>
+            <column name="message_content" type="varchar(255)" remarks="nội dung bản tin giao tiếp với NSW">
+                <constraints nullable="true" />
+            </column>
+            <column name="processing_time" type="${datetimeType}" remarks="thời gian thực hiện">
+                <constraints nullable="true" />
+            </column>
+            <column name="start_processing_time" type="${datetimeType}" remarks="thời gian bắt đầu xử lý của bước">
+                <constraints nullable="true" />
+            </column>
+            <column name="total_time_process" type="double" remarks="tổng thời gian xử lý tính từ lúc chuyển đến bước (tính bằng giờ)">
+                <constraints nullable="true" />
+            </column>
+            <column name="old_data" type="${clobType}" remarks="dữ liệu cũ">
+                <constraints nullable="true" />
+            </column>
+            <column name="new_data" type="${clobType}" remarks="dữ liệu mới">
+                <constraints nullable="true" />
+            </column>
+            <column name="processor_name" type="varchar(255)" remarks="tên người thực hiện">
+                <constraints nullable="true" />
+            </column>
+            <column name="processor_code" type="varchar(255)" remarks="mã người thực hiện">
+                <constraints nullable="true" />
+            </column>
+            <column name="is_success" type="boolean" remarks="cờ đánh dấu thực hiện thành công hay thất bại">
+                <constraints nullable="true" />
+            </column>
+            <column name="exception_message" type="varchar(255)" remarks="exception message">
+                <constraints nullable="true" />
+            </column>
+            <column name="exception_detail" type="${clobType}" remarks="exception detail">
+                <constraints nullable="true" />
+            </column>
+            <column name="document_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="processor_id" type="${uuidType}">
+                <constraints nullable="true" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="document_history" columnName="processing_time" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="document_history" columnName="start_processing_time" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Load sample data generated with Faker.js
+        - This data can be easily edited using a CSV editor (or even MS Excel) and
+          is located in the 'src/main/resources/config/liquibase/fake-data' directory
+        - By default this data is applied when running with the JHipster 'dev' profile.
+          This can be customized by adding or removing 'faker' in the 'spring.liquibase.contexts'
+          Spring Boot configuration key.
+    -->
+    <changeSet id="20240524041331-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="config/liquibase/fake-data/document_history.csv"
+                  separator=";"
+                  tableName="document_history"
+                  usePreparedStatements="true">
+            <column name="id" type="${uuidType}"/>
+            <column name="title" type="string"/>
+            <column name="content" type="string"/>
+            <column name="reason" type="string"/>
+            <column name="action" type="string"/>
+            <column name="is_call_nsw" type="boolean"/>
+            <column name="message_content" type="string"/>
+            <column name="processing_time" type="date"/>
+            <column name="start_processing_time" type="date"/>
+            <column name="total_time_process" type="numeric"/>
+            <column name="old_data" type="clob"/>
+            <column name="new_data" type="clob"/>
+            <column name="processor_name" type="string"/>
+            <column name="processor_code" type="string"/>
+            <column name="is_success" type="boolean"/>
+            <column name="exception_message" type="string"/>
+            <column name="exception_detail" type="clob"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

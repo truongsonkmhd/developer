@@ -1,0 +1,373 @@
+<div class="flex justify-center">
+    <div class="w-[60%] rounded-lg font-['Times_New_Roman',serif] text-xl">
+        <div class="bg-card pt-[1.5cm] pb-[3cm] pl-[2.5cm] pr-[1cm]">
+            <div class="align-center">
+                <div class="text-center uppercase font-bold text-base">
+                    <p class="text-2xl">
+                        {{ "CHXHCNVN" | transloco | capitalize }}
+                    </p>
+                    <span class="normal-case text-xl font-semibold">
+                        {{ "DL-TD-HP" | transloco }}
+                    </span>
+                </div>
+                <div class="text-center italic text-sm mb-4">
+                    -----------------------
+                </div>
+                <div class="text-center text-2xl font-bold mt-6 mb-6">
+                    BẢN CÔNG BỐ SẢN PHẨM<br />
+                </div>
+            </div>
+            <div class="text-center w-full">
+                {{ "productAnnouncementNumber" | transloco | capitalize }}:
+                {{ editItem?.detailData?.productAnnouncementNumber }}
+            </div>
+            <!-- Organization Info Section -->
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800 mt-4">
+                    I. {{ "organizationInfo" | transloco | capitalize }}
+                </h2>
+                <div class="space-y-6 ml-4 mt-4">
+                    <div class="flex items-center w-full gap-4">
+                        {{ "organizationName" | transloco | capitalize }}:
+                        {{ editItem?.document?.companyName }}
+                    </div>
+                    <div class="flex space-x-6">
+                        <div class="flex items-center w-full gap-4">
+                            {{ "province" | transloco | capitalize }}:
+                            {{ editItem?.document?.province?.name }}
+                        </div>
+                        <div class="flex items-center w-full gap-4">
+                            {{ "ward" | transloco | capitalize }}:
+                            {{ editItem?.document?.ward?.name }}
+                        </div>
+                    </div>
+                    <div class="flex items-center w-full gap-4">
+                        {{ "address" | transloco | capitalize }}:
+                        {{ editItem?.document?.address }}
+                    </div>
+                    <div class="flex space-x-6">
+                        <div class="flex items-center w-full gap-4">
+                            {{ "phone" | transloco | capitalize }}:
+                            {{ editItem?.document?.companyPhoneNumber }}
+                        </div>
+                        <div class="flex items-center w-full gap-4">
+                            {{ "fax" | transloco | capitalize }}:
+                            {{ editItem?.document?.companyFax }}
+                        </div>
+                    </div>
+                    <div class="flex items-center w-full gap-4">
+                        {{ "email" | transloco | capitalize }}:
+                        {{ editItem?.document?.companyEmail }}
+                    </div>
+                    <div class="flex items-center w-full gap-4">
+                        {{ "businessCode" | transloco | capitalize }}:
+                        {{ editItem?.document?.companyCode }}
+                    </div>
+                    <div class="flex items-center w-full gap-4">
+                        {{ "foodSafetyCertificate" | transloco | capitalize }}:
+                        {{ editItem?.detailData?.certATTPNumber }}
+                    </div>
+                    <div class="flex space-x-6">
+                        <div class="flex items-center w-[40%] gap-4">
+                            {{ "issueDate" | transloco | capitalize }}:
+                            {{
+                            editItem?.detailData?.certATTPIssuedDate
+                            | date : "dd/MM/yyyy"
+                            }}
+                        </div>
+
+                        <div class="flex items-center w-[60%] gap-4">
+                            {{ "issuePlace" | transloco | capitalize }}:
+                            {{ editItem?.detailData?.certATTPIssuedBy }}
+                        </div>
+                    </div>
+                    <p class="italic">
+                        ({{ "giayATTPcho" | transloco | capitalize }})
+                    </p>
+                </div>
+            </div>
+
+            <!-- Product Info Section -->
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">
+                    II. {{ "productInfo" | transloco | capitalize }}
+                </h2>
+                <div class="space-y-6 ml-4 mt-4">
+                    <div class="flex items-center w-full gap-4">
+                        {{ "productName" | transloco | capitalize }}:
+                        {{ editItem?.detailData?.productName }}
+                    </div>
+                    <div class="flex items-center w-full gap-4">
+                        {{ "ingredients" | transloco | capitalize }}:
+                        {{ editItem?.detailData?.ingredients }}
+                    </div>
+                    <table class="custom-mat-table mat-elevation-z0" mat-table
+                        [dataSource]="editItem?.detailData?.qualityIndicators">
+                        <ng-container matColumnDef="stt">
+                            <th mat-header-cell *matHeaderCellDef
+                                class="border border-gray-300 px-2 py-1 font-['Times_New_Roman',serif] bg-gray-100">
+                                {{ "stt" | transloco | capitalize }}
+                            </th>
+                            <td mat-cell *matCellDef="let element; let i = index"
+                                class="border border-gray-300 px-2 py-1">
+                                {{ i + 1 }}
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="name">
+                            <th mat-header-cell *matHeaderCellDef
+                                class="border border-gray-300 px-2 py-1 font-['Times_New_Roman',serif] bg-gray-100">
+                                {{
+                                "nameQualityIndicators"
+                                | transloco
+                                | capitalize
+                                }}
+                            </th>
+                            <td mat-cell *matCellDef="let element" class="border border-gray-300 px-2 py-1">
+                                {{ element.name }}
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="unit">
+                            <th mat-header-cell *matHeaderCellDef
+                                class="border border-gray-300 px-2 py-1 font-['Times_New_Roman',serif] bg-gray-100">
+                                {{ "unit" | transloco | capitalize }}
+                            </th>
+                            <td mat-cell *matCellDef="let element" class="border border-gray-300 px-2 py-1">
+                                {{ element.unit }}
+                            </td>
+                        </ng-container>
+
+                        <!-- Symbol Column -->
+                        <ng-container matColumnDef="declaredValue">
+                            <th mat-header-cell *matHeaderCellDef
+                                class="border border-gray-300 px-2 py-1 font-['Times_New_Roman',serif] bg-gray-100">
+                                {{ "declaredValue" | transloco | capitalize }}
+                            </th>
+                            <td mat-cell *matCellDef="let element" class="border border-gray-300 px-2 py-1">
+                                {{ element.declaredValue }}
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayColumn"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayColumn"></tr>
+                        <tr class="mat-row" *matNoDataRow>
+                            <td class="mat-cell" colspan="4">
+                                <div
+                                    class="mat-cell border border-gray-300 text-center px-2 py-2 text-[18.67px] text-center custom-no-data font-['Times_New_Roman',serif]">
+                                    {{ "noData" | transloco | capitalize }}
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="flex items-center w-full gap-4">
+                        {{ "shelfLife" | transloco | capitalize }}:
+                        {{ editItem?.detailData?.productExpiryDate }}
+                    </div>
+                    <div class="flex items-center w-full gap-4">
+                        {{ "packaging" | transloco | capitalize }}:
+                        {{ editItem?.detailData?.packageInfo }}
+                    </div>
+                    <div class="flex space-x-6">
+                        <div class="flex items-center w-full gap-4">
+                            {{ "province" | transloco | capitalize }}:
+                            {{ editItem?.document?.productionProvince?.name }}
+                        </div>
+                        <div class="flex items-center w-full gap-4">
+                            {{ "ward" | transloco | capitalize }}:
+                            {{ editItem?.document?.productionWard?.name }}
+                        </div>
+                    </div>
+                    <div class="flex items-center w-full gap-4">
+                        {{ "manufacturerInfo" | transloco | capitalize }}:
+                        {{ editItem?.detailData?.productionAddress }}
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center">
+                    <h2 class="text-2xl font-bold text-gray-800">
+                        III.
+                        {{ "productLabel" | transloco | capitalize }}
+                    </h2>
+                    <p class="italic">
+                        ({{ "productLabelComment" | transloco | capitalize }})
+                    </p>
+                </div>
+                <div class="flex items-center gap-4 ml-4 mt-4 text-blue-400">
+                    <ng-container *ngIf="
+                            editItem?.detailData?.documentDetailAttachmentsDto
+                        ">
+                        <ng-container *ngFor="
+                                let file of editItem.detailData
+                                    .documentDetailAttachmentsDto
+                            ">
+                            <div class="cursor-pointer" (click)="clickToPreview(file)">
+                                {{ file.fileName }}
+                            </div>
+                        </ng-container>
+                    </ng-container>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-2xl font-bold text-gray-800">
+                    IV.
+                    {{ "foodSafetyRequirements" | transloco | capitalize }}
+                </h2>
+                <div class="space-y-6 ml-4 mt-4">
+                    <p class="">{{ "yeuCauATTP" | transloco | capitalize }}:</p>
+                    <div class="items-center w-full gap-4">
+                        -
+                        {{
+                        "nationalTechnicalRegulations"
+                        | transloco
+                        | capitalize
+                        }}:
+                        {{ editItem?.detailData?.nationalTechnicalRegulations }}
+                    </div>
+                    <div class="items-center w-full gap-4">
+                        -
+                        {{
+                        "circularsOfMinistriesAndBranches"
+                        | transloco
+                        | capitalize
+                        }}:
+                        {{
+                        editItem?.detailData
+                        ?.circularsOfMinistriesAndBranches
+                        }}
+                    </div>
+                    <div class="items-center w-full gap-4">
+                        -
+                        {{
+                        "localTechnicalStandards" | transloco | capitalize
+                        }}:
+                        {{ editItem?.detailData?.localTechnicalStandards }}
+                    </div>
+                    <div class="items-center w-full gap-4">
+                        - {{ "nationalStandard" | transloco | capitalize }} ({{
+                        "nationalStandardPlaceholder"
+                        | transloco
+                        | capitalize
+                        }}):
+                        {{ editItem?.detailData?.nationalStandard }}
+                    </div>
+                    <div class="items-center w-full gap-4">
+                        -
+                        {{ "internationalStandards" | transloco | capitalize }}
+                        ({{
+                        "internationalStandardsPlaceholder"
+                        | transloco
+                        | capitalize
+                        }}):
+                        {{ editItem?.detailData?.internationalStandards }}
+                    </div>
+                    <div class="items-center w-full gap-4">
+                        -
+                        {{ "manufacturerStandards" | transloco | capitalize }}
+                        ({{
+                        "manufacturerStandardsPlaceholder"
+                        | transloco
+                        | capitalize
+                        }}):
+                        {{ editItem?.detailData?.manufacturerStandards }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6">
+                <p class="italic text-[17.67px] text-gray-600 mb-4 font-['Times_New_Roman',serif]">
+                    Các tài liệu có dấu * yêu cầu bắt buộc phải tải lên, dung
+                    lượng và định dạng file tải lên theo yêu cầu của từng tài
+                    liệu!
+                </p>
+                <table mat-table [dataSource]="documents" class="custom-mat-table mat-elevation-z0">
+                    <!-- Tên giấy tờ -->
+                    <ng-container matColumnDef="title">
+                        <th mat-header-cell *matHeaderCellDef
+                            class="w-[60%] bg-gray-100 p-3 text-[18.67px] font-['Times_New_Roman',serif]">
+                            Tên giấy tờ
+                        </th>
+                        <td mat-cell *matCellDef="let doc; let i = index"
+                            class="w-[60%] p-3 align-top font-['Times_New_Roman',serif]">
+                            <div class="font-medium">
+                                {{ i + 1 }}. {{ doc.title }}
+                                <span *ngIf="doc.required" class="text-red-500">*</span>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="fileName">
+                        <th mat-header-cell *matHeaderCellDef
+                            class="w-[20%] bg-gray-100 p-3 text-[18.67px] font-['Times_New_Roman',serif]">
+                            Tải lên
+                        </th>
+
+                        <td mat-cell *matCellDef="let doc; let i = index" class="p-3 font-['Times_New_Roman',serif]">
+                            <ng-container *ngIf="editItem?.document?.docAttachmentLists">
+                                <ng-container *ngFor="let file of editItem.document.docAttachmentLists">
+                                    <div *ngIf="file.docAttachmentTypeCode === doc.id" (click)="clickToPreview(file)"
+                                        class="cursor-pointer transition-colors duration-150 hover:text-blue-600 hover:underline underline-offset-2">
+                                        {{ file.fileName }}
+                                    </div>
+                                </ng-container>
+                            </ng-container>
+                        </td>
+
+                    </ng-container>
+
+                    <!-- Header & Row Declarations -->
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns" class="bg-gray-100"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+                </table>
+            </div>
+            <div>
+                <p class="font-bold font-['Times_New_Roman',serif]">
+                    {{ "camKetCongBoSanPham" | transloco | capitalize }}
+                </p>
+                <div class="flex items-center gap-2 mt-2">
+                    <input type="checkbox" id="commit" [disabled]="true" [checked]="true" class="w-5 h-5" />
+                    <label for="commit" class="font-bold font-['Times_New_Roman',serif]">
+                        {{ "camKetKhaiBao" | transloco | capitalize }}
+                        <span class="text-red-500 text-sm italic">*</span>
+                    </label>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 mt-4">
+                <div class="col-start-8 col-span-4 text-center">
+                    <p class="w-full italic font-['Times_New_Roman',serif] text-sm">
+                        {{ editItem?.document?.signPlace ?? "...." }}, ngày
+                        {{ day ?? "...." }} tháng {{ month ?? "...." }} năm
+                        {{ year ?? "...." }}
+                    </p>
+                    <div class="text-xl font-bold">
+                        <p>ĐẠI DIỆN TỔ CHỨC, CÁ NHÂN</p>
+                        <div class="relative">
+                            <img
+                                *ngIf="signatureImg"
+                                [src]="signatureImg"
+                                class="object-contain absolute left-1/2 -translate-x-1/2 top-1 z-0 w-auto h-auto"
+                                [style.width.px]="signatureWidth"
+                                [style.height.px]="signatureHeight"
+                            />
+
+                            <div class="flex justify-center relative z-10">
+                                <div class="w-full text-center">
+                                    <p class="uppercase">
+                                        {{ editItem?.document?.signerPosition }}
+                                    </p>
+                                    <p class="uppercase">
+                                        {{ editItem?.document?.signer }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="italic text-sm">(Ký tên, đóng dấu)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

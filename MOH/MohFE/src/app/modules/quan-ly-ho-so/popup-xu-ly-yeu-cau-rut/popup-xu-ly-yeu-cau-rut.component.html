@@ -1,0 +1,56 @@
+<div class="">
+    <div class="w-full flex">
+        <div class="w-full text-center font-bold text-2xl">
+            {{ "xinRutHoSo" | transloco | capitalize }}
+        </div>
+        <div class="flex justify-end">
+            <button mat-icon-button (click)="closePopup()">
+                <mat-icon>close</mat-icon>
+            </button>
+        </div>
+    </div>
+
+    <div class="w-full">
+        <mat-form-field class="w-full fuse-mat-dense">
+            <mat-label
+                class="text-black font-bold custom-text-label"
+                style="font-size: 18px"
+                >{{ "reason" | transloco }}</mat-label
+            >
+            <textarea
+                name="reason"
+                id="reason"
+                [(ngModel)]="reasonText"
+                [readonly]="isLoading"
+                matInput
+                [maxLength]="2000"
+            ></textarea>
+        </mat-form-field>
+    </div>
+    <div class="flex justify-end gap-4">
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="btnXuLy()"
+            class="rounded"
+        >
+            {{ "dongY" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="primary"
+            (click)="btnXuLy(false)"
+            class="rounded"
+        >
+            {{ "tuChoi" | transloco | capitalize }}
+        </button>
+        <button
+            mat-flat-button
+            color="warn"
+            (click)="closePopup()"
+            class="rounded"
+        >
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>

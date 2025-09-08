@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="ADMIN (generated)" id="1755226325083-1">
+<dropForeignKeyConstraint baseTableName="rel_process__user_groups" constraintName="FK1o411i889ub0mjx5b9vqnttar"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-2">
+<dropForeignKeyConstraint baseTableName="step_in_process" constraintName="FK1rm612x1v5w7dutp675ch0p9e"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-3">
+<dropForeignKeyConstraint baseTableName="terms" constraintName="FK27rfh1qaqim2goxo269wmejk"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-4">
+<dropForeignKeyConstraint baseTableName="process_doc" constraintName="FK3996pblmob14e1hgwlju1p7nv"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-5">
+<dropForeignKeyConstraint baseTableName="rel_process__user_groups" constraintName="FK3p07o2dglsfw4t63kx9ifigk8"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-6">
+<dropForeignKeyConstraint baseTableName="document" constraintName="FK4d9e664uynaul82xstf81ijra"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-7">
+<dropForeignKeyConstraint baseTableName="process" constraintName="FK51y7n21iubrod8cs8ha82y8qj"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-8">
+<dropForeignKeyConstraint baseTableName="document" constraintName="FK52yl270bma3piwqvxbth9j171"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-9">
+<dropForeignKeyConstraint baseTableName="rel_jhi_user__roles" constraintName="FK5olav7t3nnrouekljprc8bu5m"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-10">
+<dropForeignKeyConstraint baseTableName="request_retrieve_license" constraintName="FK5sihan3ebe33gm0v2lmhmkbex"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-11">
+<dropForeignKeyConstraint baseTableName="user_document_shared" constraintName="FK5ve6o9c7rug9co95nbf6mexcr"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-12">
+<dropForeignKeyConstraint baseTableName="document" constraintName="FK6iaso91xjwgs9cf0sx74r1fsk"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-13">
+<dropForeignKeyConstraint baseTableName="request_edit_license" constraintName="FK6mmib8que8a5ihpayd6j5wbmy"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-14">
+<dropForeignKeyConstraint baseTableName="retrieve_license_prodocss_history" constraintName="FK73iaphab77l7872vyqs1qnvgd"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-15">
+<dropForeignKeyConstraint baseTableName="document" constraintName="FK76i4x5ukw6946d5vj6jso0whr"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-16">
+<dropForeignKeyConstraint baseTableName="rel_jhi_user__user_groups" constraintName="FK7h0fjn5lcx3iidq68ae7sc2n8"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-17">
+<dropForeignKeyConstraint baseTableName="document_03" constraintName="FK8b0hk6t18n615ke1sxyj08opj"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-18">
+<dropForeignKeyConstraint baseTableName="terms" constraintName="FK8gi3fk5fjy7sxgn0easg9wypl"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-19">
+<dropForeignKeyConstraint baseTableName="step_in_process" constraintName="FK8klsygcbuxmbijt5atdthwtov"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-20">
+<dropForeignKeyConstraint baseTableName="process_doc" constraintName="FK8migcgw485xh80jwjwdo4q6o2"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-21">
+<dropForeignKeyConstraint baseTableName="give_back_request" constraintName="FK914qqsy7f2j6mg4f1xxk3lwqp"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-22">
+<dropForeignKeyConstraint baseTableName="step_status" constraintName="FK99ger8hnplc3wpftg5m1ugkvj"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-23">
+<dropForeignKeyConstraint baseTableName="rank" constraintName="FK9auoo5gs211p9qlvmxea575h1"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-24">
+<dropForeignKeyConstraint baseTableName="ward" constraintName="FK9eetr1usw9r684sbag6hb8bbh"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-25">
+<dropForeignKeyConstraint baseTableName="user_in_document" constraintName="FK9w9oig0fm09kv9y1anouut38w"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-26">
+<dropForeignKeyConstraint baseTableName="document_type" constraintName="FK9ybka8l2oshlr7bukfe5bxjn4"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-27">
+<dropForeignKeyConstraint baseTableName="document" constraintName="FKabicse9tcdkcq4sih02my4vga"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-28">
+<dropForeignKeyConstraint baseTableName="signature_information" constraintName="FKaidlfi8it0ekeopncbkvs29ys"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-29">
+<dropForeignKeyConstraint baseTableName="step_doc" constraintName="FKat9qu0ormnmbvyujajo20swdd"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-30">
+<dropForeignKeyConstraint baseTableName="drug_precursor" constraintName="FKattkcyc9o6rmmwls2gx6ojwqa"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-31">
+<dropForeignKeyConstraint baseTableName="rel_jhi_user__roles" constraintName="FKb4mda9cs5pqyqa0gkg26ku0h1"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-32">
+<dropForeignKeyConstraint baseTableName="rel_process_doc__user_groups" constraintName="FKb9y4yvtn1xlpmwqpx5ior5l3b"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-33">
+<dropForeignKeyConstraint baseTableName="rank" constraintName="FKbbmn8gu3si5ka7b9pem6p5ym2"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-34">
+<dropForeignKeyConstraint baseTableName="process_doc" constraintName="FKc966axmpso6uf6wcshojrohx7"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-35">
+<dropForeignKeyConstraint baseTableName="drug_precursor" constraintName="FKcik2tmirglsn5uagn33fsilmd"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-36">
+<dropForeignKeyConstraint baseTableName="request_retrieve_license" constraintName="FKd3o4e200hyymyls90qmmegn32"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-37">
+<dropForeignKeyConstraint baseTableName="document_type" constraintName="FKdaa7d0e88hnmrhehffmfhiw6g"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-38">
+<dropForeignKeyConstraint baseTableName="user_in_document" constraintName="FKdejaino0nu17eaale7nbk9eju"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-39">
+<dropForeignKeyConstraint baseTableName="process_doc" constraintName="FKdhek4vdglm5lkgeexsc87vav1"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-40">
+<dropForeignKeyConstraint baseTableName="drug_precursor" constraintName="FKfb2ees5dkt98b67mn66223ot4"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-41">
+<dropForeignKeyConstraint baseTableName="edit_pending_license" constraintName="FKfg3ga4wa6p9k5llytjrmo01k6"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-42">
+<dropForeignKeyConstraint baseTableName="request_edit_license" constraintName="FKfgwhrm52fhuuxjyy5vvn1cs6c"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-43">
+<dropForeignKeyConstraint baseTableName="document_payment_info" constraintName="FKfu5o6wlvmgpwoj2owm7yv834g"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-44">
+<dropForeignKeyConstraint baseTableName="request_edit_license" constraintName="FKggsahtumpup8it1bb98ocsbom"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-45">
+<dropForeignKeyConstraint baseTableName="process" constraintName="FKgrfqk3y11hayr7nh2f1o65aew"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-46">
+<dropForeignKeyConstraint baseTableName="company_info" constraintName="FKgs2574tmyrxb87f90b68eemms"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-47">
+<dropForeignKeyConstraint baseTableName="document_payment_history" constraintName="FKgv44t3ltxebyn7dgjyeiri0ys"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-48">
+<dropForeignKeyConstraint baseTableName="document_01" constraintName="FKgxbaulbcbjothw04mqnelvlsp"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-49">
+<dropForeignKeyConstraint baseTableName="user_group" constraintName="FKh08y03aix6uwrb9clb2pvauky"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-50">
+<dropForeignKeyConstraint baseTableName="edit_license_prodocss_history" constraintName="FKhkf43mu3u5xejqwi8v9xayyth"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-51">
+<dropForeignKeyConstraint baseTableName="document_09" constraintName="FKhv2vx59ks7gmro6tiqdf7hmse"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-52">
+<dropForeignKeyConstraint baseTableName="user_group" constraintName="FKi1kldlr8vn40k8dhk99d20h74"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-53">
+<dropForeignKeyConstraint baseTableName="support_document" constraintName="FKidsuumqb7o0bnna703espg5vr"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-54">
+<dropForeignKeyConstraint baseTableName="terms" constraintName="FKijpxkildivmxwjb1o2kplslmb"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-55">
+<dropForeignKeyConstraint baseTableName="document" constraintName="FKikg7yktyrfij0859wghw2weg1"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-56">
+<dropForeignKeyConstraint baseTableName="support_document" constraintName="FKil2fq6g7p3ddl9wd3phc2qju"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-57">
+<dropForeignKeyConstraint baseTableName="terms" constraintName="FKinq5ape5gtyaf871iyg6v1n66"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-58">
+<dropForeignKeyConstraint baseTableName="give_back_request" constraintName="FKiwp8bjm4u60yep2hfv4tt8nfi"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-59">
+<dropForeignKeyConstraint baseTableName="process" constraintName="FKixngo18brtfy2py3w3ynjsvpd"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-60">
+<dropForeignKeyConstraint baseTableName="process" constraintName="FKk6hov0gax8u665xtpjg70qceb"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-61">
+<dropForeignKeyConstraint baseTableName="step_status" constraintName="FKkja31b3hywu56ly0wayc4i191"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-62">
+<dropForeignKeyConstraint baseTableName="document_attachment_history" constraintName="FKkvg2qboljy6vvgw4wrn9paequ"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-63">
+<dropForeignKeyConstraint baseTableName="company_info" constraintName="FKl5urhlb7en32pey40of1hsstk"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-64">
+<dropForeignKeyConstraint baseTableName="user_document_shared" constraintName="FKlxlhtc8nxd2dwxmp2s9h72e6x"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-65">
+<dropForeignKeyConstraint baseTableName="support_document" constraintName="FKmbsbrn98pm5nmklq9vjhv9ss8"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-66">
+<dropForeignKeyConstraint baseTableName="step_doc" constraintName="FKmgqlungptm6xbm2w32983o5mj"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-67">
+<dropForeignKeyConstraint baseTableName="retrieve_license_prodocss_history" constraintName="FKmkh2r2nc936qktuwjpgn54xw0"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-68">
+<dropForeignKeyConstraint baseTableName="user_group" constraintName="FKmqhccvft80mq5jqrnqnfb0l16"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-69">
+<dropForeignKeyConstraint baseTableName="edit_pending_license" constraintName="FKo1qjw8dd6bakh399kfxkacplv"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-70">
+<dropForeignKeyConstraint baseTableName="rank" constraintName="FKo20pp9lo0wps1l884b8dcx51e"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-71">
+<dropForeignKeyConstraint baseTableName="support_document_sign" constraintName="FKoh176aubogipxgamrtcfo6gk8"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-72">
+<dropForeignKeyConstraint baseTableName="support_document_sign" constraintName="FKp348f3xu3om29g24j0jlwtv5r"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-73">
+<dropForeignKeyConstraint baseTableName="process_doc" constraintName="FKp96xjl040iymjfdpohixqogex"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-74">
+<dropForeignKeyConstraint baseTableName="document_type" constraintName="FKpvohtp0094ms25wf05w5o6f8l"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-75">
+<dropForeignKeyConstraint baseTableName="step_status" constraintName="FKrfa9sk8xubqmyaqokp2k2ns17"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-76">
+<dropForeignKeyConstraint baseTableName="give_back_request" constraintName="FKrgfpn78rqqxhf8cn1gguphdqt"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-77">
+<dropForeignKeyConstraint baseTableName="rel_jhi_user__user_groups" constraintName="FKrrtdugvmnbxisg59gk52q57ca"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-78">
+<dropForeignKeyConstraint baseTableName="company_info" constraintName="FKrs5u6sgiyeqilt70cgo3gq4aa"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-79">
+<dropForeignKeyConstraint baseTableName="document" constraintName="FKrxg7awy6qiv52w85lu2rllonu"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-80">
+<dropForeignKeyConstraint baseTableName="edit_license_prodocss_history" constraintName="FKs444ddfvx15bj84krrjvc4evf"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-81">
+<dropForeignKeyConstraint baseTableName="document_04" constraintName="FKsaoi5r77jvmgkepf7r70n3f34"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-82">
+<dropForeignKeyConstraint baseTableName="rel_process_doc__user_groups" constraintName="FKsjwq52w7hr3q8iw8njhj6pdre"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-83">
+<dropForeignKeyConstraint baseTableName="process" constraintName="FKsmjx34ord8abgbkkxqqgxpvgy"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-84">
+<dropForeignKeyConstraint baseTableName="process_doc" constraintName="FKsqa1pxjcyc18d59871cq02s3q"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-85">
+<dropForeignKeyConstraint baseTableName="drug_precursor" constraintName="FKst09ba0nu9j7r617cjdj2ev9i"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-86">
+<dropForeignKeyConstraint baseTableName="process" constraintName="FKstn59fxa0ivq7ey0qpmpav5bm"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-87">
+<dropForeignKeyConstraint baseTableName="jhi_user" constraintName="FKt74t1g7neugkq25aj87yuppbi"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-88">
+<dropForeignKeyConstraint baseTableName="request_retrieve_license" constraintName="FKtife5ys8d0td1w8i7liao3byb"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-89">
+<dropForeignKeyConstraint baseTableName="document" constraintName="FKtnid8jea5ynojwwmj9vrb6ie5"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-90">
+<dropForeignKeyConstraint baseTableName="district" constraintName="fk_district__province_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-91">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__district_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-92">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__document_type_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-93">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__expert_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-94">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__issued_by_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-95">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__license_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-96">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__nsw_status_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-97">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__production_district_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-98">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__production_province_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-99">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__production_ward_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-100">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__province_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-101">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__status_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-102">
+<dropForeignKeyConstraint baseTableName="document" constraintName="fk_document__ward_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-103">
+<dropForeignKeyConstraint baseTableName="document_attachment" constraintName="fk_document_attachment__doc_attachment_type_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-104">
+<dropForeignKeyConstraint baseTableName="document_attachment" constraintName="fk_document_attachment__document_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-105">
+<dropForeignKeyConstraint baseTableName="document_border_gate" constraintName="fk_document_border_gate__document_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-106">
+<dropForeignKeyConstraint baseTableName="document_content" constraintName="fk_document_content_on_document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-107">
+<dropForeignKeyConstraint baseTableName="document_custom_formality" constraintName="fk_document_custom_formality__document_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-108">
+<dropForeignKeyConstraint baseTableName="document_history" constraintName="fk_document_history__document_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-109">
+<dropForeignKeyConstraint baseTableName="document_history" constraintName="fk_document_history__processor_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-110">
+<dropForeignKeyConstraint baseTableName="document_type" constraintName="fk_document_type__created_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-111">
+<dropForeignKeyConstraint baseTableName="document_type" constraintName="fk_document_type__deleted_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-112">
+<dropForeignKeyConstraint baseTableName="document_type" constraintName="fk_document_type__modified_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-113">
+<dropForeignKeyConstraint baseTableName="document_type" constraintName="fk_document_type__process_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-114">
+<dropForeignKeyConstraint baseTableName="document_vehicle" constraintName="fk_document_vehicle__document_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-115">
+<dropForeignKeyConstraint baseTableName="document_drug_precursor" constraintName="fk_drug_precursor__document_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-116">
+<dropForeignKeyConstraint baseTableName="document_drug_precursor" constraintName="fk_drug_precursor__origin_country_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-117">
+<dropForeignKeyConstraint baseTableName="document_drug_precursor" constraintName="fk_drug_precursor__quantity_unit_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-118">
+<dropForeignKeyConstraint baseTableName="jhi_user" constraintName="fk_jhi_user__organization_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-119">
+<dropForeignKeyConstraint baseTableName="license" constraintName="fk_license__created_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-120">
+<dropForeignKeyConstraint baseTableName="license" constraintName="fk_license__issued_by_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-121">
+<dropForeignKeyConstraint baseTableName="license" constraintName="fk_license__modified_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-122">
+<dropForeignKeyConstraint baseTableName="license_border_gate" constraintName="fk_license_border_gate__licenses_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-123">
+<dropForeignKeyConstraint baseTableName="license_drug_precursor" constraintName="fk_license_drug_precursor__license_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-124">
+<dropForeignKeyConstraint baseTableName="license_drug_precursor" constraintName="fk_license_drug_precursor__origin_country_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-125">
+<dropForeignKeyConstraint baseTableName="license_drug_precursor" constraintName="fk_license_drug_precursor__quantity_unit_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-126">
+<dropForeignKeyConstraint baseTableName="license_history" constraintName="fk_license_history__license_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-127">
+<dropForeignKeyConstraint baseTableName="license_history" constraintName="fk_license_history__processor_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-128">
+<dropForeignKeyConstraint baseTableName="organization" constraintName="fk_organization__created_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-129">
+<dropForeignKeyConstraint baseTableName="organization" constraintName="fk_organization__deleted_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-130">
+<dropForeignKeyConstraint baseTableName="organization" constraintName="fk_organization__modified_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-131">
+<dropForeignKeyConstraint baseTableName="process" constraintName="fk_process__created_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-132">
+<dropForeignKeyConstraint baseTableName="process" constraintName="fk_process__deleted_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-133">
+<dropForeignKeyConstraint baseTableName="process" constraintName="fk_process__modified_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-134">
+<dropForeignKeyConstraint baseTableName="rel_step__user_in_steps" constraintName="fk_rel_step__user_in_steps__step_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-135">
+<dropForeignKeyConstraint baseTableName="rel_step__user_in_steps" constraintName="fk_rel_step__user_in_steps__user_in_steps_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-136">
+<dropForeignKeyConstraint baseTableName="rel_step_doc__user_in_step_docs" constraintName="fk_rel_step_doc__user_in_step_docs__step_doc_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-137">
+<dropForeignKeyConstraint baseTableName="rel_step_doc__user_in_step_docs" constraintName="fk_rel_step_doc__user_in_step_docs__user_in_step_docs_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-138">
+<dropForeignKeyConstraint baseTableName="rel_step_in_process__user_in_steps" constraintName="fk_rel_step_in_process__user_in_steps__step_in_process_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-139">
+<dropForeignKeyConstraint baseTableName="rel_step_in_process__user_in_steps" constraintName="fk_rel_step_in_process__user_in_steps__user_in_steps_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-140">
+<dropForeignKeyConstraint baseTableName="request_edit_doc" constraintName="fk_request_edit_doc__document_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-141">
+<dropForeignKeyConstraint baseTableName="request_edit_doc" constraintName="fk_request_edit_doc__processor_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-142">
+<dropForeignKeyConstraint baseTableName="request_withdraw_doc" constraintName="fk_request_withdraw_doc__document_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-143">
+<dropForeignKeyConstraint baseTableName="request_withdraw_doc" constraintName="fk_request_withdraw_doc__processor_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-144">
+<dropForeignKeyConstraint baseTableName="role" constraintName="fk_role__created_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-145">
+<dropForeignKeyConstraint baseTableName="role" constraintName="fk_role__deleted_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-146">
+<dropForeignKeyConstraint baseTableName="role" constraintName="fk_role__modified_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-147">
+<dropForeignKeyConstraint baseTableName="step" constraintName="fk_step__created_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-148">
+<dropForeignKeyConstraint baseTableName="step" constraintName="fk_step__deleted_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-149">
+<dropForeignKeyConstraint baseTableName="step" constraintName="fk_step__modified_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-150">
+<dropForeignKeyConstraint baseTableName="step_doc" constraintName="fk_step_doc__process_doc_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-151">
+<dropForeignKeyConstraint baseTableName="step_in_process" constraintName="fk_step_in_process__created_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-152">
+<dropForeignKeyConstraint baseTableName="step_in_process" constraintName="fk_step_in_process__deleted_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-153">
+<dropForeignKeyConstraint baseTableName="step_in_process" constraintName="fk_step_in_process__modified_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-154">
+<dropForeignKeyConstraint baseTableName="step_in_process" constraintName="fk_step_in_process__process_id"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-155">
+<dropUniqueConstraint constraintName="uc_company_infotax_code_col" tableName="company_info"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-156">
+<dropUniqueConstraint constraintName="uc_document_01document_id_col" tableName="document_01"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-157">
+<dropUniqueConstraint constraintName="uc_document_03document_id_col" tableName="document_03"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-158">
+<dropUniqueConstraint constraintName="uc_document_04document_id_col" tableName="document_04"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-159">
+<dropUniqueConstraint constraintName="uc_document_09document_id_col" tableName="document_09"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-160">
+<dropUniqueConstraint constraintName="uc_document_content_document" tableName="document_content"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-161">
+<dropUniqueConstraint constraintName="uc_document_payment_infodocument_id_col" tableName="document_payment_info"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-162">
+<dropUniqueConstraint constraintName="uc_document_typebank_info_id_col" tableName="document_type"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-163">
+<dropUniqueConstraint constraintName="uc_documentedit_license_process_id_col" tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-164">
+<dropUniqueConstraint constraintName="uc_documentprocess_id_col" tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-165">
+<dropUniqueConstraint constraintName="uc_documentretrieve_license_process_id_col" tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-166">
+<dropUniqueConstraint constraintName="uc_jhi_useruser_name_col" tableName="jhi_user"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-167">
+<dropUniqueConstraint constraintName="ux_document__license_id" tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-168">
+<dropUniqueConstraint constraintName="ux_document__nsw_code" tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-169">
+<dropTable tableName="advertising_products"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-170">
+<dropTable tableName="bank_infomation"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-171">
+<dropTable tableName="border_gate"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-172">
+<dropTable tableName="company_info"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-173">
+<dropTable tableName="config_binding_license"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-174">
+<dropTable tableName="config_binding_template"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-175">
+<dropTable tableName="custom_formality"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-176">
+<dropTable tableName="district"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-177">
+<dropTable tableName="document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-178">
+<dropTable tableName="document_01"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-179">
+<dropTable tableName="document_03"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-180">
+<dropTable tableName="document_04"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-181">
+<dropTable tableName="document_09"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-182">
+<dropTable tableName="document_attachment"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-183">
+<dropTable tableName="document_attachment_history"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-184">
+<dropTable tableName="document_attachment_type"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-185">
+<dropTable tableName="document_border_gate"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-186">
+<dropTable tableName="document_content"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-187">
+<dropTable tableName="document_custom_formality"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-188">
+<dropTable tableName="document_detail_attachments"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-189">
+<dropTable tableName="document_drug_precursor"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-190">
+<dropTable tableName="document_history"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-191">
+<dropTable tableName="document_payment_history"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-192">
+<dropTable tableName="document_payment_info"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-193">
+<dropTable tableName="document_queue"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-194">
+<dropTable tableName="document_type"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-195">
+<dropTable tableName="document_vehicle"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-196">
+<dropTable tableName="drug_precursor"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-197">
+<dropTable tableName="edit_license_prodocss_history"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-198">
+<dropTable tableName="edit_pending_license"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-199">
+<dropTable tableName="generate_number_send_bca"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-200">
+<dropTable tableName="give_back_request"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-201">
+<dropTable tableName="jhi_user"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-202">
+<dropTable tableName="license"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-203">
+<dropTable tableName="license_border_gate"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-204">
+<dropTable tableName="license_drug_precursor"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-205">
+<dropTable tableName="license_history"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-206">
+<dropTable tableName="license_number_year"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-207">
+<dropTable tableName="nsw_status"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-208">
+<dropTable tableName="organization"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-209">
+<dropTable tableName="origin_country"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-210">
+<dropTable tableName="process"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-211">
+<dropTable tableName="process_doc"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-212">
+<dropTable tableName="province"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-213">
+<dropTable tableName="quantity_unit"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-214">
+<dropTable tableName="rank"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-215">
+<dropTable tableName="rel_jhi_user__roles"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-216">
+<dropTable tableName="rel_jhi_user__user_groups"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-217">
+<dropTable tableName="rel_process__user_groups"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-218">
+<dropTable tableName="rel_process_doc__user_groups"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-219">
+<dropTable tableName="rel_step__user_in_steps"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-220">
+<dropTable tableName="rel_step_doc__user_in_step_docs"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-221">
+<dropTable tableName="rel_step_in_process__user_in_steps"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-222">
+<dropTable tableName="request_edit_doc"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-223">
+<dropTable tableName="request_edit_license"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-224">
+<dropTable tableName="request_retrieve_license"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-225">
+<dropTable tableName="request_withdraw_doc"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-226">
+<dropTable tableName="retrieve_license_prodocss_history"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-227">
+<dropTable tableName="role"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-228">
+<dropTable tableName="signature_information"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-229">
+<dropTable tableName="status"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-230">
+<dropTable tableName="step"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-231">
+<dropTable tableName="step_doc"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-232">
+<dropTable tableName="step_in_process"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-233">
+<dropTable tableName="step_status"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-234">
+<dropTable tableName="support_document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-235">
+<dropTable tableName="support_document_sign"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-236">
+<dropTable tableName="template_support_document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-237">
+<dropTable tableName="terms"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-238">
+<dropTable tableName="user_document_shared"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-239">
+<dropTable tableName="user_group"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-240">
+<dropTable tableName="user_in_document"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-241">
+<dropTable tableName="vehicle"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-242">
+<dropTable tableName="ward"/>
+</changeSet>
+<changeSet author="ADMIN (generated)" id="1755226325083-243">
+<dropSequence sequenceName="sequence_generator"/>
+</changeSet>
+</databaseChangeLog>

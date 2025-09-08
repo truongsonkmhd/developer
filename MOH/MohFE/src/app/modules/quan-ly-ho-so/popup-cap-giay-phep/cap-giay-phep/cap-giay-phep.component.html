@@ -1,0 +1,1215 @@
+<div
+    *ngIf="document?.hinhThuc == hinhThucValue.NHAPKHAU; else xuatKhau"
+    [ngStyle]="{
+        display: showTableChangeInfo ? 'flex' : 'flex',
+        'justify-content': showTableChangeInfo ? 'unset' : 'center'
+    }"
+>
+    <div
+        class="mt-2 w-[21cm] min-h-[29.7cm] pt-[2cm] pb-[2cm] pl-[3cm] pr-[1.5cm] border text-[14pt]"
+        style="font-family: 'Times New Roman', Times, serif"
+    >
+        <!-- <div class="grid grid-cols-12 top-">
+            <div class="col-span-3 content-center">
+                <div class="text-center w-full">
+                    <p>{{ "BCT" | transloco }}</p>
+                    <p class="font-bold">
+                        {{ "cucHoaChat" | transloco }}
+                    </p>
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-1/2 border-b mt-4 mb-2 border-black"></div>
+                </div>
+                <div class="text-center flex gap-2 whitespace-nowrap mt-2">
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey.licenseNumber
+                        }"
+                    >
+                        {{ "so" | transloco }}:
+                        {{ license?.licenseNumber }}
+                        /{{ "soKyHieu" | transloco }}
+                    </span>
+                </div>
+            </div>
+            <div class="col-span-9 flex flex-col text-center justify-center">
+                <div class="w-full font-bold uppercase text-xl">
+                    {{ "CHXHCNVN" | transloco }}
+                </div>
+                <div class="w-full font-bold">
+                    {{ "DL-TD-HP" | transloco }}
+                </div>
+                <div class="flex justify-center">
+                    <div
+                        class="flex justify-center w-2/5 border-b border-black mt-4 mb-2"
+                    ></div>
+                </div>
+                <div class="w-full justify-end flex ">
+                    {{ document?.provinceName }},
+                    {{ "ngay" | transloco | capitalize }}
+                    {{ document?.receiveTime | date : "dd" }}
+                    {{ "thang" | transloco | capitalize }}
+                    {{ document?.receiveTime | date : "MM" }}
+                    {{ "nam" | transloco | capitalize }}
+                    {{ document?.receiveTime | date : "yyyy" }}
+                </div>
+            </div>
+        </div> -->
+        <table class="w-fulll">
+            <tr>
+                <td [width]="'30%'" class="align-top text-center">
+                    <div class="text-center w-full text-xl">
+                        <p>{{ "BCT" | transloco | uppercase }}</p>
+                        <p class="font-bold">
+                            {{ "cucHoaChat" | transloco | uppercase }}
+                        </p>
+                    </div>
+                    <div class="flex justify-center">
+                        <div
+                            class="w-1/2 border-b mt-4 mb-2 border-black"
+                        ></div>
+                    </div>
+                    <div class="text-center flex gap-2 justify-center text-[13pt]">
+                        <span
+                            [ngClass]="{
+                                'bg-[#F8F6CD]': hightLightKey.licenseNumber
+                            }"
+                        >
+                            {{ "so" | transloco }}:
+                            {{ license?.licenseNumber }}
+                        </span>
+                    </div>
+                </td>
+                <td [width]="'70%'" class="align-top">
+                    <div [align]="'center'">
+                        <div class="w-full font-bold uppercase text-2xl">
+                            {{ "CHXHCNVN" | transloco }}
+                        </div>
+                        <div class="w-full font-bold">
+                            {{ "DL-TD-HP" | transloco }}
+                        </div>
+                        <div class="flex justify-center">
+                            <div
+                                class="flex justify-center w-2/5 border-b border-black mt-4 mb-2"
+                            ></div>
+                        </div>
+                        <div class="w-full justify-end flex italic text-[13pt]">
+                            <!-- {{ document?.provinceName }}, -->
+                            Hà Nội,
+                            {{ "ngay" | transloco }}
+                            {{ document?.receiveTime | date : "dd" }}
+                            {{ "thang" | transloco }}
+                            {{ document?.receiveTime | date : "MM" }}
+                            {{ "nam" | transloco }}
+                            {{ document?.receiveTime | date : "yyyy" }}
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </table>
+        <div class="flex justify-center mt-2">
+            <div class="text-cennter">
+                <p class="text-3xl font-bold uppercase">
+                    {{ "giayPhepNhapKhau" | transloco }}
+                </p>
+                <p class="font-bold text-xl text-center">
+                    {{ "tienChatCongNghiep" | transloco }}
+                </p>
+            </div>
+        </div>
+        <div class="flex justify-center mt-6">
+            <div class="w-1/3 border-b-2"></div>
+        </div>
+        <div
+            class="mt-4 uppercase flex justify-center text-2xl font-bold italic"
+        >
+            {{ "cucTruongCucHoaChat" | transloco }}
+        </div>
+        <div class="mt-6">
+            <div class="indent-8 leading-6">
+                {{ "canCuNghiDinh" | transloco }}
+            </div>
+            <div class="indent-8 leading-6 mt-2">
+                {{ "canCuQuyetDinh" | transloco }}
+            </div>
+            <div class="indent-8 leading-6 mt-2">
+                {{ "canCuThongTu" | transloco }}
+            </div>
+
+            <div class="indent-8 leading-6 mt-2">
+                {{ "xetDeNghiNhapKhau" | transloco }}
+                {{ document?.nswCode }}
+                {{ "ngay" | transloco }}
+                {{ document?.receiveTime | date : "dd" }}
+                {{ "thang" | transloco }}
+                {{ document?.receiveTime | date : "MM" }}
+                {{ "nam" | transloco }}
+                {{ document?.receiveTime | date : "yyy" }}
+                của
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]': hightLightKey?.companyName
+                    }"
+                >
+                    {{ getFieldValue("companyName") }}.
+                </span>
+            </div>
+
+            <div class="indent-8 leading-6 mt-2">
+                {{ "loiDeNghi" | transloco }}.
+            </div>
+        </div>
+        <div class="mt-6">
+            <div class="flex justify-center font-bold uppercase text-2xl">
+                {{ "quyetDinh" | transloco }}:
+            </div>
+            <div class="mt-6 indent-10">
+                <span class="font-bold">{{ "dieu1" | transloco }}.</span>
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]': hightLightKey.companyName
+                    }"
+                >
+                    {{ getFieldValue("companyName") }}
+                </span>
+                , trụ sở tại
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]': hightLightKey.address
+                    }"
+                >
+                    {{ getFieldValue("address") }},
+                </span>
+                điện thoại
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]': hightLightKey.companyPhoneNumber
+                    }"
+                >
+                    {{ getFieldValue("companyPhoneNumber") }},
+                </span>
+                fax
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]': hightLightKey.companyFax
+                    }"
+                >
+                    {{ getFieldValue("companyFax") }},
+                </span>
+                {{ "soGiayChungNhan" | transloco }}
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]':
+                            hightLightKey.certBussinessRegistryNumber
+                    }"
+                >
+                    {{ getFieldValue("certBussinessRegistryNumber") }},
+                </span>
+                do
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]':
+                            hightLightKey.certBussinessRegistryIssuedBy
+                    }"
+                >
+                    {{ getFieldValue("certBussinessRegistryIssuedBy") }}
+                </span>
+                cấp ngày
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]':
+                            hightLightKey.certBussinessRegistryIssuedDate
+                    }"
+                >
+                    {{
+                        getFieldValue("certBussinessRegistryIssuedDate")
+                            | date : "dd"
+                    }}
+                    tháng
+                    {{
+                        getFieldValue("certBussinessRegistryIssuedDate")
+                            | date : "MM"
+                    }}
+                    năm
+                    {{
+                        getFieldValue("certBussinessRegistryIssuedDate")
+                            | date : "yyyy"
+                    }},
+                </span>
+                được phép:
+            </div>
+
+            <div class="mt-6 indent-10">
+                <div>
+                    1. Nhập khẩu
+                    {{ "honHopHoaChat" | transloco }}.
+                </div>
+                <div>
+                    2. {{ "mucDichNhapKhau" | transloco }}:
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey.purpose
+                        }"
+                    >
+                        {{ getFieldValue("purpose") }};
+                    </span>
+                </div>
+                <div>
+                    3. {{ "cuaKhauNhap" | transloco }}:
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]':
+                                isFieldHighlighted('borderGateLists') &&
+                                isViewBorberGate
+                        }"
+                    >
+                        {{ getFieldValueBordergate() }};
+                    </span>
+                </div>
+                <div>
+                    4. Phương tiện và điều kiện vận chuyển:
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]':
+                                isFieldHighlighted('documentVehicleDTOList') &&
+                                isViewVehicle
+                        }"
+                    >
+                        {{ getFieldValueVehicle()
+                        }}{{ getFieldValue("transportationInfo") ? "" : ";" }}
+                    </span>
+
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey?.transportationInfo
+                        }"
+                    >
+                        {{ getFieldValue("transportationInfo")
+                        }}{{ getFieldValue("transportationInfo") ? ";" : "" }}
+                    </span>
+                </div>
+                <div>
+                    5. {{ "thoiGianVaSoLanThucHienNhapKhau" | transloco }}:
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey.imExportStartDate
+                        }"
+                    >
+                        {{
+                            getFieldValue("imExportStartDate")
+                                | date : "dd/MM/yyyy"
+                        }}
+                    </span>
+                    {{ "denNgay" | transloco }}
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey.imExportEndDate
+                        }"
+                    >
+                        {{
+                            getFieldValue("imExportEndDate")
+                                | date : "dd/MM/yyyy"
+                        }}
+                    </span>
+                    {{ "soLanThucHien" | transloco }}:
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey.imExportNumberOfTimes
+                        }"
+                    >
+                        {{ getFieldValue("imExportNumberOfTimes") }}
+                    </span>
+                    lần.
+                </div>
+            </div>
+            <div class="mt-6 indent-10">
+                <span class="font-bold">{{ "dieu2" | transloco }}.</span>
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]': hightLightKey?.companyName
+                    }"
+                >
+                    {{ getFieldValue("companyName") }}
+                </span>
+                phải thực hiện đúng các quy định của Nghị định số 58/2003/NĐ-CP,
+                Nghị định số 113/2017/NĐ-CP, Thông tư số 42/2013/TT-BCT và Thông
+                tư số 32/2017/TT-BCT.
+            </div>
+            <div class="mt-6 indent-10">
+                <span class="font-bold">{{ "dieu3" | transloco }}.</span>
+                Giấy phép này có giá trị đến hết
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]': hightLightKey.expiryDate
+                    }"
+                >
+                    {{ "ngay" | transloco }}
+                    {{ license?.expiryDate | date : "dd" }}
+                    {{ "thang" | transloco }}
+                    {{ license?.expiryDate | date : "MM" }}
+                    {{ "nam" | transloco }}
+                    {{ license?.expiryDate | date : "yyyy" }}./.
+                </span>
+            </div>
+        </div>
+        <div class="flex mt-[1.5cm] w-full">
+            <div class="w-full pl-6">
+                <div class="leading-6">
+                    <b><i>Nơi nhận:</i></b>
+                </div>
+                <p class="leading-6">- Như Điều 2;</p>
+                <p class="leading-6">- Cục Tham mưu Cảnh sát, Bộ Công an;</p>
+                <p class="leading-6">- Tổng cục Hải quan, Bộ Tài chính;</p>
+                <p class="leading-6">- Chi cục Hải quan cửa khẩu;</p>
+                <p class="leading-6">- Lưu: VT, QLHC.</p>
+            </div>
+            <div class="text-center w-full">
+                <div class="leading-6 text-2xl font-bold uppercase">
+                    KT. Cục Trưởng
+                </div>
+                <p class="leading-6 uppercase text-2xl font-bold">
+                    Phó Cục Trưởng
+                </p>
+                <p class="uppercase font-bold text-2xl mt-14">
+                    {{ license?.signName }}
+                </p>
+            </div>
+        </div>
+        <br />
+        <!-- <div class="mt-2">
+            <p class="text-center font-bold">
+                {{ "phuLuc" | transloco }}
+            </p>
+            <p class="text-center font-bold uppercase">
+                {{ "danhMucHoaChatChuaTienChat" | transloco }}
+            </p>
+            <p class="italic text-center">
+                ({{ "giayPhepKemTheo" | transloco }}:
+                <span
+                    [ngClass]="{
+                        'bg-[#F8F6CD]': hightLightKey.licenseNumber
+                    }"
+                >
+                    {{
+                        license?.licenseNumber ??
+                            "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+                    }}
+                    /GP - HC
+                </span>
+                {{ "ngay" | transloco }}
+                {{ document?.receiveTime | date : "dd" }}
+                {{ "thang" | transloco }}
+                {{ document?.receiveTime | date : "MM" }}
+                {{ "nam" | transloco }}
+                {{ document?.receiveTime | date : "yyyy" }})
+            </p>
+            <div>
+                <table class="">
+                    <thead>
+                        <tr class="border border-collapse border-b-0">
+                            <th class="border border-collapse border-b-0"></th>
+                            <th class="border border-collapse border-b-0"></th>
+                            <th colspan="4" class="border border-collapse">
+                                <p>Thông tin hóa chất/ tên thành phần</p>
+                            </th>
+                            <th class="border border-collapse border-b-0"></th>
+                            <th class="border border-collapse border-b-0"></th>
+                        </tr>
+                        <tr class="border border-collapse border-t-0">
+                            <th class="border border-collapse border-t-0">
+                                {{ "stt" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "traceName" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "tenTienChat" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "casCode" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "formulaChemical" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "concentration" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "quantityUnitName" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{ "quantity" | transloco }}
+                            </th>
+                            <th class="border border-collapse border-t-0">
+                                {{
+                                    "theoHopDongHoaDonPOSo"
+                                        | transloco
+                                        | capitalize
+                                }}
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            *ngFor="
+                                let element of isViewButtonXemGiayPhepGoc
+                                    ? newDrugPrecursors
+                                    : drugPrecursors
+                            "
+                            class="border border-collapse"
+                        >
+                            <td class="border border-collapse p-1">
+                                {{ element.stt }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'traceName',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{
+                                    getFieldValueDrugPrecursors(
+                                        "traceName",
+                                        element
+                                    )
+                                }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'englishName',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{
+                                    getFieldValueDrugPrecursors(
+                                        "englishName",
+                                        element
+                                    )
+                                }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'casCode',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{
+                                    getFieldValueDrugPrecursors(
+                                        "casCode",
+                                        element
+                                    )
+                                }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'formulaChemical',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{
+                                    getFieldValueDrugPrecursors(
+                                        "formulaChemical",
+                                        element
+                                    )
+                                }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'concentration',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{
+                                    getFieldValueDrugPrecursors(
+                                        "concentration",
+                                        element
+                                    )
+                                }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'quantityUnitName',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{
+                                    getFieldValueDrugPrecursors(
+                                        "quantityUnitName",
+                                        element
+                                    )
+                                }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'quantity',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{
+                                    getFieldValueDrugPrecursors(
+                                        "quantity",
+                                        element
+                                    )
+                                }}
+                            </td>
+                            <td
+                                class="border border-collapse p-1 text-center"
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': isFieldChanged(
+                                        'describe',
+                                        element
+                                    )
+                                }"
+                            >
+                                {{ element.describe }}
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div> -->
+    </div>
+    <button
+        mat-icon-button
+        [matTooltip]="'viewChangeInfo' | transloco | capitalize"
+        (click)="clickshowTableChangeInfo()"
+    >
+        <mat-icon class="icon-size-8" svgIcon="feather:grid"></mat-icon>
+    </button>
+</div>
+<ng-template #xuatKhau>
+    <div
+        [ngStyle]="{
+            display: showTableChangeInfo ? 'flex' : 'flex',
+            'justify-content': showTableChangeInfo ? 'unset' : 'center'
+        }"
+    >
+        <div
+            class="mt-2 w-[21cm] min-h-[29.7cm] pt-[2cm] pb-[2cm] pl-[3cm] pr-[1.5cm] border text-[14pt]"
+            style="font-family: 'Times New Roman', Times, serif"
+        >
+            <table class="w-fulll">
+                <tr>
+                    <td [width]="'30%'" class="align-top text-center">
+                        <div class="text-center w-full">
+                            <p>{{ "BCT" | transloco | uppercase }}</p>
+                            <p class="font-bold">
+                                {{ "cucHoaChat" | transloco | uppercase }}
+                            </p>
+                        </div>
+                        <div class="flex justify-center">
+                            <div
+                                class="w-1/2 border-b mt-4 mb-2 border-black"
+                            ></div>
+                        </div>
+                        <div class="text-center flex gap-2 justify-center mt-2 text-[13pt]">
+                            <span
+                                [ngClass]="{
+                                    'bg-[#F8F6CD]': hightLightKey.licenseNumber
+                                }"
+                            >
+                                {{ "so" | transloco }}:
+                                {{ license?.licenseNumber }}
+                            </span>
+                        </div>
+                    </td>
+                    <td [width]="'5%'"></td>
+                    <td [width]="'65%'" class="align-top">
+                        <div [align]="'center'">
+                            <div class="w-full font-bold uppercase text-2xl">
+                                {{ "CHXHCNVN" | transloco }}
+                            </div>
+                            <div class="w-full font-bold">
+                                {{ "DL-TD-HP" | transloco }}
+                            </div>
+                            <div class="flex justify-center">
+                                <div
+                                    class="flex justify-center w-2/3 border-b border-black mt-4 mb-2"
+                                ></div>
+                            </div>
+                            <div class="w-full justify-end flex italic text-[13pt]">
+                                <!-- {{ document?.provinceName }}, -->
+                                Hà Nội,
+                                {{ "ngay" | transloco }}
+                                {{ document?.receiveTime | date : "dd" }}
+                                {{ "thang" | transloco }}
+                                {{ document?.receiveTime | date : "MM" }}
+                                {{ "nam" | transloco }}
+                                {{ document?.receiveTime | date : "yyyy" }}
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <div class="flex justify-center mt-2">
+                <div class="text-cennter">
+                    <p class="text-3xl font-bold uppercase">
+                        {{ "giayPhepXuatKhau" | transloco }}
+                    </p>
+                    <p class="font-bold text-xl text-center">
+                        {{ "tienChatCongNghiep" | transloco }}
+                    </p>
+                </div>
+            </div>
+            <div class="flex justify-center mt-6">
+                <div class="w-1/3 border-b-2"></div>
+            </div>
+            <div
+                class="mt-4 uppercase flex justify-center text-2xl font-bold italic"
+            >
+                {{ "cucTruongCucHoaChat" | transloco }}
+            </div>
+            <div class="mt-6">
+                <div class="indent-8 leading-6">
+                    {{ "canCuNghiDinh" | transloco }}
+                </div>
+                <div class="indent-8 leading-6 mt-2">
+                    {{ "canCuQuyetDinh" | transloco }}
+                </div>
+                <div class="indent-8 leading-6 mt-2">
+                    {{ "canCuThongTu" | transloco }}
+                </div>
+
+                <div class="indent-8 leading-6 mt-2">
+                    {{ "xetDeNghiXuatKhau" | transloco }}
+                    {{ document?.nswCode }}
+                    {{ "ngay" | transloco }}
+                    {{ document?.receiveTime | date : "dd" }}
+                    {{ "thang" | transloco }}
+                    {{ document?.receiveTime | date : "MM" }}
+                    {{ "nam" | transloco }}
+                    {{ document?.receiveTime | date : "yyy" }}
+                    của
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey?.companyName
+                        }"
+                    >
+                        {{ getFieldValue("companyName") }}.
+                    </span>
+                </div>
+
+                <div class="indent-8 leading-6 mt-2">
+                    {{ "loiDeNghi" | transloco }}.
+                </div>
+            </div>
+            <div class="mt-6">
+                <div class="flex justify-center font-bold uppercase text-2xl">
+                    {{ "quyetDinh" | transloco }}:
+                </div>
+                <div class="mt-6 indent-10">
+                    <span class="font-bold">{{ "dieu1" | transloco }}.</span>
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey?.companyName
+                        }"
+                    >
+                        {{ getFieldValue("companyName") }},
+                    </span>
+                    trụ sở tại
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey?.address
+                        }"
+                    >
+                        {{ getFieldValue("address") }},
+                    </span>
+                    điện thoại
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey?.companyPhoneNumber
+                        }"
+                    >
+                        {{ getFieldValue("companyPhoneNumber") }},
+                    </span>
+                    fax
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey?.companyFax
+                        }"
+                    >
+                        {{ getFieldValue("companyFax") }},
+                    </span>
+                    {{ "soGiayChungNhan" | transloco }}
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]':
+                                hightLightKey?.certBussinessRegistryNumber
+                        }"
+                    >
+                        {{ getFieldValue("certBussinessRegistryNumber") }},
+                    </span>
+                    do
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]':
+                                hightLightKey?.certBussinessRegistryIssuedBy
+                        }"
+                    >
+                        {{ getFieldValue("certBussinessRegistryIssuedBy") }}
+                    </span>
+                    cấp ngày
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]':
+                                hightLightKey?.certBussinessRegistryIssuedDate
+                        }"
+                    >
+                        {{
+                            getFieldValue("certBussinessRegistryIssuedDate")
+                                | date : "dd"
+                        }}
+                    </span>
+                    tháng
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]':
+                                hightLightKey?.certBussinessRegistryIssuedDate
+                        }"
+                    >
+                        {{
+                            getFieldValue("certBussinessRegistryIssuedDate")
+                                | date : "MM"
+                        }}
+                    </span>
+                    năm
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]':
+                                hightLightKey?.certBussinessRegistryIssuedDate
+                        }"
+                    >
+                        {{
+                            getFieldValue("certBussinessRegistryIssuedDate")
+                                | date : "yyyy"
+                        }},
+                    </span>
+                    được phép:
+                </div>
+
+                <div class="mt-6 indent-10">
+                    <div>
+                        1. Xuất khẩu
+                        {{ "honHopHoaChat" | transloco }}.
+                    </div>
+                    <div>
+                        2. {{ "mucDichXuatKhau" | transloco }}:
+                        <span
+                            [ngClass]="{
+                                'bg-[#F8F6CD]': hightLightKey?.purpose
+                            }"
+                        >
+                            {{ getFieldValue("purpose") }};
+                        </span>
+                    </div>
+                    <div>
+                        3. {{ "cuaKhauXuat" | transloco }}:
+                        <span
+                            [ngClass]="{
+                                'bg-[#F8F6CD]':
+                                    isFieldHighlighted('borderGateLists') &&
+                                    isViewBorberGate
+                            }"
+                        >
+                            {{ getFieldValueBordergate() }};
+                        </span>
+                    </div>
+                    <div>
+                        4. Phương tiện và điều kiện vận chuyển:
+                        <span
+                            [ngClass]="{
+                                'bg-[#F8F6CD]':
+                                    isFieldHighlighted(
+                                        'documentVehicleDTOList'
+                                    ) && isViewVehicle
+                            }"
+                        >
+                            {{ getFieldValueVehicle()
+                            }}{{
+                                getFieldValue("transportationInfo") ? "" : ";"
+                            }}
+                        </span>
+
+                        <span
+                            [ngClass]="{
+                                'bg-[#F8F6CD]':
+                                    hightLightKey?.transportationInfo
+                            }"
+                        >
+                            {{ getFieldValue("transportationInfo")
+                            }}{{
+                                getFieldValue("transportationInfo") ? ";" : ""
+                            }}
+                        </span>
+                    </div>
+                    <div>
+                        5. {{ "thoiGianVaSoLanThucHienNhapKhau" | transloco }}:
+                        {{ "tuNgay" | transloco }}
+                        <span
+                            [ngClass]="{
+                                'bg-[#F8F6CD]': hightLightKey?.imExportStartDate
+                            }"
+                        >
+                            {{
+                                getFieldValue("imExportStartDate")
+                                    | date : "dd/MM/yyyy"
+                            }}
+                        </span>
+                        {{ "denNgay" | transloco }}
+                        <span
+                            [ngClass]="{
+                                'bg-[#F8F6CD]': hightLightKey?.imExportEndDate
+                            }"
+                        >
+                            {{
+                                getFieldValue("imExportEndDate")
+                                    | date : "dd/MM/yyyy"
+                            }}
+                        </span>
+                        {{ "soLanThucHien" | transloco }}:
+                        <span
+                            [ngClass]="{
+                                'bg-[#F8F6CD]':
+                                    hightLightKey?.imExportNumberOfTimes
+                            }"
+                        >
+                            {{ getFieldValue("imExportNumberOfTimes") }}
+                        </span>
+                        lần.
+                    </div>
+                </div>
+                <div class="mt-6 indent-10">
+                    <span class="font-bold">{{ "dieu2" | transloco }}.</span>
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey?.companyName
+                        }"
+                    >
+                        {{ getFieldValue("companyName") }}
+                    </span>
+                    phải thực hiện đúng các quy định của Nghị định số
+                    58/2003/NĐ-CP, Nghị định số 113/2017/NĐ-CP, Thông tư số
+                    42/2013/TT-BCT và Thông tư số 32/2017/TT-BCT.
+                </div>
+                <div class="mt-6 indent-10">
+                    <span class="font-bold">{{ "dieu3" | transloco }}.</span>
+                    Giấy phép này có giá trị đến hết ngày
+                    <span
+                        [ngClass]="{
+                            'bg-[#F8F6CD]': hightLightKey.expiryDate
+                        }"
+                    >
+                        {{ "ngay" | transloco }}
+                        {{ license?.expiryDate | date : "dd" }}
+                        {{ "thang" | transloco }}
+                        {{ license?.expiryDate | date : "MM" }}
+                        {{ "nam" | transloco }}
+                        {{ license?.expiryDate | date : "yyyy" }}./.
+                    </span>
+                </div>
+            </div>
+            <div class="flex mt-[1.5cm] w-full">
+                <div class="w-full pl-6">
+                    <div class="leading-6">
+                        <b><i>Nơi nhận:</i></b>
+                    </div>
+                    <p class="leading-6">- Như Điều 2;</p>
+                    <p class="leading-6">
+                        - Cục Tham mưu Cảnh sát, Bộ Công an;
+                    </p>
+                    <p class="leading-6">- Tổng cục Hải quan, Bộ Tài chính;</p>
+                    <p class="leading-6">- Chi cục Hải quan cửa khẩu;</p>
+                    <p class="leading-6">- Lưu: VT, QLHC;</p>
+                </div>
+                <div class="text-center w-full">
+                    <div class="leading-6 text-2xl font-bold uppercase">
+                        KT. Cục Trưởng
+                    </div>
+                    <p class="leading-6 uppercase text-2xl font-bold">
+                        Phó Cục Trưởng
+                    </p>
+                    <p class="uppercase font-bold text-2xl mt-14">
+                        {{ license?.signName }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        <button
+            mat-icon-button
+            [matTooltip]="'viewChangeInfo' | transloco | capitalize"
+            (click)="clickshowTableChangeInfo()"
+        >
+            <mat-icon class="icon-size-8" svgIcon="feather:grid"></mat-icon>
+        </button>
+        <!-- <div
+            class="w-[21cm] min-h-[29.7cm] pt-[2cm] pb-[2cm] pl-[3cm] pr-[1.5cm] border text-[14pt] mt-4"
+            style="font-family: 'Times New Roman', Times, serif"
+        >
+            <div class="mt-2">
+                <p class="text-center font-bold">
+                    {{ "phuLuc" | transloco }}
+                </p>
+                <p class="text-center font-bold uppercase">
+                    {{ "danhMucHoaChatChuaTienChat" | transloco }}
+                </p>
+                <p class="italic text-center">
+                    ({{ "giayPhepKemTheo" | transloco }}:
+
+                    {{
+                        license?.licenseNumber ??
+                            giayPhepForm.get("soKyHieu")?.value ??
+                            "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+                    }}/GP - HC
+                    {{ "ngay" | transloco }}
+                    {{ document?.receiveTime | date : "dd" }}
+                    {{ "thang" | transloco }}
+                    {{ document?.receiveTime | date : "MM" }}
+                    {{ "nam" | transloco }}
+                    {{ document?.receiveTime | date : "yyyy" }})
+                </p>
+                <div>
+                    <table class="">
+                        <thead>
+                            <tr class="border border-collapse border-b-0">
+                                <th
+                                    class="border border-collapse border-b-0"
+                                ></th>
+                                <th
+                                    class="border border-collapse border-b-0"
+                                ></th>
+                                <th colspan="4" class="border border-collapse">
+                                    <p>Thông tin hóa chất/ tên thành phần</p>
+                                </th>
+                                <th
+                                    class="border border-collapse border-b-0"
+                                ></th>
+                                <th
+                                    class="border border-collapse border-b-0"
+                                ></th>
+                            </tr>
+                            <tr class="border border-collapse border-t-0">
+                                <th class="border border-collapse border-t-0">
+                                    {{ "stt" | transloco }}
+                                </th>
+                                <th class="border border-collapse border-t-0">
+                                    {{ "traceName" | transloco }}
+                                </th>
+                                <th class="border border-collapse border-t-0">
+                                    {{ "tenTienChat" | transloco }}
+                                </th>
+                                <th class="border border-collapse border-t-0">
+                                    {{ "casCode" | transloco }}
+                                </th>
+                                <th class="border border-collapse border-t-0">
+                                    {{ "formulaChemical" | transloco }}
+                                </th>
+                                <th class="border border-collapse border-t-0">
+                                    {{ "concentration" | transloco }}
+                                </th>
+                                <th class="border border-collapse border-t-0">
+                                    {{ "quantityUnitName" | transloco }}
+                                </th>
+                                <th class="border border-collapse border-t-0">
+                                    {{ "quantity" | transloco }}
+                                </th>
+                                <th class="border border-collapse border-t-0">
+                                    {{
+                                        "chiCucDangKyVaMoToKhaihaiQuan"
+                                            | transloco
+                                            | capitalize
+                                    }}
+                                </th>
+                                <th class="border border-collapse border-t-0">
+                                    {{
+                                        "ngươiNhanHangCuoiCung"
+                                            | transloco
+                                            | capitalize
+                                    }}
+                                </th>
+                                <th class="border border-collapse border-t-0">
+                                    {{
+                                        "theoHopDongHoaDonPOSo"
+                                            | transloco
+                                            | capitalize
+                                    }}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                *ngFor="
+                                    let element of isViewButtonXemGiayPhepGoc
+                                        ? newDrugPrecursors
+                                        : drugPrecursors
+                                "
+                                class="border border-collapse"
+                            >
+                                <td
+                                    class="border border-collapse p-1 text-center"
+                                >
+                                    {{ element.stt }}
+                                </td>
+                                <td
+                                    class="border border-collapse p-1"
+                                    [ngClass]="{
+                                        'bg-[#F8F6CD]': isFieldChanged(
+                                            'traceName',
+                                            element
+                                        )
+                                    }"
+                                >
+                                    {{
+                                        getFieldValueDrugPrecursors(
+                                            "traceName",
+                                            element
+                                        )
+                                    }}
+                                </td>
+                                <td
+                                    class="border border-collapse p-1"
+                                    [ngClass]="{
+                                        'bg-[#F8F6CD]': isFieldChanged(
+                                            'englishName',
+                                            element
+                                        )
+                                    }"
+                                >
+                                    {{
+                                        getFieldValueDrugPrecursors(
+                                            "englishName",
+                                            element
+                                        )
+                                    }}
+                                </td>
+                                <td
+                                    class="border border-collapse p-1 text-center"
+                                    [ngClass]="{
+                                        'bg-[#F8F6CD]': isFieldChanged(
+                                            'casCode',
+                                            element
+                                        )
+                                    }"
+                                >
+                                    {{
+                                        getFieldValueDrugPrecursors(
+                                            "casCode",
+                                            element
+                                        )
+                                    }}
+                                </td>
+                                <td
+                                    class="border border-collapse p-1 text-center"
+                                    [ngClass]="{
+                                        'bg-[#F8F6CD]': isFieldChanged(
+                                            'formulaChemical',
+                                            element
+                                        )
+                                    }"
+                                >
+                                    {{
+                                        getFieldValueDrugPrecursors(
+                                            "formulaChemical",
+                                            element
+                                        )
+                                    }}
+                                </td>
+                                <td
+                                    class="border border-collapse p-1 text-center"
+                                    [ngClass]="{
+                                        'bg-[#F8F6CD]': isFieldChanged(
+                                            'concentration',
+                                            element
+                                        )
+                                    }"
+                                >
+                                    {{
+                                        getFieldValueDrugPrecursors(
+                                            "concentration",
+                                            element
+                                        )
+                                    }}
+                                </td>
+                                <td
+                                    class="border border-collapse p-1 text-center"
+                                    [ngClass]="{
+                                        'bg-[#F8F6CD]': isFieldChanged(
+                                            'quantityUnitName',
+                                            element
+                                        )
+                                    }"
+                                >
+                                    {{
+                                        getFieldValueDrugPrecursors(
+                                            "quantityUnitName",
+                                            element
+                                        )
+                                    }}
+                                </td>
+                                <td
+                                    class="border border-collapse p-1 text-center"
+                                    [ngClass]="{
+                                        'bg-[#F8F6CD]': isFieldChanged(
+                                            'quantity',
+                                            element
+                                        )
+                                    }"
+                                >
+                                    {{
+                                        getFieldValueDrugPrecursors(
+                                            "quantity",
+                                            element
+                                        )
+                                    }}
+                                </td>
+                                <td
+                                    class="border border-collapse p-1 text-center"
+                                    [ngClass]="{
+                                        'bg-[#F8F6CD]':
+                                            shouldHighlightCustomFormality()
+                                    }"
+                                >
+                                    {{ getFieldValueDocumentCustomFormality() }}
+                                </td>
+                                <td
+                                    class="border border-collapse p-1 text-center"
+                                ></td>
+                                <td
+                                    class="border border-collapse p-1 text-center"
+                                    [ngClass]="{
+                                        'bg-[#F8F6CD]': isFieldChanged(
+                                            'describe',
+                                            element
+                                        )
+                                    }"
+                                >
+                                    {{ element.describe }}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div> -->
+    </div>
+</ng-template>

@@ -1,0 +1,188 @@
+<div class="w-full">
+    <div class="flex justify-end">
+        <div class="w-full text-center font-bold text-2xl">
+            {{ "danhSachDeXuat" | transloco | capitalize }}
+        </div>
+        <button mat-icon-button (click)="closePopup()">
+            <mat-icon> close </mat-icon>
+        </button>
+    </div>
+    <div class="my-2">
+        <div class="grid grid-cols-12 text-xl border border-collapse border-gray-300">
+            <div class="col-span-1 bg-[#e4e4e7] py-4 border-r border-gray-300 text-center custom-text-size">
+                <b>
+                    {{ "stt" | transloco | capitalize }}
+                </b>
+            </div>
+            <div class="col-span-2 bg-[#e4e4e7] py-4 border-r border-gray-300 text-center custom-text-size">
+                <b>
+                    {{ "loaiDeXuat" | transloco | capitalize }}
+                </b>
+            </div>
+            <div class="col-span-2 bg-[#e4e4e7] py-4 border-r border-gray-300 text-center custom-text-size">
+                <b>
+                    {{ "tenNguoiGui" | transloco | capitalize }}
+                </b>
+            </div>
+            <div class="col-span-2 bg-[#e4e4e7] py-4 border-r border-gray-300 text-center custom-text-size">
+                <b>
+                    {{ "lyDoDeXuat" | transloco | capitalize }}
+                </b>
+            </div>
+            <div class="col-span-2 bg-[#e4e4e7] py-4 border-r border-gray-300 text-center custom-text-size">
+                <b>
+                    {{ "thoiGianGui" | transloco | capitalize }}
+                </b>
+            </div>
+            <div class="col-span-1 bg-[#e4e4e7] py-4 border-r border-gray-300 text-center custom-text-size">
+                <b>
+                    {{ "lanGui" | transloco | capitalize }}
+                </b>
+            </div>
+            <div class="col-span-1 bg-[#e4e4e7] py-4 border-r border-gray-300 text-center custom-text-size">
+                <b>
+                    {{ "trangThai" | transloco | capitalize }}
+                </b>
+            </div>
+            <div class="col-span-1 bg-[#e4e4e7] py-4 border-gray-300 text-center custom-text-size">
+                <b>
+                    {{ "xemLichSuXuLy" | transloco | capitalize }}
+                </b>
+            </div>
+        </div>
+        <ng-container *ngFor="let item of requestDocumentLicense; let i = index">
+            <div class="grid grid-cols-12 text-xl border border-gray-300" [ngClass]="{
+                    'border-t-0': i <= indexTable || indexTable < 0
+                }">
+                <div class="col-span-1 border-r border-gray-300 py-4 text-center custom-text-size">
+                    {{ lengthCurrentPage * 10 + i + 1 }}
+                </div>
+
+                <div class="col-span-2 border-r border-gray-300 py-4 text-center custom-text-size">
+                    <span *ngIf="item?.type == 'EDIT'">
+                        {{ "dieuChinh" | transloco | capitalize }}
+                    </span>
+                    <span *ngIf="item?.type != 'EDIT'">
+                        {{ "thuHoi" | transloco | capitalize }}
+                    </span>
+                </div>
+                <div class="col-span-2 border-r border-gray-300 py-4 text-center custom-text-size">
+                    {{ item?.requestUsername }}
+                </div>
+                <div class="col-span-2 border-r border-gray-300 py-4 text-center custom-text-size">
+                    {{ item?.reason }}
+                </div>
+                <div class="col-span-2 border-r border-gray-300 py-4 text-center custom-text-size">
+                    {{
+                    item?.processingTimeRequest | date : "dd/MM/yyyy HH:mm"
+                    }}
+                </div>
+                <div class="col-span-1 border-r border-gray-300 py-4 text-center custom-text-size">
+                    {{ item?.sttExecution }}
+                </div>
+                <div class="col-span-1 border-r border-gray-300 py-4 text-center custom-text-size">
+                    <span *ngIf="item?.status == 'ChoXuLy'">
+                        {{ "choXuLy" | transloco | capitalize }}
+                    </span>
+                    <span *ngIf="item?.status == 'PheDuyet'">
+                        {{ "pheDuyet" | transloco | capitalize }}
+                    </span>
+                    <span *ngIf="item?.status == 'TuChoi'">
+                        {{ "tuChoi" | transloco | capitalize }}
+                    </span>
+                </div>
+                <div class="col-span-1 border-gray-300 grid place-items-center text-center custom-text-size">
+                    <button mat-icon-button (click)="clickFindById(item, i)" color="primary"
+                        [matTooltip]="'view' | transloco | capitalize">
+                        <mat-icon svgIcon="feather:eye"></mat-icon>
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 pb-2" *ngIf="indexTable == i">
+                <div class="col-span-full text-xl font-bold my-2">
+                    {{ "lichSuXuLyDeXuat" | transloco | capitalize }}
+                </div>
+                <table mat-table [dataSource]="dataSource" class="col-span-10 col-start-2">
+                    <!-- <ng-container matColumnDef="stt">
+                        <th mat-header-cell *matHeaderCellDef class="bg-[#e4e4e7]">
+                            {{ "stt" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="border border-collapse border-gray-300">
+                            {{ element.stt }}
+                        </td>
+                    </ng-container> -->
+                    <ng-container matColumnDef="title">
+                        <th mat-header-cell *matHeaderCellDef
+                            class="bg-[#e4e4e7] font-bold border border-collapse border-gray-300">
+                            {{ "loaiTacDong" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="border border-collapse border-gray-300">
+                            {{ element?.title }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="userName">
+                        <th mat-header-cell *matHeaderCellDef
+                            class="bg-[#e4e4e7] font-bold border border-collapse border-gray-300">
+                            {{ "nguoiXuLy" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="border border-collapse border-gray-300">
+                            {{ element?.userName }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="content">
+                        <th mat-header-cell *matHeaderCellDef
+                            class="bg-[#e4e4e7] font-bold border border-collapse border-gray-300">
+                            {{ "noiDungXuLy" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="border border-collapse border-gray-300">
+                            {{ element?.content }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="processingTime">
+                        <th mat-header-cell *matHeaderCellDef
+                            class="bg-[#e4e4e7] font-bold border border-collapse border-gray-300">
+                            {{ "processingTime" | transloco | capitalize }}
+                        </th>
+                        <td mat-cell *matCellDef="let element" class="border border-collapse border-gray-300">
+                            {{
+                            element?.processingTime
+                            | date : "dd/MM/yyyy HH:mm"
+                            }}
+                        </td>
+                    </ng-container>
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"
+                        class="border border-collapse border-gray-300"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns"
+                        class="border border-collapse border-gray-300"></tr>
+
+                    <tr class="mat-row border border-collapse" *matNoDataRow>
+                        <td class="mat-cell" colspan="4">
+                            <div class="w-full text-center">
+                                {{ "khongCoDuLieu" | transloco | capitalize }}
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <div class="col-start-2 col-span-6" [ngClass]="{
+                        'h-1': i === (lengthMaxPage - 1),
+                        'h-17': i !== (lengthMaxPage - 1)
+                        }" *ngIf="lengthRequestHistory > 0">
+                    <mat-paginator
+[showFirstLastButtons]="true" [length]="lengthRequestHistory" [pageSize]="10" [hidePageSize]="true"
+                        (page)="pagingRequestHistory($event)">
+                    </mat-paginator>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+    <div class="col-span-full">
+        <mat-paginator
+[showFirstLastButtons]="true" [length]="lengthRequests" [pageSize]="10" [hidePageSize]="true"
+            (page)="getRequestLicense($event)"></mat-paginator>
+    </div>
+    <div class="flex justify-end">
+        <button mat-flat-button color="warn" (click)="closePopup()">
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="w-full">
+    <div class="flex">
+        <div class="w-full text-lg font-bold text-center">
+            {{ title }}
+        </div>
+        <button mat-icon-button (click)="btnClose()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <div class="w-full my-4">
+        <mat-form-field class="w-full fuse-mat-dense">
+            <mat-label>
+                {{ "attachment" | transloco | capitalize }}
+                <span class="text-red-500">*</span>
+            </mat-label>
+            <input matInput [formControl]="fileName" />
+        </mat-form-field>
+        <div class="w-full mb-2">
+            {{ fileNameAttach }}
+        </div>
+        <input id="fileInput" type="file" #uploadFile hidden (change)="onchangeUpload($event)" />
+        <button mat-stroked-button (click)="uploadFile.click()" class="rounded">
+            <mat-icon svgIcon="heroicons_outline:arrow-up-on-square"></mat-icon>
+            {{ "upfile" | transloco | capitalize }}
+        </button>
+
+        <div *ngIf="fileError" class="text-red-500 italic mt-1">
+            {{ fileError }}
+        </div>
+    </div>
+    <div class="flex gap-4 justify-end">
+        <button mat-flat-button color="primary" class="rounded" (click)="btnSaveItem()">
+            {{ "save" | transloco | capitalize }}
+        </button>
+        <button mat-flat-button color="warn" class="rounded" (click)="btnClose()">
+            {{ "close" | transloco | capitalize }}
+        </button>
+    </div>
+</div>

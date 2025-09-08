@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="DuowngTora (generated)" id="1750412417981-2">
+        <addColumn tableName="document_payment_history">
+            <column name="extension" type="varchar(50)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-3">
+        <addColumn tableName="document_payment_info">
+            <column name="extension" type="varchar(50)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-4">
+        <addColumn tableName="document_payment_history">
+            <column name="file_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-5">
+        <addColumn tableName="document_payment_info">
+            <column name="file_name" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-6">
+        <addColumn tableName="step_doc">
+            <column name="is_confirm_payment_nsw_doc" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-7">
+        <addColumn tableName="step_doc">
+            <column name="is_send_result_nsw_doc" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-8">
+        <addColumn tableName="step_in_process">
+            <column name="is_send_result_nsw_doc" type="boolean"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-9">
+        <addColumn tableName="step_doc">
+            <column name="status_id_send_result_nsw_doc" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-10">
+        <addColumn tableName="step_in_process">
+            <column name="status_id_send_result_nsw_doc" type="uuid"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-11">
+        <addColumn tableName="step_doc">
+            <column name="status_send_result_nsw_doc" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-12">
+        <addColumn tableName="step_in_process">
+            <column name="status_send_result_nsw_doc" type="varchar(255)"/>
+        </addColumn>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-13">
+        <dropUniqueConstraint constraintName="ux_step_status___code_isdeleted" tableName="step_status"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-14">
+        <dropColumn columnName="is_confirm_pay_ment_nsw_doc" tableName="step_doc"/>
+    </changeSet>
+    <changeSet author="DuowngTora (generated)" id="1750412417981-1">
+        <modifyDataType columnName="document_type_name" newDataType="varchar(500)" tableName="document"/>
+    </changeSet>
+</databaseChangeLog>

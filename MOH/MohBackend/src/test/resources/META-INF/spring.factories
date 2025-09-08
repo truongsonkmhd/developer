@@ -1,0 +1,2 @@
+org.springframework.test.context.ContextCustomizerFactory = vn.gov.moit.config.\
+    SqlTestContainersSpringContextCustomizerFactory

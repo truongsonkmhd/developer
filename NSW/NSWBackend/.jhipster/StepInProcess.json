@@ -1,0 +1,164 @@
+{
+  "annotations": {
+    "changelogDate": "20240524041314"
+  },
+  "applications": "*",
+  "clientRootFolder": "bctBackend",
+  "databaseType": "sql",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "documentation": "bước trong quy trình (clone lại dữ liệu của bước)",
+      "fieldName": "id",
+      "fieldType": "UUID"
+    },
+    {
+      "fieldName": "name",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "code",
+      "fieldType": "String"
+    },
+    {
+      "documentation": "số thứ tự của bước trong quy trình",
+      "fieldName": "sttInProcess",
+      "fieldType": "Integer"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng từ chối hồ sơ hay không (giao tiếp với NSW)",
+      "fieldName": "isRefuseNswDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng yêu cầu bổ sung thông tin hồ sơ hay không (giao tiếp với NSW)",
+      "fieldName": "isRequestEditNswDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng tiếp nhận hồ sơ hay không (giao tiếp với NSW)",
+      "fieldName": "isReceiveNswDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng cấp giấy phép hay không (giao tiếp với NSW)",
+      "fieldName": "isLicensingNswDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng chỉnh sửa giấy phép hay không (giao tiếp với NSW)",
+      "fieldName": "isEditLicenseNswDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng thu hồi giấy phép hay không (giao tiếp với NSW)",
+      "fieldName": "isRetrieveLicenseNswDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng từ chối hay không (nội bộ)",
+      "fieldName": "isRefuseDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng trả lại hay không (nội bộ)",
+      "fieldName": "isGiveBackDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng đồng ý hay không (nội bộ)",
+      "fieldName": "isAcceptDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng phân công hay không (nội bộ)",
+      "fieldName": "isAssignmentDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng ký số hay không (nội bộ)",
+      "fieldName": "isSignatureDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "cờ kiểm tra bước có chức năng xin ý kiến không (nội bộ)",
+      "fieldName": "isConsultDoc",
+      "fieldType": "Boolean"
+    },
+    {
+      "documentation": "thời hạn xử lý (null là ko có thời hạn)",
+      "fieldName": "deadlineTime",
+      "fieldType": "Double"
+    },
+    {
+      "fieldName": "createdDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "createdName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "modifiedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "modifiedName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "isDeleted",
+      "fieldType": "Boolean"
+    },
+    {
+      "fieldName": "deletedDate",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "deletedName",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "isActivated",
+      "fieldType": "Boolean"
+    }
+  ],
+  "microserviceName": "bctBackend",
+  "name": "StepInProcess",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "user",
+      "relationshipName": "created",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "modified",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "user",
+      "relationshipName": "deleted",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "process",
+      "relationshipName": "process",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "user",
+      "otherEntityRelationshipName": "stepInProcesses",
+      "relationshipName": "userInSteps",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

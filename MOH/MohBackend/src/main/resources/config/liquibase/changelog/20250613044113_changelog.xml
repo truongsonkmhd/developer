@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+<changeSet author="DuowngTora (generated)" id="1749789700198-1">
+<createTable tableName="document_payment_history">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="document_payment_historyPK"/>
+</column>
+<column name="action_name" type="VARCHAR(255)"/>
+<column name="action_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="id_in_file_server" type="UUID"/>
+<column name="reason" type="VARCHAR(500)"/>
+<column name="document_payment_info_id" type="UUID"/>
+</createTable>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-2">
+<createTable tableName="document_payment_info">
+<column name="id" type="UUID">
+<constraints nullable="false" primaryKey="true" primaryKeyName="document_payment_infoPK"/>
+</column>
+<column name="bank_account_name" type="VARCHAR(255)"/>
+<column name="bank_account_number" type="VARCHAR(255)"/>
+<column name="bank_name" type="VARCHAR(255)"/>
+<column name="code" type="VARCHAR(255)"/>
+<column name="company_info" type="VARCHAR(255)"/>
+<column name="complete_payment_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="id_in_file_server" type="UUID"/>
+<column name="nsw_code" type="VARCHAR(255)"/>
+<column name="payment_code" type="VARCHAR(255)"/>
+<column name="payment_name" type="VARCHAR(255)"/>
+<column name="request_payment_time" type="TIMESTAMP(6) WITHOUT TIME ZONE"/>
+<column name="document_id" type="UUID"/>
+</createTable>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-3">
+<addColumn tableName="step_doc">
+<column name="status_id_recieve_paid_info_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-4">
+<addColumn tableName="step_in_process">
+<column name="status_id_recieve_paid_info_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-5">
+<addColumn tableName="step_doc">
+<column name="status_id_reject_payment_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-6">
+<addColumn tableName="step_in_process">
+<column name="status_id_reject_payment_nsw_doc" type="uuid"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-7">
+<addColumn tableName="step_doc">
+<column name="status_recieve_paid_info_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-8">
+<addColumn tableName="step_in_process">
+<column name="status_recieve_paid_info_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-9">
+<addColumn tableName="step_doc">
+<column name="status_reject_payment_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-10">
+<addColumn tableName="step_in_process">
+<column name="status_reject_payment_nsw_doc" type="varchar(255)"/>
+</addColumn>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-11">
+<addUniqueConstraint columnNames="document_id" constraintName="UC_DOCUMENT_PAYMENT_INFODOCUMENT_ID_COL" tableName="document_payment_info"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-12">
+<addForeignKeyConstraint baseColumnNames="document_id" baseTableName="document_payment_info" constraintName="FKfu5o6wlvmgpwoj2owm7yv834g" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document" validate="true"/>
+</changeSet>
+<changeSet author="DuowngTora (generated)" id="1749789700198-13">
+<addForeignKeyConstraint baseColumnNames="document_payment_info_id" baseTableName="document_payment_history" constraintName="FKgv44t3ltxebyn7dgjyeiri0ys" deferrable="false" initiallyDeferred="false" referencedColumnNames="id" referencedTableName="document_payment_info" validate="true"/>
+</changeSet>
+</databaseChangeLog>
